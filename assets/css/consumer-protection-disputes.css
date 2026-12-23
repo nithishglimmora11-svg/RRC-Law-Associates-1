@@ -1,0 +1,2205 @@
+/* ==========================================================================
+   RRC Law Associates — Consumer Protection & Disputes Practice Area Stylesheet
+   Scope: Strictly scoped under body.cpd-page and main#main-content so the
+   existing global topbar, header, navigation mega-menus, mobile drawer, and
+   dark navy footer remain completely intact and unaffected.
+   ========================================================================== */
+
+body.cpd-page {
+  --cpd-navy: #0E1C2F;
+  --cpd-navy-deep: #081322;
+  --cpd-navy-mid: #162944;
+  --cpd-gold: #c9a24d;
+  --cpd-gold-dark: #775A19;
+  --cpd-gold-bright: #FED488;
+  --cpd-gold-soft: rgba(201, 162, 77, 0.12);
+  --cpd-gold-border: rgba(201, 162, 77, 0.36);
+  --cpd-cream: #f9f7f3;
+  --cpd-ivory: #f4efe6;
+  --cpd-white: #ffffff;
+  --cpd-surface: #fbfbfc;
+  --cpd-ink: #1e293b;
+  --cpd-muted: #475569;
+  --cpd-border: rgba(14, 28, 47, 0.11);
+  --cpd-shadow-sm: 0 4px 14px rgba(14, 28, 47, 0.045);
+  --cpd-shadow-md: 0 10px 28px rgba(14, 28, 47, 0.085);
+  --cpd-shadow-lg: 0 18px 42px rgba(14, 28, 47, 0.14);
+  --cpd-font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --cpd-font-body: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+
+  background-color: var(--cpd-cream) !important;
+  color: var(--cpd-ink) !important;
+  font-family: var(--cpd-font-body) !important;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 126px;
+}
+
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: 110px;
+  }
+}
+
+/* Skip Link Accessibility */
+body.cpd-page .skip-link {
+  position: absolute;
+  top: -64px;
+  left: 16px;
+  background: var(--cpd-navy-deep);
+  color: var(--cpd-gold-bright);
+  border: 1px solid var(--cpd-gold);
+  padding: 9px 16px;
+  z-index: 99999;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: top 0.2s ease;
+}
+
+body.cpd-page .skip-link:focus {
+  top: 14px;
+}
+
+/* Scoped Container & Media Rules */
+body.cpd-page main .container,
+body.cpd-page .cpd-breadcrumb-bar > .container {
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(16px, 2.5vw, 32px);
+  padding-right: clamp(16px, 2.5vw, 32px);
+}
+
+body.cpd-page main img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Preserve Global Mobile Drawer Parity */
+body.cpd-page .mobile-menu {
+  max-width: min(350px, 100vw) !important;
+}
+
+body.cpd-page .mobile-menu .close-menu {
+  align-self: flex-end;
+  line-height: 1;
+  padding: 2px 6px;
+}
+
+body.cpd-page .mobile-menu .m-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 500;
+  display: block;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  text-align: left;
+}
+
+body.cpd-page .mobile-menu .m-trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+body.cpd-page .mobile-menu .m-submenu .m-sub-item.active {
+  color: var(--cpd-gold-bright) !important;
+  font-weight: 600;
+}
+
+/* Scoped Typography Inside Main (Cormorant Garamond Display + Established Body Font) */
+body.cpd-page main h1,
+body.cpd-page main h2,
+body.cpd-page main h3,
+body.cpd-page main h4,
+body.cpd-page main .cpd-editorial-quote,
+body.cpd-page main .cpd-editorial-highlight {
+  font-family: var(--cpd-font-display);
+  color: var(--cpd-navy);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+body.cpd-page main p,
+body.cpd-page main li,
+body.cpd-page main label,
+body.cpd-page main input,
+body.cpd-page main select,
+body.cpd-page main textarea,
+body.cpd-page main button {
+  font-family: var(--cpd-font-body);
+}
+
+body.cpd-page main a:focus-visible,
+body.cpd-page main button:focus-visible,
+body.cpd-page main input:focus-visible,
+body.cpd-page main select:focus-visible,
+body.cpd-page main textarea:focus-visible {
+  outline: 2px solid var(--cpd-gold);
+  outline-offset: 3px;
+}
+
+body.cpd-page .cpd-lucide {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.75;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   BREADCRUMB BAR (Flush Below Fixed Topbar + Header)
+   ========================================================================== */
+body.cpd-page .cpd-breadcrumb-bar {
+  background-color: #08121f;
+  border-bottom: 1px solid rgba(201, 162, 77, 0.32);
+  padding: 10px 0;
+  margin-top: var(--cpd-header-offset, 116px);
+  position: relative;
+  z-index: 15;
+}
+
+@media (max-width: 600px) {
+  body.cpd-page .cpd-breadcrumb-bar {
+    margin-top: var(--cpd-header-offset, 106px);
+    padding: 8px 0;
+  }
+}
+
+body.cpd-page .cpd-breadcrumb-bar ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+body.cpd-page .cpd-breadcrumb-bar li {
+  color: rgba(241, 245, 249, 0.86) !important;
+  display: inline-flex;
+  align-items: center;
+}
+
+body.cpd-page .cpd-breadcrumb-bar a {
+  color: rgba(241, 245, 249, 0.92) !important;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+body.cpd-page .cpd-breadcrumb-bar a:hover {
+  color: var(--cpd-gold-bright) !important;
+  text-decoration: underline;
+}
+
+body.cpd-page .cpd-breadcrumb-bar .cpd-bc-sep {
+  color: rgba(201, 162, 77, 0.85);
+  user-select: none;
+}
+
+body.cpd-page .cpd-breadcrumb-bar li[aria-current="page"] {
+  color: var(--cpd-gold-bright) !important;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   SECTION 1: EDITORIAL SPLIT-SCREEN HERO
+   ========================================================================== */
+body.cpd-page .cpd-hero {
+  position: relative;
+  background: linear-gradient(135deg, #07101d 0%, #0e1c2f 56%, #13253e 100%);
+  color: #ffffff;
+  padding: clamp(44px, 5.5vw, 72px) 0 clamp(48px, 6vw, 76px);
+  border-bottom: 3px solid var(--cpd-gold);
+  overflow: hidden;
+}
+
+/* Subtle architectural editorial hairline accents */
+body.cpd-page .cpd-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(201, 162, 77, 0.09) 0%, transparent 45%),
+    linear-gradient(90deg, rgba(201, 162, 77, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 96px 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+body.cpd-page .cpd-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+body.cpd-page .cpd-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+@media (max-width: 991.98px) {
+  body.cpd-page .cpd-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+body.cpd-page .cpd-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 4px;
+  background: rgba(254, 212, 136, 0.11);
+  border: 1px solid rgba(254, 212, 136, 0.4);
+  color: var(--cpd-gold-bright) !important;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  animation: cpdFadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body.cpd-page main .cpd-hero-title {
+  font-family: var(--cpd-font-display) !important;
+  font-size: clamp(2.35rem, 4.35vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: #ffffff !important;
+  margin: 0 0 18px;
+  text-wrap: balance;
+  animation: cpdFadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+body.cpd-page main .cpd-hero-title .cpd-title-accent {
+  color: var(--cpd-gold-bright);
+  font-style: italic;
+  font-weight: 600;
+}
+
+body.cpd-page main .cpd-hero-desc {
+  font-size: clamp(0.98rem, 1.12vw, 1.08rem);
+  line-height: 1.72;
+  color: #e2e8f0 !important;
+  max-width: 58ch;
+  margin: 0 0 28px;
+  animation: cpdFadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+body.cpd-page .cpd-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  animation: cpdFadeSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+body.cpd-page .cpd-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 24px;
+  min-height: 48px;
+  border-radius: 6px;
+  background-color: var(--cpd-gold-bright);
+  color: var(--cpd-navy-deep) !important;
+  border: 1.5px solid var(--cpd-gold-bright);
+  font-size: 0.93rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(254, 212, 136, 0.22);
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+}
+
+body.cpd-page .cpd-btn-primary:hover {
+  background-color: #f3c46c;
+  border-color: #f3c46c;
+  color: var(--cpd-navy-deep) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(254, 212, 136, 0.34);
+}
+
+body.cpd-page .cpd-btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  min-height: 48px;
+  border-radius: 6px;
+  background-color: rgba(14, 28, 47, 0.55);
+  color: #ffffff !important;
+  border: 1.5px solid rgba(254, 212, 136, 0.55);
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.2s ease;
+}
+
+body.cpd-page .cpd-btn-outline-light:hover {
+  background-color: rgba(254, 212, 136, 0.14);
+  border-color: var(--cpd-gold-bright);
+  color: var(--cpd-gold-bright) !important;
+  transform: translateY(-2px);
+}
+
+body.cpd-page .cpd-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding: 18px 0 0;
+  margin: 0;
+  list-style: none;
+  border-top: 1px solid rgba(201, 162, 77, 0.25);
+  animation: cpdFadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+}
+
+body.cpd-page .cpd-hero-meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #cbd5e1 !important;
+}
+
+body.cpd-page .cpd-hero-meta .cpd-lucide {
+  width: 16px;
+  height: 16px;
+  color: var(--cpd-gold-bright);
+}
+
+/* Split-Screen Editorial Visual Column */
+body.cpd-page .cpd-hero-visual {
+  position: relative;
+  padding: 12px;
+  border: 1px solid rgba(201, 162, 77, 0.42);
+  border-radius: 10px;
+  background: rgba(8, 19, 34, 0.65);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.42);
+  animation: cpdHeroImageReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+/* Subtle geometric legal corner brackets */
+body.cpd-page .cpd-hero-visual::before,
+body.cpd-page .cpd-hero-visual::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-color: var(--cpd-gold-bright);
+  border-style: solid;
+  pointer-events: none;
+}
+
+body.cpd-page .cpd-hero-visual::before {
+  top: -5px;
+  left: -5px;
+  border-width: 2px 0 0 2px;
+}
+
+body.cpd-page .cpd-hero-visual::after {
+  bottom: -5px;
+  right: -5px;
+  border-width: 0 2px 2px 0;
+}
+
+body.cpd-page .cpd-hero-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  aspect-ratio: 16 / 9;
+  background-color: #091525;
+}
+
+body.cpd-page main .cpd-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.cpd-page .cpd-hero-visual:hover .cpd-hero-img {
+  transform: scale(1.025);
+}
+
+body.cpd-page .cpd-hero-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 4px 2px;
+  font-size: 0.78rem;
+  color: #cbd5e1 !important;
+  letter-spacing: 0.02em;
+}
+
+body.cpd-page .cpd-hero-caption strong {
+  color: var(--cpd-gold-bright);
+  font-weight: 600;
+}
+
+@keyframes cpdFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cpdHeroImageReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 575.98px) {
+  body.cpd-page .cpd-hero {
+    padding: 32px 0 38px;
+  }
+
+  body.cpd-page main .cpd-hero-title {
+    font-size: clamp(2rem, 8.2vw, 2.5rem);
+  }
+
+  body.cpd-page .cpd-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body.cpd-page .cpd-btn-primary,
+  body.cpd-page .cpd-btn-outline-light {
+    width: 100%;
+  }
+
+  body.cpd-page .cpd-hero-caption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+/* ==========================================================================
+   SHARED EDITORIAL SECTION ARCHITECTURE & SCROLL REVEAL
+   ========================================================================== */
+body.cpd-page .cpd-section {
+  padding: clamp(54px, 5.5vw, 76px) 0;
+  position: relative;
+  scroll-margin-top: 120px;
+}
+
+body.cpd-page .cpd-section--white {
+  background-color: var(--cpd-white);
+  border-top: 1px solid var(--cpd-border);
+  border-bottom: 1px solid var(--cpd-border);
+}
+
+body.cpd-page .cpd-section--cream {
+  background-color: var(--cpd-cream);
+}
+
+body.cpd-page .cpd-section--ivory {
+  background-color: var(--cpd-ivory);
+  border-top: 1px solid rgba(201, 162, 77, 0.25);
+  border-bottom: 1px solid rgba(201, 162, 77, 0.25);
+}
+
+body.cpd-page .cpd-section--navy {
+  background: linear-gradient(135deg, #0b182a 0%, #0e1c2f 65%, #12243d 100%);
+  color: #ffffff;
+  border-top: 2px solid var(--cpd-gold);
+  border-bottom: 2px solid var(--cpd-gold);
+}
+
+body.cpd-page .cpd-section-header {
+  max-width: 780px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+
+body.cpd-page .cpd-section-header--left {
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+body.cpd-page .cpd-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cpd-gold-dark);
+  margin-bottom: 10px;
+}
+
+body.cpd-page .cpd-kicker::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background-color: var(--cpd-gold);
+}
+
+body.cpd-page .cpd-section--navy .cpd-kicker {
+  color: var(--cpd-gold-bright);
+}
+
+body.cpd-page main .cpd-section-title {
+  font-family: var(--cpd-font-display) !important;
+  font-size: clamp(1.95rem, 3vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--cpd-navy) !important;
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+
+body.cpd-page .cpd-section--navy main .cpd-section-title,
+body.cpd-page main .cpd-section--navy .cpd-section-title {
+  color: #ffffff !important;
+}
+
+body.cpd-page main .cpd-section-lead {
+  font-size: 0.99rem;
+  line-height: 1.68;
+  color: var(--cpd-muted) !important;
+  margin: 0 auto;
+  max-width: 66ch;
+}
+
+body.cpd-page .cpd-section-header--left .cpd-section-lead {
+  margin: 0;
+}
+
+body.cpd-page main .cpd-section--navy .cpd-section-lead {
+  color: #d6e0ec !important;
+}
+
+/* Scroll Reveal (Progressive Enhancement: Visible unless .cpd-anim-ready) */
+body.cpd-page.cpd-anim-ready .cpd-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: min(var(--cpd-delay, 0ms), 160ms);
+}
+
+body.cpd-page.cpd-anim-ready .cpd-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   SECTION 2: UNDERSTANDING CONSUMER PROTECTION LAW (EDITORIAL TWO-COLUMN)
+   ========================================================================== */
+body.cpd-page .cpd-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(28px, 4vw, 52px);
+  align-items: center;
+}
+
+@media (max-width: 991.98px) {
+  body.cpd-page .cpd-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+body.cpd-page main .cpd-intro-prose p {
+  font-size: 1.01rem;
+  line-height: 1.75;
+  color: var(--cpd-ink) !important;
+  margin-bottom: 16px;
+}
+
+body.cpd-page .cpd-editorial-quote {
+  margin: 24px 0 0;
+  padding: 20px 24px;
+  background-color: var(--cpd-cream);
+  border-left: 4px solid var(--cpd-gold);
+  border-radius: 0 8px 8px 0;
+  font-family: var(--cpd-font-display) !important;
+  font-size: 1.32rem;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--cpd-navy) !important;
+}
+
+body.cpd-page .cpd-editorial-quote cite {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--cpd-font-body);
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cpd-gold-dark);
+}
+
+body.cpd-page .cpd-intro-figure {
+  margin: 0;
+  background-color: var(--cpd-cream);
+  border: 1px solid var(--cpd-gold-border);
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: var(--cpd-shadow-md);
+}
+
+body.cpd-page .cpd-intro-figure img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+body.cpd-page .cpd-intro-figure figcaption {
+  padding: 12px 6px 4px;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--cpd-muted);
+}
+
+/* ==========================================================================
+   SECTION 3: OUR CONSUMER PROTECTION LEGAL SERVICES (6 CARDS)
+   ========================================================================== */
+body.cpd-page .cpd-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+@media (max-width: 991.98px) {
+  body.cpd-page .cpd-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 639.98px) {
+  body.cpd-page .cpd-services-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+body.cpd-page .cpd-service-card {
+  background-color: var(--cpd-white);
+  border: 1px solid var(--cpd-border);
+  border-top: 3px solid var(--cpd-gold);
+  border-radius: 10px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: var(--cpd-shadow-sm);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+body.cpd-page .cpd-service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--cpd-shadow-md);
+  border-color: var(--cpd-gold);
+}
+
+body.cpd-page .cpd-service-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+body.cpd-page .cpd-service-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  background-color: var(--cpd-gold-soft);
+  border: 1px solid var(--cpd-gold-border);
+  color: var(--cpd-gold-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+body.cpd-page .cpd-service-card:hover .cpd-service-icon {
+  background-color: var(--cpd-navy);
+  color: var(--cpd-gold-bright);
+  border-color: var(--cpd-navy);
+}
+
+body.cpd-page .cpd-service-num {
+  font-family: var(--cpd-font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: rgba(119, 90, 25, 0.55);
+  line-height: 1;
+}
+
+body.cpd-page main .cpd-service-card h3 {
+  font-family: var(--cpd-font-display) !important;
+  font-size: 1.42rem;
+  line-height: 1.25;
+  margin: 0 0 10px;
+  color: var(--cpd-navy) !important;
+}
+
+body.cpd-page main .cpd-service-card > p {
+  font-size: 0.91rem;
+  line-height: 1.62;
+  color: var(--cpd-muted) !important;
+  margin: 0 0 14px;
+}
+
+body.cpd-page main .cpd-service-list {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  flex-grow: 1;
+}
+
+body.cpd-page main .cpd-service-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--cpd-ink) !important;
+  margin-bottom: 6px;
+}
+
+body.cpd-page main .cpd-service-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 1.5px;
+  background-color: var(--cpd-gold);
+}
+
+body.cpd-page .cpd-service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-top: 14px;
+  border-top: 1px solid var(--cpd-border);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--cpd-gold-dark) !important;
+  text-decoration: none;
+  transition: color 0.2s ease, gap 0.2s ease;
+}
+
+body.cpd-page .cpd-service-link:hover {
+  color: var(--cpd-navy) !important;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   SECTION 4: COMMON CONSUMER DISPUTES (INTERACTIVE EDITORIAL ACCORDION)
+   ========================================================================== */
+body.cpd-page .cpd-disputes-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(24px, 3.5vw, 44px);
+  align-items: start;
+}
+
+@media (max-width: 991.98px) {
+  body.cpd-page .cpd-disputes-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+body.cpd-page .cpd-editorial-highlight {
+  padding: 24px;
+  background-color: var(--cpd-navy);
+  color: #ffffff !important;
+  border-radius: 10px;
+  border-top: 3px solid var(--cpd-gold);
+}
+
+body.cpd-page .cpd-editorial-highlight h3 {
+  font-family: var(--cpd-font-display) !important;
+  font-size: 1.48rem;
+  color: var(--cpd-gold-bright) !important;
+  margin: 0 0 10px;
+}
+
+body.cpd-page .cpd-editorial-highlight p {
+  font-family: var(--cpd-font-body);
+  font-weight: 400;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #e2e8f0 !important;
+  margin: 0 0 14px;
+}
+
+body.cpd-page .cpd-editorial-highlight p:last-child {
+  margin-bottom: 0;
+}
+
+body.cpd-page .cpd-disputes-accordion {
+  display: grid;
+  gap: 10px;
+}
+
+body.cpd-page .cpd-dispute-item {
+  background-color: var(--cpd-cream);
+  border: 1px solid var(--cpd-border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+body.cpd-page .cpd-dispute-item.is-open {
+  background-color: var(--cpd-white);
+  border-color: var(--cpd-gold);
+  box-shadow: var(--cpd-shadow-sm);
+}
+
+body.cpd-page main .cpd-dispute-item h3 {
+  margin: 0;
+}
+
+body.cpd-page main .cpd-dispute-trigger {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--cpd-navy) !important;
+  transition: background-color 0.2s ease;
+}
+
+body.cpd-page .cpd-dispute-item.is-open .cpd-dispute-trigger {
+  background-color: rgba(201, 162, 77, 0.08);
+}
+
+body.cpd-page .cpd-dispute-trigger-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+body.cpd-page .cpd-dispute-index {
+  font-family: var(--cpd-font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cpd-gold-dark);
+  flex-shrink: 0;
+  min-width: 26px;
+}
+
+body.cpd-page .cpd-dispute-title {
+  font-family: var(--cpd-font-display);
+  font-size: 1.26rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--cpd-navy);
+}
+
+body.cpd-page .cpd-dispute-chevron {
+  width: 19px;
+  height: 19px;
+  color: var(--cpd-gold-dark);
+  flex-shrink: 0;
+  transition: transform 0.26s ease;
+}
+
+body.cpd-page .cpd-dispute-item.is-open .cpd-dispute-chevron {
+  transform: rotate(180deg);
+}
+
+body.cpd-page .cpd-dispute-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+
+body.cpd-page .cpd-dispute-item.is-open .cpd-dispute-panel {
+  grid-template-rows: 1fr;
+}
+
+body.cpd-page .cpd-dispute-panel-inner {
+  overflow: hidden;
+}
+
+body.cpd-page .cpd-dispute-panel-body {
+  padding: 12px 20px 18px 60px;
+}
+
+@media (max-width: 575.98px) {
+  body.cpd-page main .cpd-dispute-trigger {
+    padding: 14px 16px;
+  }
+
+  body.cpd-page .cpd-dispute-panel-body {
+    padding: 10px 16px 16px 16px;
+  }
+}
+
+body.cpd-page main .cpd-dispute-panel-body p {
+  font-size: 0.915rem;
+  line-height: 1.65;
+  color: var(--cpd-ink) !important;
+  margin: 0 0 10px;
+}
+
+body.cpd-page .cpd-route-pill {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background-color: var(--cpd-cream);
+  border: 1px solid var(--cpd-gold-border);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--cpd-navy);
+}
+
+body.cpd-page .cpd-route-pill strong {
+  color: var(--cpd-gold-dark);
+}
+
+/* ==========================================================================
+   SECTION 5: LEGAL PROCESS (5-STEP ANIMATED TIMELINE)
+   ========================================================================== */
+body.cpd-page .cpd-timeline-wrap {
+  position: relative;
+}
+
+body.cpd-page ol.cpd-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  position: relative;
+}
+
+@media (min-width: 992px) {
+  body.cpd-page ol.cpd-timeline::before {
+    content: "";
+    position: absolute;
+    top: 44px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(201, 162, 77, 0.25), rgba(201, 162, 77, 0.7), rgba(201, 162, 77, 0.25));
+    z-index: 0;
+  }
+}
+
+@media (max-width: 991.98px) {
+  body.cpd-page ol.cpd-timeline {
+    grid-template-columns: 1fr;
+    padding-left: 34px;
+    gap: 16px;
+  }
+
+  body.cpd-page ol.cpd-timeline::before {
+    content: "";
+    position: absolute;
+    top: 24px;
+    bottom: 24px;
+    left: 14px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--cpd-gold), rgba(201, 162, 77, 0.3), var(--cpd-gold));
+  }
+}
+
+body.cpd-page ol.cpd-timeline .cpd-step {
+  position: relative;
+  z-index: 1;
+  background-color: var(--cpd-white);
+  border: 1px solid var(--cpd-border);
+  border-radius: 10px;
+  padding: 22px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: var(--cpd-shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+body.cpd-page ol.cpd-timeline .cpd-step:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--cpd-shadow-md);
+  border-color: var(--cpd-gold);
+}
+
+body.cpd-page ol.cpd-timeline .cpd-step::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(90deg, var(--cpd-gold-dark), var(--cpd-gold-bright));
+  transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.cpd-page ol.cpd-timeline .cpd-step.is-visible::after,
+body.cpd-page ol.cpd-timeline .cpd-step:hover::after {
+  width: 100%;
+}
+
+@media (max-width: 991.98px) {
+  body.cpd-page ol.cpd-timeline .cpd-step::before {
+    content: "";
+    position: absolute;
+    left: -27px;
+    top: 28px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--cpd-navy);
+    border: 2.5px solid var(--cpd-gold);
+    box-shadow: 0 0 0 3px var(--cpd-cream);
+  }
+}
+
+body.cpd-page .cpd-step-marker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+body.cpd-page .cpd-step-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--cpd-navy);
+  border: 2px solid var(--cpd-gold);
+  color: var(--cpd-gold-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--cpd-font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+body.cpd-page .cpd-step-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cpd-gold-dark);
+}
+
+body.cpd-page main .cpd-step h3 {
+  font-family: var(--cpd-font-display) !important;
+  font-size: 1.32rem;
+  line-height: 1.24;
+  margin: 0 0 8px;
+  color: var(--cpd-navy) !important;
+}
+
+body.cpd-page main .cpd-step p {
+  font-size: 0.885rem;
+  line-height: 1.6;
+  color: var(--cpd-muted) !important;
+  margin: 0;
+}
+
+/* ==========================================================================
+   SECTION 6: APPLICABLE LAWS & LEGAL FRAMEWORK
+   ========================================================================== */
+body.cpd-page .cpd-laws-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 991.98px) {
+  body.cpd-page .cpd-laws-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639.98px) {
+  body.cpd-page .cpd-laws-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.cpd-page .cpd-law-card {
+  background-color: var(--cpd-cream);
+  border: 1px solid var(--cpd-border);
+  border-left: 4px solid var(--cpd-gold);
+  border-radius: 8px;
+  padding: 22px 20px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+body.cpd-page .cpd-law-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--cpd-shadow-sm);
+  border-color: var(--cpd-gold);
+}
+
+body.cpd-page .cpd-law-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background-color: rgba(14, 28, 47, 0.08);
+  color: var(--cpd-navy);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+body.cpd-page main .cpd-law-card h3 {
+  font-family: var(--cpd-font-display) !important;
+  font-size: 1.32rem;
+  line-height: 1.25;
+  margin: 0 0 8px;
+  color: var(--cpd-navy) !important;
+}
+
+body.cpd-page main .cpd-law-card p {
+  font-size: 0.895rem;
+  line-height: 1.62;
+  color: var(--cpd-muted) !important;
+  margin: 0;
+}
+
+body.cpd-page .cpd-law-card--reference {
+  background-color: var(--cpd-navy);
+  border: 1px solid var(--cpd-gold);
+  border-left: 4px solid var(--cpd-gold-bright);
+  color: #ffffff;
+}
+
+body.cpd-page .cpd-law-card--reference .cpd-law-badge {
+  background-color: rgba(254, 212, 136, 0.14);
+  color: var(--cpd-gold-bright);
+}
+
+body.cpd-page main .cpd-law-card--reference h3 {
+  color: #ffffff !important;
+}
+
+body.cpd-page main .cpd-law-card--reference p {
+  color: #dbe4f0 !important;
+  margin-bottom: 14px;
+  flex-grow: 1;
+}
+
+body.cpd-page .cpd-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--cpd-gold-bright) !important;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(254, 212, 136, 0.45);
+  align-self: flex-start;
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+body.cpd-page .cpd-ext-link:hover {
+  color: #ffffff !important;
+  border-color: #ffffff;
+}
+
+/* ==========================================================================
+   SECTION 7: WHY CHOOSE RRC LAW ASSOCIATES (VERIFIED VALUE PROPOSITIONS)
+   ========================================================================== */
+body.cpd-page .cpd-why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 991.98px) {
+  body.cpd-page .cpd-why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639.98px) {
+  body.cpd-page .cpd-why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.cpd-page .cpd-why-card {
+  background-color: var(--cpd-white);
+  border: 1px solid var(--cpd-border);
+  border-top: 3px solid var(--cpd-gold);
+  border-radius: 10px;
+  padding: 24px 22px;
+  height: 100%;
+  box-shadow: var(--cpd-shadow-sm);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+body.cpd-page .cpd-why-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--cpd-shadow-md);
+  border-color: var(--cpd-gold);
+}
+
+body.cpd-page .cpd-why-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background-color: var(--cpd-gold-soft);
+  border: 1px solid var(--cpd-gold-border);
+  color: var(--cpd-gold-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+body.cpd-page main .cpd-why-card h3 {
+  font-family: var(--cpd-font-display) !important;
+  font-size: 1.32rem;
+  line-height: 1.25;
+  margin: 0 0 8px;
+  color: var(--cpd-navy) !important;
+}
+
+body.cpd-page main .cpd-why-card p {
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--cpd-muted) !important;
+  margin: 0;
+}
+
+body.cpd-page .cpd-location-band {
+  margin-top: 26px;
+  background-color: var(--cpd-white);
+  border: 1px solid var(--cpd-gold-border);
+  border-left: 5px solid var(--cpd-navy);
+  border-radius: 10px;
+  padding: 24px 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+}
+
+@media (max-width: 991.98px) {
+  body.cpd-page .cpd-location-band {
+    grid-template-columns: 1fr;
+    padding: 20px 18px;
+  }
+}
+
+body.cpd-page .cpd-hub-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background-color: var(--cpd-navy);
+  color: var(--cpd-gold-bright) !important;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+body.cpd-page main .cpd-location-band h3 {
+  font-family: var(--cpd-font-display) !important;
+  font-size: 1.5rem;
+  margin: 0 0 8px;
+  color: var(--cpd-navy) !important;
+}
+
+body.cpd-page main .cpd-location-band p {
+  font-size: 0.92rem;
+  line-height: 1.64;
+  color: var(--cpd-ink) !important;
+  margin: 0;
+}
+
+body.cpd-page .cpd-forums-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 575.98px) {
+  body.cpd-page .cpd-forums-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.cpd-page .cpd-forums-list li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background-color: var(--cpd-cream);
+  border: 1px solid var(--cpd-border);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--cpd-navy) !important;
+}
+
+body.cpd-page .cpd-forums-list .cpd-lucide {
+  width: 16px;
+  height: 16px;
+  color: var(--cpd-gold-dark);
+}
+
+/* ==========================================================================
+   SECTION 8: INTERACTIVE DOCUMENT CHECKLIST
+   ========================================================================== */
+body.cpd-page .cpd-checklist-shell {
+  background-color: var(--cpd-cream);
+  border: 1px solid var(--cpd-gold-border);
+  border-radius: 12px;
+  padding: clamp(22px, 3vw, 34px);
+  box-shadow: var(--cpd-shadow-sm);
+}
+
+body.cpd-page .cpd-checklist-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--cpd-border);
+}
+
+body.cpd-page .cpd-checklist-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+body.cpd-page .cpd-checklist-count {
+  font-family: var(--cpd-font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--cpd-navy);
+}
+
+body.cpd-page .cpd-progress-track {
+  width: 140px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: rgba(14, 28, 47, 0.12);
+  overflow: hidden;
+}
+
+body.cpd-page .cpd-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--cpd-gold-dark), var(--cpd-gold));
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+body.cpd-page .cpd-checklist-reset {
+  background: transparent;
+  border: 1px solid var(--cpd-border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cpd-muted);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+body.cpd-page .cpd-checklist-reset:hover {
+  border-color: var(--cpd-navy);
+  color: var(--cpd-navy);
+}
+
+body.cpd-page .cpd-checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+@media (max-width: 991.98px) {
+  body.cpd-page .cpd-checklist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  body.cpd-page .cpd-checklist-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.cpd-page .cpd-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background-color: var(--cpd-white);
+  border: 1px solid var(--cpd-border);
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.cpd-page .cpd-check-item:hover {
+  border-color: var(--cpd-gold);
+}
+
+body.cpd-page .cpd-check-item.is-checked {
+  background-color: #fffdf8;
+  border-color: var(--cpd-gold);
+  box-shadow: 0 4px 12px rgba(201, 162, 77, 0.14);
+}
+
+body.cpd-page .cpd-check-input {
+  width: 19px;
+  height: 19px;
+  margin-top: 2px;
+  accent-color: var(--cpd-navy);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+body.cpd-page .cpd-check-label {
+  font-size: 0.91rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--cpd-navy);
+}
+
+body.cpd-page .cpd-checklist-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--cpd-border);
+}
+
+body.cpd-page .cpd-checklist-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 68ch;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: var(--cpd-muted);
+}
+
+body.cpd-page .cpd-checklist-note .cpd-lucide {
+  color: var(--cpd-gold-dark);
+  margin-top: 2px;
+}
+
+body.cpd-page .cpd-btn-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  min-height: 46px;
+  border-radius: 6px;
+  background-color: var(--cpd-navy);
+  color: var(--cpd-gold-bright) !important;
+  border: 1.5px solid var(--cpd-navy);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background-color 0.22s ease, transform 0.2s ease;
+}
+
+body.cpd-page .cpd-btn-navy:hover {
+  background-color: var(--cpd-navy-mid);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   SECTION 9: INTERNATIONAL & NRI CONSUMER DISPUTES (GLOBAL SEO)
+   ========================================================================== */
+body.cpd-page .cpd-global-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(24px, 3.5vw, 44px);
+  align-items: start;
+}
+
+@media (max-width: 991.98px) {
+  body.cpd-page .cpd-global-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.cpd-page .cpd-global-list {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+body.cpd-page .cpd-global-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(254, 212, 136, 0.22);
+  color: #e2e8f0 !important;
+  font-size: 0.92rem;
+  line-height: 1.58;
+}
+
+body.cpd-page .cpd-global-list .cpd-lucide {
+  color: var(--cpd-gold-bright);
+  margin-top: 2px;
+}
+
+body.cpd-page .cpd-jurisdiction-note {
+  background-color: rgba(255, 255, 255, 0.97);
+  border-top: 4px solid var(--cpd-gold);
+  border-radius: 10px;
+  padding: 26px 24px;
+  color: var(--cpd-ink);
+  box-shadow: var(--cpd-shadow-lg);
+}
+
+body.cpd-page main .cpd-jurisdiction-note h3 {
+  font-family: var(--cpd-font-display) !important;
+  font-size: 1.48rem;
+  color: var(--cpd-navy) !important;
+  margin: 0 0 10px;
+}
+
+body.cpd-page main .cpd-jurisdiction-note p {
+  font-size: 0.915rem;
+  line-height: 1.66;
+  color: var(--cpd-ink) !important;
+  margin: 0 0 12px;
+}
+
+body.cpd-page main .cpd-jurisdiction-note ul {
+  margin: 0 0 16px;
+  padding-left: 18px;
+}
+
+body.cpd-page main .cpd-jurisdiction-note li {
+  font-size: 0.885rem;
+  line-height: 1.58;
+  color: var(--cpd-muted) !important;
+  margin-bottom: 6px;
+}
+
+/* ==========================================================================
+   SECTION 10: ACCESSIBLE FAQ ACCORDION (10 QUESTIONS)
+   ========================================================================== */
+body.cpd-page .cpd-faq-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+body.cpd-page .cpd-faq-item {
+  background-color: var(--cpd-cream);
+  border: 1px solid var(--cpd-border);
+  border-radius: 8px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+body.cpd-page .cpd-faq-item:last-child {
+  margin-bottom: 0;
+}
+
+body.cpd-page .cpd-faq-item.is-open {
+  background-color: var(--cpd-white);
+  border-color: var(--cpd-gold);
+  box-shadow: var(--cpd-shadow-sm);
+}
+
+body.cpd-page .cpd-faq-item h3 {
+  margin: 0;
+}
+
+body.cpd-page main .cpd-faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 17px 22px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  font-family: var(--cpd-font-display) !important;
+  font-size: 1.24rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--cpd-navy) !important;
+  transition: background-color 0.2s ease;
+}
+
+body.cpd-page .cpd-faq-item.is-open .cpd-faq-trigger {
+  background-color: rgba(201, 162, 77, 0.09);
+}
+
+body.cpd-page .cpd-faq-chevron {
+  width: 20px;
+  height: 20px;
+  color: var(--cpd-gold-dark);
+  flex-shrink: 0;
+  transition: transform 0.26s ease;
+}
+
+body.cpd-page .cpd-faq-item.is-open .cpd-faq-chevron {
+  transform: rotate(180deg);
+}
+
+body.cpd-page .cpd-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+
+body.cpd-page .cpd-faq-item.is-open .cpd-faq-panel {
+  grid-template-rows: 1fr;
+}
+
+body.cpd-page .cpd-faq-panel-inner {
+  overflow: hidden;
+}
+
+body.cpd-page .cpd-faq-panel-body {
+  padding: 10px 22px 18px;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--cpd-muted) !important;
+}
+
+body.cpd-page main .cpd-faq-panel-body a {
+  color: var(--cpd-navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--cpd-gold);
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 575.98px) {
+  body.cpd-page main .cpd-faq-trigger {
+    padding: 15px 16px;
+    font-size: 1.12rem;
+  }
+
+  body.cpd-page .cpd-faq-panel-body {
+    padding: 8px 16px 16px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ==========================================================================
+   SECTION 11: RELATED ARTICLES & PRACTICE AREAS (INTERNAL LINKING)
+   ========================================================================== */
+body.cpd-page .cpd-articles-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 28px;
+}
+
+body.cpd-page .cpd-articles-header-row .cpd-section-header {
+  margin: 0;
+  max-width: 720px;
+}
+
+body.cpd-page .cpd-articles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 991.98px) {
+  body.cpd-page .cpd-articles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  body.cpd-page .cpd-articles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.cpd-page .cpd-article-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--cpd-white);
+  border: 1px solid var(--cpd-border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--cpd-shadow-sm);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+body.cpd-page .cpd-article-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--cpd-shadow-md);
+  border-color: var(--cpd-gold);
+}
+
+body.cpd-page .cpd-article-thumb-link {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--cpd-navy-deep);
+}
+
+body.cpd-page .cpd-article-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+body.cpd-page .cpd-article-card:hover .cpd-article-thumb {
+  transform: scale(1.04);
+}
+
+body.cpd-page .cpd-article-body {
+  padding: 18px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+body.cpd-page .cpd-article-cat {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background-color: var(--cpd-gold-soft);
+  border: 1px solid var(--cpd-gold-border);
+  color: var(--cpd-gold-dark);
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+body.cpd-page main .cpd-article-card h3 {
+  font-family: var(--cpd-font-display) !important;
+  font-size: 1.25rem;
+  line-height: 1.28;
+  margin: 0 0 8px;
+}
+
+body.cpd-page main .cpd-article-card h3 a {
+  color: var(--cpd-navy) !important;
+  text-decoration: none;
+}
+
+body.cpd-page main .cpd-article-card h3 a:hover {
+  color: var(--cpd-gold-dark) !important;
+}
+
+body.cpd-page main .cpd-article-desc {
+  font-size: 0.87rem;
+  line-height: 1.58;
+  color: var(--cpd-muted) !important;
+  margin: 0 0 14px;
+  flex-grow: 1;
+}
+
+body.cpd-page .cpd-article-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--cpd-navy);
+  text-decoration: none;
+  padding-top: 12px;
+  border-top: 1px solid var(--cpd-border);
+}
+
+body.cpd-page .cpd-article-card:hover .cpd-article-more {
+  color: var(--cpd-gold-dark);
+}
+
+body.cpd-page .cpd-related-pa-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+@media (max-width: 1199.98px) {
+  body.cpd-page .cpd-related-pa-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  body.cpd-page .cpd-related-pa-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.cpd-page .cpd-related-pa-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--cpd-cream);
+  border: 1px solid var(--cpd-border);
+  border-radius: 8px;
+  padding: 20px 18px;
+  text-decoration: none;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+body.cpd-page .cpd-related-pa-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--cpd-shadow-sm);
+  border-color: var(--cpd-gold);
+}
+
+body.cpd-page .cpd-related-pa-tag {
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cpd-gold-dark);
+  margin-bottom: 6px;
+}
+
+body.cpd-page main .cpd-related-pa-card h3 {
+  font-family: var(--cpd-font-display) !important;
+  font-size: 1.22rem;
+  line-height: 1.28;
+  color: var(--cpd-navy) !important;
+  margin: 0 0 7px;
+}
+
+body.cpd-page main .cpd-related-pa-card p {
+  font-size: 0.86rem;
+  line-height: 1.56;
+  color: var(--cpd-muted) !important;
+  margin: 0 0 12px;
+  flex-grow: 1;
+}
+
+body.cpd-page .cpd-related-pa-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--cpd-navy);
+}
+
+/* ==========================================================================
+   SECTION 12: FINAL CTA & CONSULTATION ENQUIRY FORM
+   ========================================================================== */
+body.cpd-page .cpd-cta-section {
+  background: linear-gradient(135deg, #0E1C2F 0%, #081322 100%);
+  color: #ffffff;
+  padding: clamp(52px, 5.5vw, 72px) 0;
+  border-top: 3px solid var(--cpd-gold);
+  scroll-margin-top: 120px;
+}
+
+body.cpd-page .cpd-cta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  border-radius: 4px;
+  background: rgba(254, 212, 136, 0.12);
+  border: 1px solid rgba(254, 212, 136, 0.4);
+  color: var(--cpd-gold-bright) !important;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+body.cpd-page main .cpd-cta-section h2 {
+  font-family: var(--cpd-font-display) !important;
+  color: #ffffff !important;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  line-height: 1.16;
+  margin: 0 0 12px;
+}
+
+body.cpd-page main .cpd-cta-lead {
+  color: #dbe4f0 !important;
+  font-size: 0.98rem;
+  line-height: 1.66;
+  margin: 0 0 22px;
+  max-width: 540px;
+}
+
+body.cpd-page main .cpd-cta-channels {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: grid;
+  gap: 11px;
+}
+
+body.cpd-page main .cpd-cta-channels li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #e2e8f0 !important;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+body.cpd-page .cpd-cta-channels .cpd-lucide {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  color: var(--cpd-gold-bright);
+}
+
+body.cpd-page .cpd-cta-channels a {
+  color: var(--cpd-gold-bright) !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.cpd-page .cpd-cta-channels a:hover {
+  text-decoration: underline;
+}
+
+body.cpd-page .cpd-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+body.cpd-page .cpd-enquiry-card {
+  background-color: var(--cpd-white);
+  border: 1px solid var(--cpd-gold-border);
+  border-top: 4px solid var(--cpd-gold);
+  border-radius: 10px;
+  padding: 28px 26px;
+  box-shadow: var(--cpd-shadow-lg);
+  color: var(--cpd-ink);
+}
+
+body.cpd-page main .cpd-enquiry-card h3 {
+  font-family: var(--cpd-font-display) !important;
+  font-size: 1.65rem;
+  color: var(--cpd-navy) !important;
+  margin: 0 0 6px;
+}
+
+body.cpd-page main .cpd-enquiry-sub {
+  font-size: 0.875rem;
+  color: var(--cpd-muted) !important;
+  line-height: 1.55;
+  margin: 0 0 18px;
+}
+
+body.cpd-page main .cpd-enquiry-sub a {
+  color: var(--cpd-navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--cpd-gold);
+}
+
+body.cpd-page .cpd-form-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--cpd-navy) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+}
+
+body.cpd-page .cpd-form-control,
+body.cpd-page .cpd-form-select {
+  width: 100%;
+  padding: 10px 13px;
+  font-size: 0.91rem;
+  color: var(--cpd-navy);
+  background-color: #fafafc;
+  border: 1px solid rgba(14, 28, 47, 0.18);
+  border-radius: 6px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+body.cpd-page .cpd-form-control:focus,
+body.cpd-page .cpd-form-select:focus {
+  background-color: var(--cpd-white);
+  border-color: var(--cpd-gold);
+  box-shadow: 0 0 0 3px rgba(201, 162, 77, 0.18);
+  outline: none;
+}
+
+body.cpd-page .cpd-form-consent {
+  font-size: 0.79rem;
+  line-height: 1.5;
+  color: var(--cpd-muted) !important;
+  background-color: var(--cpd-cream);
+  border: 1px solid var(--cpd-border);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+body.cpd-page .cpd-submit-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: 6px;
+  background-color: var(--cpd-navy);
+  color: var(--cpd-gold-bright) !important;
+  border: 1.5px solid var(--cpd-navy);
+  font-size: 0.93rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  transition: background-color 0.22s ease, transform 0.2s ease;
+}
+
+body.cpd-page .cpd-submit-btn:hover:not(:disabled) {
+  background-color: var(--cpd-navy-mid);
+  transform: translateY(-1px);
+}
+
+body.cpd-page .cpd-submit-btn:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+@media (max-width: 767.98px) {
+  body.cpd-page .cpd-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body.cpd-page .cpd-enquiry-card {
+    padding: 22px 18px;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body.cpd-page .cpd-hero-eyebrow,
+  body.cpd-page main .cpd-hero-title,
+  body.cpd-page main .cpd-hero-desc,
+  body.cpd-page .cpd-hero-actions,
+  body.cpd-page .cpd-hero-meta,
+  body.cpd-page .cpd-hero-visual,
+  body.cpd-page main .cpd-hero-img,
+  body.cpd-page .cpd-btn-primary,
+  body.cpd-page .cpd-btn-outline-light,
+  body.cpd-page .cpd-service-card,
+  body.cpd-page .cpd-dispute-item,
+  body.cpd-page .cpd-dispute-panel,
+  body.cpd-page .cpd-dispute-chevron,
+  body.cpd-page ol.cpd-timeline .cpd-step,
+  body.cpd-page ol.cpd-timeline .cpd-step::after,
+  body.cpd-page .cpd-law-card,
+  body.cpd-page .cpd-why-card,
+  body.cpd-page .cpd-faq-item,
+  body.cpd-page .cpd-faq-panel,
+  body.cpd-page .cpd-faq-chevron,
+  body.cpd-page .cpd-article-card,
+  body.cpd-page .cpd-article-thumb,
+  body.cpd-page .cpd-related-pa-card,
+  body.cpd-page.cpd-anim-ready .cpd-reveal {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

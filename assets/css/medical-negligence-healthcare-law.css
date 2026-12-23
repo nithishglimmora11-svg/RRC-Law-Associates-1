@@ -1,0 +1,2150 @@
+/* ==========================================================================
+   RRC Law Associates — Medical Negligence & Healthcare Law Practice Area
+   Warm ivory & champagne hero + strict light/dark contrast system scoped under
+   body.mnh-page (defeating unscoped global styles without affecting other pages).
+   ========================================================================== */
+
+body.mnh-page {
+  --mnh-navy: #0E1C2F;
+  --mnh-navy-deep: #081322;
+  --mnh-navy-mid: #162944;
+  --mnh-gold: #c9a24d;
+  --mnh-gold-accent: #B68A3A;
+  --mnh-gold-dark: #775A19;
+  --mnh-gold-bright: #FED488;
+  --mnh-badge-bg-light: #F6EFE1;
+  --mnh-badge-text-light: #5C4410;
+  --mnh-badge-border-light: rgba(182, 138, 58, 0.45);
+  --mnh-hero-bg: #F6F1E8;
+  --mnh-hero-champagne: #EDE3D2;
+  --mnh-cream: #f9f7f3;
+  --mnh-ivory: #f3ede2;
+  --mnh-white: #ffffff;
+  --mnh-heading: #252525;
+  --mnh-body: #55514B;
+  --mnh-supporting: #68635C;
+  --mnh-dark-heading: #FFFFFF;
+  --mnh-dark-body: #E6E1D8;
+  --mnh-dark-supporting: #D5D0C7;
+  --mnh-border: rgba(37, 37, 37, 0.12);
+  --mnh-shadow-sm: 0 4px 14px rgba(37, 37, 37, 0.05);
+  --mnh-shadow-md: 0 12px 30px rgba(37, 37, 37, 0.09);
+  --mnh-shadow-lg: 0 20px 44px rgba(8, 19, 34, 0.16);
+  --mnh-font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --mnh-font-body: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  background-color: var(--mnh-cream) !important;
+  color: var(--mnh-body) !important;
+  font-family: var(--mnh-font-body) !important;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 126px;
+}
+
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: 110px;
+  }
+}
+
+/* Skip Link */
+body.mnh-page .skip-link {
+  position: absolute;
+  top: -64px;
+  left: 16px;
+  background: var(--mnh-navy-deep);
+  color: var(--mnh-gold-bright);
+  border: 1px solid var(--mnh-gold);
+  padding: 9px 16px;
+  z-index: 99999;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: top 0.2s ease;
+}
+
+body.mnh-page .skip-link:focus {
+  top: 14px;
+}
+
+/* Scoped Container & Images */
+body.mnh-page main .container {
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(16px, 2.5vw, 32px);
+  padding-right: clamp(16px, 2.5vw, 32px);
+}
+
+body.mnh-page main img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Mobile Drawer Parity */
+body.mnh-page .mobile-menu {
+  max-width: min(350px, 100vw) !important;
+}
+
+body.mnh-page .mobile-menu .close-menu {
+  align-self: flex-end;
+  line-height: 1;
+  padding: 2px 6px;
+}
+
+body.mnh-page .mobile-menu .m-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 500;
+  display: block;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  text-align: left;
+}
+
+body.mnh-page .mobile-menu .m-trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+body.mnh-page .mobile-menu .m-submenu .m-sub-item.active {
+  color: var(--mnh-gold-bright) !important;
+  font-weight: 600;
+}
+
+/* Explicit Scoped Typography Defaults Inside Main (Neutralizing global style.css white `p` rule!) */
+body.mnh-page main h1,
+body.mnh-page main h2,
+body.mnh-page main h3,
+body.mnh-page main h4,
+body.mnh-page main .mnh-editorial-quote {
+  font-family: var(--mnh-font-display);
+  color: var(--mnh-heading);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+body.mnh-page main p,
+body.mnh-page main li {
+  font-family: var(--mnh-font-body);
+  color: var(--mnh-body);
+}
+
+body.mnh-page main label,
+body.mnh-page main input,
+body.mnh-page main select,
+body.mnh-page main textarea,
+body.mnh-page main button {
+  font-family: var(--mnh-font-body);
+}
+
+body.mnh-page main a:focus-visible,
+body.mnh-page main button:focus-visible,
+body.mnh-page main input:focus-visible,
+body.mnh-page main select:focus-visible,
+body.mnh-page main textarea:focus-visible {
+  outline: 2px solid var(--mnh-gold-accent);
+  outline-offset: 3px;
+}
+
+body.mnh-page .mnh-lucide {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.75;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   SECTION 1 & 2: WARM IVORY & CHAMPAGNE SPLIT-SCREEN HERO + BREADCRUMB
+   ========================================================================== */
+body.mnh-page .mnh-hero {
+  position: relative;
+  background-color: var(--mnh-hero-bg);
+  background-image:
+    radial-gradient(circle at 92% 18%, var(--mnh-hero-champagne) 0%, rgba(237, 227, 210, 0) 48%),
+    linear-gradient(135deg, var(--mnh-hero-bg) 0%, #F2EBDE 55%, var(--mnh-hero-champagne) 100%);
+  color: var(--mnh-heading);
+  margin-top: var(--mnh-header-offset, 116px);
+  padding: clamp(32px, 4.5vw, 56px) 0 clamp(46px, 5.5vw, 72px);
+  border-bottom: 2px solid rgba(182, 138, 58, 0.38);
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  body.mnh-page .mnh-hero {
+    margin-top: var(--mnh-header-offset, 106px);
+    padding: 26px 0 44px;
+  }
+}
+
+/* Subtle warm vertical architectural hairlines */
+body.mnh-page .mnh-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(90deg, rgba(182, 138, 58, 0.06) 1px, transparent 1px);
+  background-size: 112px 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+body.mnh-page .mnh-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+body.mnh-page .mnh-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+@media (max-width: 991.98px) {
+  body.mnh-page .mnh-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* Breadcrumb integrated cleanly inside Hero left column */
+body.mnh-page .mnh-breadcrumb-bar {
+  margin: 0 0 18px;
+  padding: 0;
+}
+
+body.mnh-page .mnh-breadcrumb-bar ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+body.mnh-page .mnh-breadcrumb-bar li {
+  color: var(--mnh-supporting) !important;
+  display: inline-flex;
+  align-items: center;
+}
+
+body.mnh-page .mnh-breadcrumb-bar a {
+  color: var(--mnh-supporting) !important;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+body.mnh-page .mnh-breadcrumb-bar a:hover {
+  color: var(--mnh-gold-dark) !important;
+  text-decoration: underline;
+}
+
+body.mnh-page .mnh-breadcrumb-bar .mnh-bc-sep {
+  color: var(--mnh-gold-accent);
+  font-weight: 700;
+  user-select: none;
+}
+
+body.mnh-page .mnh-breadcrumb-bar li[aria-current="page"] {
+  color: var(--mnh-heading) !important;
+  font-weight: 700;
+}
+
+body.mnh-page .mnh-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 4px;
+  background-color: var(--mnh-hero-champagne);
+  border: 1px solid rgba(182, 138, 58, 0.55);
+  color: var(--mnh-gold-dark) !important;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+body.mnh-page .mnh-hero-eyebrow .mnh-lucide {
+  width: 16px;
+  height: 16px;
+  color: var(--mnh-gold-accent);
+}
+
+body.mnh-page main .mnh-hero-title {
+  font-family: var(--mnh-font-display) !important;
+  font-size: clamp(2.35rem, 4.3vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--mnh-heading) !important;
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+
+body.mnh-page main .mnh-hero-subtitle {
+  font-family: var(--mnh-font-display) !important;
+  font-size: clamp(1.22rem, 1.8vw, 1.55rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--mnh-gold-dark) !important;
+  margin: 0 0 16px;
+}
+
+body.mnh-page main .mnh-hero-desc {
+  font-size: clamp(0.97rem, 1.1vw, 1.06rem);
+  line-height: 1.72;
+  color: var(--mnh-body) !important;
+  max-width: 58ch;
+  margin: 0 0 26px;
+}
+
+body.mnh-page .mnh-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+/* Primary gold CTA preserving RRC signature gold aesthetic with strong contrast */
+body.mnh-page .mnh-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 24px;
+  min-height: 48px;
+  border-radius: 6px;
+  background-color: var(--mnh-gold);
+  color: var(--mnh-navy-deep) !important;
+  border: 1.5px solid #B68A3A;
+  font-size: 0.93rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(182, 138, 58, 0.22);
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+}
+
+body.mnh-page .mnh-btn-primary:hover {
+  background-color: #d4ad57;
+  border-color: var(--mnh-gold-dark);
+  color: var(--mnh-navy-deep) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(182, 138, 58, 0.3);
+}
+
+/* Secondary Outline CTA on warm ivory hero */
+body.mnh-page .mnh-btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  min-height: 48px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.72);
+  color: var(--mnh-heading) !important;
+  border: 1.5px solid var(--mnh-heading);
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.2s ease;
+}
+
+body.mnh-page .mnh-btn-outline-dark:hover {
+  background-color: var(--mnh-navy);
+  border-color: var(--mnh-navy);
+  color: var(--mnh-gold-bright) !important;
+  transform: translateY(-2px);
+}
+
+/* Outline Light CTA used in Dark Final CTA Section */
+body.mnh-page .mnh-btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  min-height: 48px;
+  border-radius: 6px;
+  background-color: rgba(14, 28, 47, 0.55);
+  color: var(--mnh-dark-heading) !important;
+  border: 1.5px solid rgba(254, 212, 136, 0.58);
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.2s ease;
+}
+
+body.mnh-page .mnh-btn-outline-light:hover {
+  background-color: rgba(254, 212, 136, 0.14);
+  border-color: var(--mnh-gold-bright);
+  color: var(--mnh-gold-bright) !important;
+  transform: translateY(-2px);
+}
+
+body.mnh-page .mnh-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding: 18px 0 0;
+  margin: 0;
+  list-style: none;
+  border-top: 1px solid rgba(182, 138, 58, 0.35);
+}
+
+body.mnh-page .mnh-hero-meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--mnh-body) !important;
+}
+
+body.mnh-page .mnh-hero-meta .mnh-lucide {
+  width: 16px;
+  height: 16px;
+  color: var(--mnh-gold-dark);
+}
+
+/* Warm Champagne Gallery Visual Column (Zero dark overlay over photo!) */
+body.mnh-page .mnh-hero-visual {
+  position: relative;
+  padding: 14px;
+  border: 1px solid rgba(182, 138, 58, 0.5);
+  border-radius: 12px;
+  background-color: var(--mnh-hero-champagne);
+  box-shadow: 0 22px 48px rgba(37, 37, 37, 0.11);
+}
+
+body.mnh-page .mnh-hero-visual::before,
+body.mnh-page .mnh-hero-visual::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-color: var(--mnh-gold-accent);
+  border-style: solid;
+  pointer-events: none;
+}
+
+body.mnh-page .mnh-hero-visual::before {
+  top: -5px;
+  left: -5px;
+  border-width: 2px 0 0 2px;
+}
+
+body.mnh-page .mnh-hero-visual::after {
+  bottom: -5px;
+  right: -5px;
+  border-width: 0 2px 2px 0;
+}
+
+body.mnh-page .mnh-hero-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  aspect-ratio: 16 / 9;
+  background-color: var(--mnh-hero-champagne);
+}
+
+body.mnh-page main .mnh-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.mnh-page .mnh-hero-visual:hover .mnh-hero-img {
+  transform: scale(1.025);
+}
+
+body.mnh-page .mnh-hero-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 6px 4px;
+  font-size: 0.81rem;
+  color: var(--mnh-body) !important;
+}
+
+body.mnh-page .mnh-hero-caption strong {
+  color: var(--mnh-heading);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   SHARED SECTION STYLING & PROGRESSIVE ENHANCEMENT
+   ========================================================================== */
+body.mnh-page .mnh-section {
+  padding: clamp(56px, 6.2vw, 88px) 0;
+  scroll-margin-top: 122px;
+}
+
+body.mnh-page .mnh-section--white {
+  background-color: var(--mnh-white);
+  color: var(--mnh-body);
+}
+
+body.mnh-page .mnh-section--cream {
+  background-color: var(--mnh-cream);
+  color: var(--mnh-body);
+  border-top: 1px solid var(--mnh-border);
+  border-bottom: 1px solid var(--mnh-border);
+}
+
+body.mnh-page .mnh-section--ivory {
+  background-color: var(--mnh-hero-bg);
+  color: var(--mnh-body);
+  border-top: 1px solid rgba(182, 138, 58, 0.22);
+  border-bottom: 1px solid rgba(182, 138, 58, 0.22);
+}
+
+body.mnh-page .mnh-section--navy {
+  background-color: var(--mnh-navy);
+  background-image: linear-gradient(135deg, #0b1626 0%, #0e1c2f 100%);
+  color: var(--mnh-dark-body);
+  border-top: 3px solid var(--mnh-gold);
+}
+
+body.mnh-page .mnh-section-header {
+  max-width: 780px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+body.mnh-page .mnh-section-header--left {
+  margin-left: 0;
+  margin-right: auto;
+  text-align: left;
+  margin-bottom: 28px;
+}
+
+body.mnh-page .mnh-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mnh-gold-dark);
+  margin-bottom: 8px;
+}
+
+body.mnh-page .mnh-section--navy .mnh-kicker {
+  color: var(--mnh-gold-bright);
+}
+
+body.mnh-page main .mnh-section-title {
+  font-family: var(--mnh-font-display) !important;
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--mnh-heading) !important;
+  margin: 0 0 14px;
+}
+
+body.mnh-page main .mnh-section--navy .mnh-section-title,
+body.mnh-page .mnh-section--navy .mnh-section-title {
+  color: var(--mnh-dark-heading) !important;
+}
+
+body.mnh-page main .mnh-section-lead {
+  font-size: clamp(0.96rem, 1.08vw, 1.04rem);
+  line-height: 1.7;
+  color: var(--mnh-body) !important;
+  margin: 0 auto;
+}
+
+body.mnh-page .mnh-section-header--left .mnh-section-lead {
+  margin-left: 0;
+}
+
+body.mnh-page .mnh-section--navy .mnh-section-lead,
+body.mnh-page .mnh-section--navy .mnh-jurisdiction-note {
+  color: var(--mnh-dark-body) !important;
+}
+
+body.mnh-page .mnh-btn-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  min-height: 46px;
+  border-radius: 6px;
+  background-color: var(--mnh-navy);
+  color: var(--mnh-gold-bright) !important;
+  border: 1.5px solid var(--mnh-navy);
+  font-size: 0.91rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: background-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+}
+
+body.mnh-page .mnh-btn-navy:hover {
+  background-color: var(--mnh-navy-mid);
+  transform: translateY(-2px);
+  box-shadow: var(--mnh-shadow-md);
+}
+
+/* Progressive enhancement reveal: always visible (opacity: 1), gentle transform glide only */
+body.mnh-page .mnh-reveal {
+  opacity: 1;
+  visibility: visible;
+}
+
+body.mnh-page .mnh-reveal.is-animated-in {
+  animation: mnhSoftArrive 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--mnh-delay, 0ms);
+}
+
+@keyframes mnhSoftArrive {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   SECTION 3: UNDERSTANDING MEDICAL NEGLIGENCE
+   ========================================================================== */
+body.mnh-page .mnh-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(28px, 4vw, 52px);
+  align-items: start;
+}
+
+@media (max-width: 991.98px) {
+  body.mnh-page .mnh-intro-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.mnh-page main .mnh-intro-prose p {
+  font-size: 1.01rem;
+  line-height: 1.76;
+  color: var(--mnh-body) !important;
+  margin-bottom: 16px;
+}
+
+body.mnh-page main .mnh-intro-prose strong {
+  color: var(--mnh-heading);
+}
+
+body.mnh-page .mnh-distinction-box {
+  margin-top: 22px;
+  padding: 20px 22px;
+  background-color: var(--mnh-hero-bg);
+  border: 1px solid var(--mnh-badge-border-light);
+  border-left: 4px solid var(--mnh-gold-dark);
+  border-radius: 0 8px 8px 0;
+}
+
+body.mnh-page main .mnh-distinction-box h3 {
+  font-size: 1.32rem;
+  margin: 0 0 8px;
+  color: var(--mnh-heading) !important;
+}
+
+body.mnh-page main .mnh-distinction-box p {
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--mnh-body) !important;
+  margin: 0;
+}
+
+body.mnh-page .mnh-pillars-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+@media (max-width: 575.98px) {
+  body.mnh-page .mnh-pillars-mini-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.mnh-page .mnh-pillar-item {
+  background-color: var(--mnh-white);
+  border: 1px solid var(--mnh-border);
+  border-radius: 8px;
+  padding: 16px 16px;
+  box-shadow: var(--mnh-shadow-sm);
+}
+
+body.mnh-page .mnh-pillar-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mnh-gold-dark);
+  margin-bottom: 4px;
+}
+
+body.mnh-page main .mnh-pillar-item h3 {
+  font-size: 1.18rem;
+  color: var(--mnh-heading) !important;
+  margin: 0 0 6px;
+}
+
+body.mnh-page main .mnh-pillar-item p {
+  font-size: 0.87rem;
+  line-height: 1.56;
+  color: var(--mnh-body) !important;
+  margin: 0;
+}
+
+body.mnh-page .mnh-figure-card {
+  margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--mnh-badge-border-light);
+  background-color: var(--mnh-hero-bg);
+  box-shadow: var(--mnh-shadow-md);
+}
+
+body.mnh-page .mnh-figure-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+body.mnh-page .mnh-figure-card figcaption {
+  padding: 16px 20px;
+  font-size: 0.87rem;
+  line-height: 1.6;
+  color: var(--mnh-body) !important;
+  background-color: var(--mnh-hero-champagne);
+  border-top: 2px solid var(--mnh-gold-accent);
+}
+
+body.mnh-page .mnh-editorial-quote {
+  margin-top: 22px;
+  padding: 20px 24px;
+  background-color: var(--mnh-hero-bg);
+  border-left: 3px solid var(--mnh-gold-accent);
+  border-radius: 0 8px 8px 0;
+  font-size: 1.24rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.48;
+  color: var(--mnh-heading) !important;
+}
+
+body.mnh-page .mnh-editorial-quote cite {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--mnh-font-body);
+  font-size: 0.78rem;
+  font-style: normal;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mnh-gold-dark);
+}
+
+/* ==========================================================================
+   SECTION 4: TEN SERVICE CARDS
+   ========================================================================== */
+body.mnh-page .mnh-services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 767.98px) {
+  body.mnh-page .mnh-services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.mnh-page .mnh-service-card {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  background-color: var(--mnh-white);
+  border: 1px solid var(--mnh-border);
+  border-radius: 10px;
+  padding: 24px 24px;
+  box-shadow: var(--mnh-shadow-sm);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+body.mnh-page .mnh-service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--mnh-shadow-md);
+  border-color: var(--mnh-gold-accent);
+}
+
+body.mnh-page .mnh-service-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  background-color: var(--mnh-hero-bg);
+  color: var(--mnh-gold-dark);
+  border: 1px solid var(--mnh-badge-border-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.22s ease, transform 0.22s ease, color 0.22s ease;
+}
+
+body.mnh-page .mnh-service-card:hover .mnh-service-icon {
+  background-color: var(--mnh-navy);
+  color: var(--mnh-gold-bright);
+  transform: scale(1.04);
+}
+
+body.mnh-page .mnh-service-body {
+  flex: 1;
+  min-width: 0;
+}
+
+body.mnh-page .mnh-service-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+body.mnh-page main .mnh-service-card h3 {
+  font-size: 1.32rem;
+  line-height: 1.25;
+  margin: 0;
+  color: var(--mnh-heading) !important;
+}
+
+body.mnh-page .mnh-service-num {
+  font-family: var(--mnh-font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--mnh-gold-dark);
+  flex-shrink: 0;
+}
+
+body.mnh-page main .mnh-service-card p {
+  font-size: 0.91rem;
+  line-height: 1.62;
+  color: var(--mnh-body) !important;
+  margin: 0 0 12px;
+}
+
+body.mnh-page main .mnh-service-card p a {
+  color: var(--mnh-gold-dark) !important;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+body.mnh-page .mnh-service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--mnh-heading) !important;
+  text-decoration: none !important;
+}
+
+body.mnh-page .mnh-service-link:hover {
+  color: var(--mnh-gold-dark) !important;
+}
+
+@media (max-width: 480px) {
+  body.mnh-page .mnh-service-card {
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 18px;
+  }
+}
+
+/* ==========================================================================
+   SECTION 5: COMMON SITUATIONS ACCORDION
+   ========================================================================== */
+body.mnh-page .mnh-situations-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 4vw, 48px);
+  align-items: start;
+}
+
+@media (max-width: 991.98px) {
+  body.mnh-page .mnh-situations-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.mnh-page .mnh-sticky-panel {
+  position: sticky;
+  top: 132px;
+}
+
+@media (max-width: 991.98px) {
+  body.mnh-page .mnh-sticky-panel {
+    position: static;
+  }
+}
+
+body.mnh-page .mnh-evid-callout {
+  background-color: var(--mnh-navy);
+  color: var(--mnh-dark-body);
+  border-radius: 10px;
+  padding: 24px 24px;
+  border: 1px solid rgba(201, 162, 77, 0.4);
+  box-shadow: var(--mnh-shadow-md);
+}
+
+body.mnh-page main .mnh-evid-callout h3 {
+  font-size: 1.45rem;
+  color: var(--mnh-gold-bright) !important;
+  margin: 0 0 10px;
+}
+
+body.mnh-page main .mnh-evid-callout p {
+  font-size: 0.92rem;
+  line-height: 1.66;
+  color: var(--mnh-dark-body) !important;
+  margin: 0 0 12px;
+}
+
+body.mnh-page main .mnh-evid-callout p:last-child {
+  margin-bottom: 0;
+}
+
+body.mnh-page .mnh-accordion {
+  display: grid;
+  gap: 12px;
+}
+
+body.mnh-page .mnh-acc-item {
+  background-color: var(--mnh-white);
+  border: 1px solid var(--mnh-border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.mnh-page .mnh-acc-item.is-open {
+  border-color: var(--mnh-gold-accent);
+  box-shadow: var(--mnh-shadow-sm);
+}
+
+body.mnh-page .mnh-acc-item h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+body.mnh-page .mnh-acc-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 20px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--mnh-heading);
+}
+
+body.mnh-page .mnh-acc-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+body.mnh-page .mnh-acc-idx {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  background-color: var(--mnh-badge-bg-light);
+  border: 1px solid var(--mnh-badge-border-light);
+  color: var(--mnh-badge-text-light);
+  font-family: var(--mnh-font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+body.mnh-page .mnh-acc-item.is-open .mnh-acc-idx {
+  background-color: var(--mnh-navy);
+  border-color: var(--mnh-navy);
+  color: var(--mnh-gold-bright);
+}
+
+body.mnh-page .mnh-acc-title {
+  font-family: var(--mnh-font-display);
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--mnh-heading);
+}
+
+body.mnh-page .mnh-acc-chevron {
+  width: 19px;
+  height: 19px;
+  color: var(--mnh-gold-dark);
+  transition: transform 0.28s ease;
+  flex-shrink: 0;
+}
+
+body.mnh-page .mnh-acc-item.is-open .mnh-acc-chevron {
+  transform: rotate(180deg);
+}
+
+body.mnh-page .mnh-acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.mnh-page .mnh-acc-item.is-open .mnh-acc-panel {
+  grid-template-rows: 1fr;
+}
+
+body.mnh-page .mnh-acc-panel-inner {
+  overflow: hidden;
+}
+
+body.mnh-page .mnh-acc-panel-body {
+  padding: 0 20px 20px 64px;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--mnh-body);
+}
+
+@media (max-width: 575.98px) {
+  body.mnh-page .mnh-acc-panel-body {
+    padding: 0 18px 18px 18px;
+  }
+}
+
+/* Explicit p selector overrides global style.css:384 rgba white text! */
+body.mnh-page main .mnh-acc-panel-body p {
+  color: var(--mnh-body) !important;
+  margin: 0 0 12px;
+}
+
+body.mnh-page .mnh-evidence-pill {
+  background-color: var(--mnh-hero-bg);
+  border: 1px solid var(--mnh-badge-border-light);
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 0.87rem;
+  line-height: 1.58;
+  color: var(--mnh-heading);
+}
+
+/* ==========================================================================
+   SECTION 6: LEGAL FRAMEWORK IN INDIA
+   ========================================================================== */
+body.mnh-page .mnh-laws-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 991.98px) {
+  body.mnh-page .mnh-laws-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  body.mnh-page .mnh-laws-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.mnh-page .mnh-law-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--mnh-white);
+  border: 1px solid var(--mnh-border);
+  border-top: 3px solid var(--mnh-gold-accent);
+  border-radius: 8px;
+  padding: 24px 22px;
+  box-shadow: var(--mnh-shadow-sm);
+}
+
+body.mnh-page .mnh-law-card--reference {
+  background-color: var(--mnh-navy);
+  background-image: linear-gradient(155deg, #0e1c2f 0%, #081322 100%);
+  color: var(--mnh-dark-body);
+  border-color: var(--mnh-gold);
+}
+
+body.mnh-page .mnh-law-badge {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background-color: var(--mnh-badge-bg-light);
+  color: var(--mnh-badge-text-light);
+  border: 1px solid var(--mnh-badge-border-light);
+  margin-bottom: 11px;
+}
+
+body.mnh-page .mnh-law-card--reference .mnh-law-badge {
+  background-color: #172B47;
+  color: var(--mnh-gold-bright);
+  border-color: rgba(254, 212, 136, 0.45);
+}
+
+body.mnh-page main .mnh-law-card h3 {
+  font-size: 1.32rem;
+  line-height: 1.24;
+  color: var(--mnh-heading) !important;
+  margin: 0 0 10px;
+}
+
+body.mnh-page main .mnh-law-card--reference h3 {
+  color: var(--mnh-dark-heading) !important;
+}
+
+body.mnh-page main .mnh-law-card p {
+  font-size: 0.91rem;
+  line-height: 1.64;
+  color: var(--mnh-body) !important;
+  margin: 0 0 14px;
+  flex-grow: 1;
+}
+
+body.mnh-page main .mnh-law-card--reference p {
+  color: var(--mnh-dark-body) !important;
+}
+
+body.mnh-page .mnh-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--mnh-gold-bright) !important;
+  text-decoration: none;
+  padding-top: 10px;
+  border-top: 1px solid rgba(254, 212, 136, 0.28);
+}
+
+body.mnh-page .mnh-ext-link:hover {
+  text-decoration: underline;
+}
+
+body.mnh-page .mnh-framework-note {
+  margin-top: 24px;
+  padding: 16px 20px;
+  background-color: var(--mnh-white);
+  border: 1px solid var(--mnh-border);
+  border-left: 3px solid var(--mnh-navy);
+  border-radius: 6px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--mnh-body);
+}
+
+body.mnh-page .mnh-framework-note .mnh-lucide {
+  color: var(--mnh-gold-dark);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   SECTION 7: FIVE-STEP LEGAL PROCESS TIMELINE
+   ========================================================================== */
+body.mnh-page ol.mnh-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  position: relative;
+}
+
+body.mnh-page ol.mnh-timeline::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: 44px;
+  right: 44px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--mnh-gold-accent), var(--mnh-gold), var(--mnh-gold-accent));
+  opacity: 0.48;
+  z-index: 0;
+}
+
+@media (max-width: 1100px) {
+  body.mnh-page ol.mnh-timeline {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  body.mnh-page ol.mnh-timeline::before {
+    display: none;
+  }
+}
+
+body.mnh-page .mnh-step {
+  position: relative;
+  z-index: 1;
+  background-color: var(--mnh-white);
+  border: 1px solid var(--mnh-border);
+  border-radius: 8px;
+  padding: 20px 18px;
+  box-shadow: var(--mnh-shadow-sm);
+}
+
+body.mnh-page .mnh-step-marker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+body.mnh-page .mnh-step-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--mnh-navy);
+  color: var(--mnh-gold-bright);
+  border: 2px solid var(--mnh-gold);
+  font-family: var(--mnh-font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.mnh-page .mnh-step-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mnh-gold-dark);
+}
+
+body.mnh-page main .mnh-step h3 {
+  font-size: 1.24rem;
+  color: var(--mnh-heading) !important;
+  margin: 0 0 8px;
+}
+
+body.mnh-page main .mnh-step p {
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: var(--mnh-body) !important;
+  margin: 0;
+}
+
+/* ==========================================================================
+   SECTION 8: INTERACTIVE DOCUMENT CHECKLIST
+   ========================================================================== */
+body.mnh-page .mnh-checklist-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(24px, 3.5vw, 40px);
+  align-items: start;
+}
+
+@media (max-width: 991.98px) {
+  body.mnh-page .mnh-checklist-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.mnh-page .mnh-checklist-shell {
+  background-color: var(--mnh-white);
+  border: 1px solid var(--mnh-border);
+  border-radius: 10px;
+  padding: clamp(20px, 3vw, 30px);
+  box-shadow: var(--mnh-shadow-sm);
+}
+
+body.mnh-page .mnh-checklist-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--mnh-border);
+  margin-bottom: 18px;
+}
+
+body.mnh-page .mnh-checklist-progress-wrap {
+  flex: 1 1 240px;
+}
+
+body.mnh-page .mnh-checklist-count {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--mnh-heading);
+  margin-bottom: 7px;
+}
+
+body.mnh-page .mnh-progress-track {
+  width: 100%;
+  height: 7px;
+  background-color: rgba(37, 37, 37, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+body.mnh-page .mnh-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--mnh-gold-dark) 0%, var(--mnh-gold) 100%);
+  transition: width 0.25s ease;
+}
+
+body.mnh-page .mnh-checklist-reset {
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--mnh-border);
+  background-color: var(--mnh-hero-bg);
+  color: var(--mnh-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+body.mnh-page .mnh-checklist-reset:hover {
+  border-color: var(--mnh-gold-accent);
+  background-color: var(--mnh-hero-champagne);
+}
+
+body.mnh-page .mnh-checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 575.98px) {
+  body.mnh-page .mnh-checklist-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.mnh-page .mnh-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 7px;
+  background-color: var(--mnh-cream);
+  border: 1px solid var(--mnh-border);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+body.mnh-page .mnh-check-item:hover {
+  border-color: var(--mnh-gold-accent);
+}
+
+body.mnh-page .mnh-check-item.is-checked {
+  background-color: var(--mnh-badge-bg-light);
+  border-color: var(--mnh-gold-accent);
+}
+
+body.mnh-page .mnh-check-input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--mnh-navy);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+body.mnh-page .mnh-check-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.42;
+  color: var(--mnh-heading);
+}
+
+body.mnh-page .mnh-checklist-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--mnh-border);
+}
+
+body.mnh-page .mnh-checklist-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  line-height: 1.56;
+  color: var(--mnh-supporting);
+}
+
+body.mnh-page .mnh-checklist-note .mnh-lucide {
+  color: var(--mnh-gold-dark);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   SECTION 9 & 10: ELIGIBILITY & TRUST FACTORS
+   ========================================================================== */
+body.mnh-page .mnh-eligibility-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 4vw, 52px);
+  align-items: center;
+}
+
+@media (max-width: 991.98px) {
+  body.mnh-page .mnh-eligibility-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.mnh-page .mnh-eligibility-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: grid;
+  gap: 12px;
+}
+
+body.mnh-page .mnh-eligibility-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background-color: var(--mnh-white);
+  border: 1px solid var(--mnh-border);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--mnh-heading) !important;
+}
+
+body.mnh-page .mnh-eligibility-list .mnh-lucide {
+  color: var(--mnh-gold-dark);
+  margin-top: 2px;
+}
+
+body.mnh-page main .mnh-standing-note {
+  padding: 14px 16px;
+  border-left: 3px solid var(--mnh-gold-accent);
+  background-color: var(--mnh-hero-bg);
+  font-size: 0.89rem;
+  line-height: 1.58;
+  color: var(--mnh-body) !important;
+  border-radius: 0 6px 6px 0;
+}
+
+body.mnh-page .mnh-why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 991.98px) {
+  body.mnh-page .mnh-why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  body.mnh-page .mnh-why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.mnh-page .mnh-why-card {
+  background-color: var(--mnh-cream);
+  border: 1px solid var(--mnh-border);
+  border-radius: 10px;
+  padding: 24px 22px;
+  box-shadow: var(--mnh-shadow-sm);
+}
+
+body.mnh-page .mnh-why-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background-color: var(--mnh-hero-bg);
+  border: 1px solid var(--mnh-badge-border-light);
+  color: var(--mnh-gold-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+body.mnh-page main .mnh-why-card h3 {
+  font-size: 1.28rem;
+  color: var(--mnh-heading) !important;
+  margin: 0 0 8px;
+}
+
+body.mnh-page main .mnh-why-card p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--mnh-body) !important;
+  margin: 0;
+}
+
+/* ==========================================================================
+   SECTION 11: LOCAL TAMIL NADU & NRI ASSISTANCE (RETAINED DARK SECTION)
+   ========================================================================== */
+body.mnh-page .mnh-jurisdiction-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 4vw, 48px);
+  align-items: start;
+}
+
+@media (max-width: 991.98px) {
+  body.mnh-page .mnh-jurisdiction-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.mnh-page .mnh-city-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+body.mnh-page .mnh-city-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background-color: #162944;
+  border: 1px solid rgba(254, 212, 136, 0.4);
+  color: var(--mnh-dark-heading) !important;
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+
+body.mnh-page .mnh-city-chips .mnh-lucide {
+  width: 15px;
+  height: 15px;
+  color: var(--mnh-gold-bright);
+}
+
+body.mnh-page .mnh-section--navy .mnh-jurisdiction-note {
+  color: var(--mnh-dark-supporting) !important;
+  font-size: 0.93rem;
+  line-height: 1.68;
+}
+
+body.mnh-page .mnh-nri-card {
+  background-color: var(--mnh-white);
+  color: var(--mnh-body);
+  border-radius: 10px;
+  border-top: 4px solid var(--mnh-gold);
+  padding: 26px 24px;
+  box-shadow: var(--mnh-shadow-lg);
+}
+
+body.mnh-page main .mnh-nri-card h3 {
+  font-size: 1.48rem;
+  margin: 0 0 10px;
+  color: var(--mnh-heading) !important;
+}
+
+body.mnh-page main .mnh-nri-card p {
+  font-size: 0.92rem;
+  line-height: 1.64;
+  color: var(--mnh-body) !important;
+  margin: 0 0 14px;
+}
+
+body.mnh-page main .mnh-nri-card ul {
+  margin: 0 0 18px;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+body.mnh-page main .mnh-nri-card li {
+  font-size: 0.89rem;
+  line-height: 1.56;
+  color: var(--mnh-body) !important;
+}
+
+/* ==========================================================================
+   SECTION 12: FAQ ACCORDION
+   ========================================================================== */
+body.mnh-page .mnh-faq-wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+
+body.mnh-page .mnh-faq-item {
+  background-color: var(--mnh-cream);
+  border: 1px solid var(--mnh-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+body.mnh-page .mnh-faq-item.is-open {
+  border-color: var(--mnh-gold-accent);
+  background-color: var(--mnh-white);
+  box-shadow: var(--mnh-shadow-sm);
+}
+
+body.mnh-page .mnh-faq-item h3 {
+  margin: 0;
+}
+
+body.mnh-page .mnh-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--mnh-font-display) !important;
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--mnh-heading);
+}
+
+body.mnh-page .mnh-faq-chevron {
+  width: 19px;
+  height: 19px;
+  color: var(--mnh-gold-dark);
+  flex-shrink: 0;
+  transition: transform 0.28s ease;
+}
+
+body.mnh-page .mnh-faq-item.is-open .mnh-faq-chevron {
+  transform: rotate(180deg);
+}
+
+body.mnh-page .mnh-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.mnh-page .mnh-faq-item.is-open .mnh-faq-panel {
+  grid-template-rows: 1fr;
+}
+
+body.mnh-page .mnh-faq-panel-inner {
+  overflow: hidden;
+}
+
+body.mnh-page .mnh-faq-panel-body,
+body.mnh-page main .mnh-faq-panel-body p {
+  padding: 0 22px 20px;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--mnh-body) !important;
+}
+
+body.mnh-page .mnh-faq-panel-body a {
+  color: var(--mnh-heading);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--mnh-gold-accent);
+}
+
+/* ==========================================================================
+   SECTION 13: RELATED LEGAL GUIDES & PRACTICE AREAS
+   ========================================================================== */
+body.mnh-page .mnh-articles-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 28px;
+}
+
+body.mnh-page .mnh-articles-header-row .mnh-section-header {
+  margin: 0;
+  max-width: 720px;
+}
+
+body.mnh-page .mnh-articles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 991.98px) {
+  body.mnh-page .mnh-articles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  body.mnh-page .mnh-articles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.mnh-page .mnh-article-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--mnh-white);
+  border: 1px solid var(--mnh-border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--mnh-shadow-sm);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+body.mnh-page .mnh-article-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--mnh-shadow-md);
+  border-color: var(--mnh-gold-accent);
+}
+
+body.mnh-page .mnh-article-thumb-link {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--mnh-hero-champagne);
+}
+
+body.mnh-page .mnh-article-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+body.mnh-page .mnh-article-card:hover .mnh-article-thumb {
+  transform: scale(1.04);
+}
+
+body.mnh-page .mnh-article-body {
+  padding: 18px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+body.mnh-page .mnh-article-cat {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background-color: var(--mnh-badge-bg-light);
+  border: 1px solid var(--mnh-badge-border-light);
+  color: var(--mnh-badge-text-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+body.mnh-page main .mnh-article-card h3 {
+  font-family: var(--mnh-font-display) !important;
+  font-size: 1.25rem;
+  line-height: 1.28;
+  margin: 0 0 8px;
+}
+
+body.mnh-page main .mnh-article-card h3 a {
+  color: var(--mnh-heading) !important;
+  text-decoration: none;
+}
+
+body.mnh-page main .mnh-article-card h3 a:hover {
+  color: var(--mnh-gold-dark) !important;
+}
+
+body.mnh-page main .mnh-article-desc {
+  font-size: 0.87rem;
+  line-height: 1.58;
+  color: var(--mnh-body) !important;
+  margin: 0 0 14px;
+  flex-grow: 1;
+}
+
+body.mnh-page .mnh-article-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--mnh-heading);
+  text-decoration: none;
+  padding-top: 12px;
+  border-top: 1px solid var(--mnh-border);
+}
+
+body.mnh-page .mnh-article-card:hover .mnh-article-more {
+  color: var(--mnh-gold-dark);
+}
+
+body.mnh-page .mnh-related-pa-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+@media (max-width: 767.98px) {
+  body.mnh-page .mnh-related-pa-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.mnh-page .mnh-related-pa-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--mnh-white);
+  border: 1px solid var(--mnh-border);
+  border-radius: 8px;
+  padding: 20px 18px;
+  text-decoration: none;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+body.mnh-page .mnh-related-pa-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--mnh-shadow-sm);
+  border-color: var(--mnh-gold-accent);
+}
+
+body.mnh-page .mnh-related-pa-tag {
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mnh-gold-dark);
+  margin-bottom: 6px;
+}
+
+body.mnh-page main .mnh-related-pa-card h3 {
+  font-size: 1.22rem;
+  line-height: 1.28;
+  color: var(--mnh-heading) !important;
+  margin: 0 0 7px;
+}
+
+body.mnh-page main .mnh-related-pa-card p {
+  font-size: 0.86rem;
+  line-height: 1.56;
+  color: var(--mnh-body) !important;
+  margin: 0 0 12px;
+  flex-grow: 1;
+}
+
+body.mnh-page .mnh-related-pa-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--mnh-heading);
+}
+
+/* ==========================================================================
+   SECTION 14: FINAL CTA & WEB3FORMS ENQUIRY
+   ========================================================================== */
+body.mnh-page .mnh-cta-section {
+  background-color: var(--mnh-navy);
+  background-image: linear-gradient(135deg, #0E1C2F 0%, #081322 100%);
+  color: var(--mnh-dark-body);
+  padding: clamp(54px, 5.5vw, 76px) 0;
+  border-top: 3px solid var(--mnh-gold);
+  scroll-margin-top: 120px;
+}
+
+body.mnh-page .mnh-cta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  border-radius: 4px;
+  background-color: #172B47;
+  border: 1px solid rgba(254, 212, 136, 0.45);
+  color: var(--mnh-gold-bright) !important;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+body.mnh-page main .mnh-cta-section h2 {
+  font-family: var(--mnh-font-display) !important;
+  color: var(--mnh-dark-heading) !important;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  line-height: 1.16;
+  margin: 0 0 12px;
+}
+
+body.mnh-page main .mnh-cta-lead {
+  color: var(--mnh-dark-body) !important;
+  font-size: 0.98rem;
+  line-height: 1.66;
+  margin: 0 0 22px;
+  max-width: 540px;
+}
+
+body.mnh-page main .mnh-cta-channels {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: grid;
+  gap: 11px;
+}
+
+body.mnh-page main .mnh-cta-channels li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--mnh-dark-supporting) !important;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+body.mnh-page .mnh-cta-channels .mnh-lucide {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  color: var(--mnh-gold-bright);
+}
+
+body.mnh-page .mnh-cta-channels a {
+  color: var(--mnh-gold-bright) !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.mnh-page .mnh-cta-channels a:hover {
+  text-decoration: underline;
+}
+
+body.mnh-page .mnh-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+body.mnh-page .mnh-enquiry-card {
+  background-color: var(--mnh-white);
+  border: 1px solid var(--mnh-badge-border-light);
+  border-top: 4px solid var(--mnh-gold-accent);
+  border-radius: 10px;
+  padding: 28px 26px;
+  box-shadow: var(--mnh-shadow-lg);
+  color: var(--mnh-body);
+}
+
+body.mnh-page main .mnh-enquiry-card h3 {
+  font-size: 1.65rem;
+  color: var(--mnh-heading) !important;
+  margin: 0 0 6px;
+}
+
+body.mnh-page main .mnh-enquiry-sub {
+  font-size: 0.875rem;
+  color: var(--mnh-body) !important;
+  line-height: 1.55;
+  margin: 0 0 18px;
+}
+
+body.mnh-page main .mnh-enquiry-sub a {
+  color: var(--mnh-heading);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--mnh-gold-accent);
+}
+
+body.mnh-page .mnh-form-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--mnh-heading) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+}
+
+body.mnh-page .mnh-form-control,
+body.mnh-page .mnh-form-select {
+  width: 100%;
+  padding: 10px 13px;
+  font-size: 0.91rem;
+  color: var(--mnh-heading);
+  background-color: #fafafc;
+  border: 1px solid rgba(37, 37, 37, 0.2);
+  border-radius: 6px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+body.mnh-page .mnh-form-control::placeholder {
+  color: var(--mnh-supporting);
+  opacity: 0.9;
+}
+
+body.mnh-page .mnh-form-control:focus,
+body.mnh-page .mnh-form-select:focus {
+  background-color: var(--mnh-white);
+  border-color: var(--mnh-gold-accent);
+  box-shadow: 0 0 0 3px rgba(182, 138, 58, 0.2);
+  outline: none;
+}
+
+body.mnh-page .mnh-privacy-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--mnh-heading);
+  background-color: var(--mnh-hero-bg);
+  border: 1px solid var(--mnh-badge-border-light);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+body.mnh-page .mnh-consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.81rem;
+  line-height: 1.5;
+  color: var(--mnh-body) !important;
+  background-color: var(--mnh-cream);
+  border: 1px solid var(--mnh-border);
+  border-radius: 6px;
+  padding: 11px 12px;
+  cursor: pointer;
+}
+
+body.mnh-page .mnh-consent-check input {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: var(--mnh-navy);
+  flex-shrink: 0;
+}
+
+body.mnh-page .mnh-submit-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: 6px;
+  background-color: var(--mnh-navy);
+  color: var(--mnh-gold-bright) !important;
+  border: 1.5px solid var(--mnh-navy);
+  font-size: 0.93rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  transition: background-color 0.22s ease, transform 0.2s ease;
+}
+
+body.mnh-page .mnh-submit-btn:hover:not(:disabled) {
+  background-color: var(--mnh-navy-mid);
+  transform: translateY(-1px);
+}
+
+body.mnh-page .mnh-submit-btn:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+@media (max-width: 767.98px) {
+  body.mnh-page .mnh-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body.mnh-page .mnh-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body.mnh-page .mnh-enquiry-card {
+    padding: 22px 18px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body.mnh-page main .mnh-hero-img,
+  body.mnh-page .mnh-service-card,
+  body.mnh-page .mnh-acc-panel,
+  body.mnh-page .mnh-acc-chevron,
+  body.mnh-page .mnh-faq-panel,
+  body.mnh-page .mnh-faq-chevron,
+  body.mnh-page .mnh-article-card,
+  body.mnh-page .mnh-article-thumb,
+  body.mnh-page .mnh-related-pa-card,
+  body.mnh-page .mnh-reveal.is-animated-in {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

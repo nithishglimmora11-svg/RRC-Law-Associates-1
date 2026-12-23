@@ -1,0 +1,2203 @@
+/* ==========================================================================
+   RRC Law Associates — Motor Accident Claims & Compensation Practice Area
+   Scoped strictly under body.motor-accident-page so global topbar, header,
+   navigation, footer, WhatsApp float, and AI chatbot remain untouched.
+   ========================================================================== */
+
+body.motor-accident-page {
+  --mact-navy: #0E1C2F;
+  --mact-navy-deep: #081322;
+  --mact-navy-mid: #162944;
+  --mact-gold: #c9a24d;
+  --mact-gold-accent: #B68A3A;
+  --mact-gold-dark: #775A19;
+  --mact-gold-bright: #FED488;
+  --mact-badge-bg-light: #F6EFE1;
+  --mact-badge-text-light: #5C4410;
+  --mact-badge-border-light: rgba(182, 138, 58, 0.45);
+  --mact-hero-bg: #F6F1E8;
+  --mact-hero-champagne: #EDE3D2;
+  --mact-cream: #f9f7f3;
+  --mact-ivory: #f3ede2;
+  --mact-white: #ffffff;
+  --mact-heading: #252525;
+  --mact-body: #55514B;
+  --mact-supporting: #68635C;
+  --mact-dark-heading: #FFFFFF;
+  --mact-dark-body: #E6E1D8;
+  --mact-dark-supporting: #D5D0C7;
+  --mact-border: rgba(37, 37, 37, 0.12);
+  --mact-shadow-sm: 0 4px 14px rgba(37, 37, 37, 0.05);
+  --mact-shadow-md: 0 12px 30px rgba(37, 37, 37, 0.09);
+  --mact-shadow-lg: 0 20px 44px rgba(8, 19, 34, 0.16);
+  --mact-font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --mact-font-body: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  background-color: var(--mact-cream) !important;
+  color: var(--mact-body) !important;
+  font-family: var(--mact-font-body) !important;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 126px;
+}
+
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: 110px;
+  }
+}
+
+/* Skip Link */
+body.motor-accident-page .skip-link {
+  position: absolute;
+  top: -64px;
+  left: 16px;
+  background: var(--mact-navy-deep);
+  color: var(--mact-gold-bright);
+  border: 1px solid var(--mact-gold);
+  padding: 9px 16px;
+  z-index: 99999;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: top 0.2s ease;
+}
+
+body.motor-accident-page .skip-link:focus {
+  top: 14px;
+}
+
+/* Scoped Container & Media */
+body.motor-accident-page main .container {
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(16px, 2.5vw, 32px);
+  padding-right: clamp(16px, 2.5vw, 32px);
+}
+
+body.motor-accident-page main img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Mobile Drawer Parity */
+body.motor-accident-page .mobile-menu {
+  max-width: min(350px, 100vw) !important;
+}
+
+body.motor-accident-page .mobile-menu .close-menu {
+  align-self: flex-end;
+  line-height: 1;
+  padding: 2px 6px;
+}
+
+body.motor-accident-page .mobile-menu .m-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 500;
+  display: block;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  text-align: left;
+}
+
+body.motor-accident-page .mobile-menu .m-trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+body.motor-accident-page .mobile-menu .m-submenu .m-sub-item.active {
+  color: var(--mact-gold-bright) !important;
+  font-weight: 600;
+}
+
+/* Scoped Typography Baseline (Neutralizing unscoped global rules in style.css) */
+body.motor-accident-page main h1,
+body.motor-accident-page main h2,
+body.motor-accident-page main h3,
+body.motor-accident-page main h4,
+body.motor-accident-page main .mact-editorial-quote {
+  font-family: var(--mact-font-display);
+  color: var(--mact-heading);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+body.motor-accident-page main p,
+body.motor-accident-page main li {
+  font-family: var(--mact-font-body);
+  color: var(--mact-body);
+}
+
+body.motor-accident-page main label,
+body.motor-accident-page main input,
+body.motor-accident-page main select,
+body.motor-accident-page main textarea,
+body.motor-accident-page main button {
+  font-family: var(--mact-font-body);
+}
+
+body.motor-accident-page main a:focus-visible,
+body.motor-accident-page main button:focus-visible,
+body.motor-accident-page main input:focus-visible,
+body.motor-accident-page main select:focus-visible,
+body.motor-accident-page main textarea:focus-visible {
+  outline: 2px solid var(--mact-gold-accent);
+  outline-offset: 3px;
+}
+
+body.motor-accident-page .mact-lucide {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.75;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   SECTION 1 & 2: WARM IVORY & CHAMPAGNE SPLIT HERO + BREADCRUMB
+   ========================================================================== */
+body.motor-accident-page .mact-hero {
+  position: relative;
+  background-color: var(--mact-hero-bg);
+  background-image:
+    radial-gradient(circle at 92% 18%, var(--mact-hero-champagne) 0%, rgba(237, 227, 210, 0) 48%),
+    linear-gradient(135deg, var(--mact-hero-bg) 0%, #F2EBDE 55%, var(--mact-hero-champagne) 100%);
+  color: var(--mact-heading);
+  margin-top: var(--mact-header-offset, 116px);
+  padding: clamp(32px, 4.5vw, 56px) 0 clamp(46px, 5.5vw, 72px);
+  border-bottom: 2px solid rgba(182, 138, 58, 0.38);
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  body.motor-accident-page .mact-hero {
+    margin-top: var(--mact-header-offset, 106px);
+    padding: 26px 0 44px;
+  }
+}
+
+body.motor-accident-page .mact-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(90deg, rgba(182, 138, 58, 0.06) 1px, transparent 1px);
+  background-size: 112px 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+body.motor-accident-page .mact-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+body.motor-accident-page .mact-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+@media (max-width: 991.98px) {
+  body.motor-accident-page .mact-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* Integrated Breadcrumb inside Hero */
+body.motor-accident-page .mact-breadcrumb-bar {
+  margin: 0 0 18px;
+  padding: 0;
+}
+
+body.motor-accident-page .mact-breadcrumb-bar ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+body.motor-accident-page .mact-breadcrumb-bar li {
+  color: var(--mact-supporting) !important;
+  display: inline-flex;
+  align-items: center;
+}
+
+body.motor-accident-page .mact-breadcrumb-bar a {
+  color: var(--mact-supporting) !important;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+body.motor-accident-page .mact-breadcrumb-bar a:hover {
+  color: var(--mact-gold-dark) !important;
+  text-decoration: underline;
+}
+
+body.motor-accident-page .mact-breadcrumb-bar .mact-bc-sep {
+  color: var(--mact-gold-accent);
+  font-weight: 700;
+  user-select: none;
+}
+
+body.motor-accident-page .mact-breadcrumb-bar li[aria-current="page"] {
+  color: var(--mact-heading) !important;
+  font-weight: 700;
+}
+
+body.motor-accident-page .mact-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 4px;
+  background-color: var(--mact-hero-champagne);
+  border: 1px solid rgba(182, 138, 58, 0.55);
+  color: var(--mact-gold-dark) !important;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+body.motor-accident-page .mact-hero-eyebrow .mact-lucide {
+  width: 16px;
+  height: 16px;
+  color: var(--mact-gold-accent);
+}
+
+body.motor-accident-page main .mact-hero-title {
+  font-family: var(--mact-font-display) !important;
+  font-size: clamp(2.35rem, 4.3vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--mact-heading) !important;
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+
+body.motor-accident-page main .mact-hero-subtitle {
+  font-family: var(--mact-font-display) !important;
+  font-size: clamp(1.22rem, 1.8vw, 1.55rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--mact-gold-dark) !important;
+  margin: 0 0 16px;
+}
+
+body.motor-accident-page main .mact-hero-desc {
+  font-size: clamp(0.97rem, 1.1vw, 1.06rem);
+  line-height: 1.72;
+  color: var(--mact-body) !important;
+  max-width: 58ch;
+  margin: 0 0 26px;
+}
+
+body.motor-accident-page .mact-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+body.motor-accident-page .mact-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 24px;
+  min-height: 48px;
+  border-radius: 6px;
+  background-color: var(--mact-gold);
+  color: var(--mact-navy-deep) !important;
+  border: 1.5px solid var(--mact-gold-accent);
+  font-size: 0.93rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(182, 138, 58, 0.22);
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+}
+
+body.motor-accident-page .mact-btn-primary:hover {
+  background-color: #d4ad57;
+  border-color: var(--mact-gold-dark);
+  color: var(--mact-navy-deep) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(182, 138, 58, 0.3);
+}
+
+body.motor-accident-page .mact-btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  min-height: 48px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.72);
+  color: var(--mact-heading) !important;
+  border: 1.5px solid var(--mact-heading);
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.2s ease;
+}
+
+body.motor-accident-page .mact-btn-outline-dark:hover {
+  background-color: var(--mact-navy);
+  border-color: var(--mact-navy);
+  color: var(--mact-gold-bright) !important;
+  transform: translateY(-2px);
+}
+
+body.motor-accident-page .mact-btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  min-height: 48px;
+  border-radius: 6px;
+  background-color: rgba(14, 28, 47, 0.55);
+  color: var(--mact-dark-heading) !important;
+  border: 1.5px solid rgba(254, 212, 136, 0.58);
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.2s ease;
+}
+
+body.motor-accident-page .mact-btn-outline-light:hover {
+  background-color: rgba(254, 212, 136, 0.14);
+  border-color: var(--mact-gold-bright);
+  color: var(--mact-gold-bright) !important;
+  transform: translateY(-2px);
+}
+
+body.motor-accident-page .mact-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding: 18px 0 0;
+  margin: 0;
+  list-style: none;
+  border-top: 1px solid rgba(182, 138, 58, 0.35);
+}
+
+body.motor-accident-page .mact-hero-meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--mact-body) !important;
+}
+
+body.motor-accident-page .mact-hero-meta .mact-lucide {
+  width: 16px;
+  height: 16px;
+  color: var(--mact-gold-dark);
+}
+
+/* Warm Champagne Gallery Visual Column */
+body.motor-accident-page .mact-hero-visual {
+  position: relative;
+  padding: 14px;
+  border: 1px solid rgba(182, 138, 58, 0.5);
+  border-radius: 12px;
+  background-color: var(--mact-hero-champagne);
+  box-shadow: 0 22px 48px rgba(37, 37, 37, 0.11);
+}
+
+body.motor-accident-page .mact-hero-visual::before,
+body.motor-accident-page .mact-hero-visual::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-color: var(--mact-gold-accent);
+  border-style: solid;
+  pointer-events: none;
+}
+
+body.motor-accident-page .mact-hero-visual::before {
+  top: -5px;
+  left: -5px;
+  border-width: 2px 0 0 2px;
+}
+
+body.motor-accident-page .mact-hero-visual::after {
+  bottom: -5px;
+  right: -5px;
+  border-width: 0 2px 2px 0;
+}
+
+body.motor-accident-page .mact-hero-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  aspect-ratio: 16 / 9;
+  background-color: var(--mact-hero-champagne);
+}
+
+body.motor-accident-page main .mact-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.motor-accident-page .mact-hero-visual:hover .mact-hero-img {
+  transform: scale(1.025);
+}
+
+body.motor-accident-page .mact-hero-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 6px 4px;
+  font-size: 0.81rem;
+  color: var(--mact-body) !important;
+}
+
+body.motor-accident-page .mact-hero-caption strong {
+  color: var(--mact-heading);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   SHARED SECTION STYLING & PROGRESSIVE ENHANCEMENT
+   ========================================================================== */
+body.motor-accident-page .mact-section {
+  padding: clamp(56px, 6.2vw, 88px) 0;
+  scroll-margin-top: 122px;
+}
+
+body.motor-accident-page .mact-section--white {
+  background-color: var(--mact-white);
+  color: var(--mact-body);
+}
+
+body.motor-accident-page .mact-section--cream {
+  background-color: var(--mact-cream);
+  color: var(--mact-body);
+  border-top: 1px solid var(--mact-border);
+  border-bottom: 1px solid var(--mact-border);
+}
+
+body.motor-accident-page .mact-section--ivory {
+  background-color: var(--mact-hero-bg);
+  color: var(--mact-body);
+  border-top: 1px solid rgba(182, 138, 58, 0.22);
+  border-bottom: 1px solid rgba(182, 138, 58, 0.22);
+}
+
+body.motor-accident-page .mact-section--navy {
+  background-color: var(--mact-navy);
+  background-image: linear-gradient(135deg, #0b1626 0%, #0e1c2f 100%);
+  color: var(--mact-dark-body);
+  border-top: 3px solid var(--mact-gold);
+}
+
+body.motor-accident-page .mact-section-header {
+  max-width: 780px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+body.motor-accident-page .mact-section-header--left {
+  margin-left: 0;
+  margin-right: auto;
+  text-align: left;
+  margin-bottom: 28px;
+}
+
+body.motor-accident-page .mact-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mact-gold-dark);
+  margin-bottom: 8px;
+}
+
+body.motor-accident-page .mact-section--navy .mact-kicker {
+  color: var(--mact-gold-bright);
+}
+
+body.motor-accident-page main .mact-section-title {
+  font-family: var(--mact-font-display) !important;
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--mact-heading) !important;
+  margin: 0 0 14px;
+}
+
+body.motor-accident-page main .mact-section--navy .mact-section-title,
+body.motor-accident-page .mact-section--navy .mact-section-title {
+  color: var(--mact-dark-heading) !important;
+}
+
+body.motor-accident-page main .mact-section-lead {
+  font-size: clamp(0.96rem, 1.08vw, 1.04rem);
+  line-height: 1.7;
+  color: var(--mact-body) !important;
+  margin: 0 auto;
+}
+
+body.motor-accident-page .mact-section-header--left .mact-section-lead {
+  margin-left: 0;
+}
+
+/* Strictly targeted dark section text (will NOT leak into white .mact-nri-card!) */
+body.motor-accident-page .mact-section--navy .mact-section-lead,
+body.motor-accident-page .mact-section--navy .mact-jurisdiction-note {
+  color: var(--mact-dark-body) !important;
+  font-size: 0.95rem;
+  line-height: 1.68;
+}
+
+body.motor-accident-page .mact-btn-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  min-height: 46px;
+  border-radius: 6px;
+  background-color: var(--mact-navy);
+  color: var(--mact-gold-bright) !important;
+  border: 1.5px solid var(--mact-navy);
+  font-size: 0.91rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: background-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+}
+
+body.motor-accident-page .mact-btn-navy:hover {
+  background-color: var(--mact-navy-mid);
+  transform: translateY(-2px);
+  box-shadow: var(--mact-shadow-md);
+}
+
+/* Progressive enhancement reveal: always opacity 1 default! */
+body.motor-accident-page .mact-reveal {
+  opacity: 1;
+  visibility: visible;
+}
+
+body.motor-accident-page .mact-reveal.is-animated-in {
+  animation: mactSoftArrive 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--mact-delay, 0ms);
+}
+
+@keyframes mactSoftArrive {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   SECTION 3: UNDERSTANDING MOTOR ACCIDENT CLAIMS
+   ========================================================================== */
+body.motor-accident-page .mact-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(28px, 4vw, 52px);
+  align-items: start;
+}
+
+@media (max-width: 991.98px) {
+  body.motor-accident-page .mact-intro-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.motor-accident-page main .mact-intro-prose p {
+  font-size: 1.01rem;
+  line-height: 1.76;
+  color: var(--mact-body) !important;
+  margin-bottom: 16px;
+}
+
+body.motor-accident-page main .mact-intro-prose strong {
+  color: var(--mact-heading);
+}
+
+body.motor-accident-page .mact-pillars-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+@media (max-width: 575.98px) {
+  body.motor-accident-page .mact-pillars-mini-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.motor-accident-page .mact-pillar-item {
+  background-color: var(--mact-cream);
+  border: 1px solid var(--mact-border);
+  border-radius: 8px;
+  padding: 16px 16px;
+}
+
+body.motor-accident-page .mact-pillar-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mact-gold-dark);
+  margin-bottom: 4px;
+}
+
+body.motor-accident-page main .mact-pillar-item h3 {
+  font-size: 1.18rem;
+  color: var(--mact-heading) !important;
+  margin: 0 0 6px;
+}
+
+body.motor-accident-page main .mact-pillar-item p {
+  font-size: 0.87rem;
+  line-height: 1.56;
+  color: var(--mact-body) !important;
+  margin: 0;
+}
+
+body.motor-accident-page .mact-distinction-box {
+  margin-top: 22px;
+  padding: 20px 22px;
+  background-color: var(--mact-hero-bg);
+  border: 1px solid var(--mact-badge-border-light);
+  border-left: 4px solid var(--mact-gold-dark);
+  border-radius: 0 8px 8px 0;
+}
+
+body.motor-accident-page main .mact-distinction-box h3 {
+  font-size: 1.32rem;
+  margin: 0 0 8px;
+  color: var(--mact-heading) !important;
+}
+
+body.motor-accident-page main .mact-distinction-box p {
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--mact-body) !important;
+  margin: 0;
+}
+
+body.motor-accident-page .mact-figure-card {
+  margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--mact-badge-border-light);
+  background-color: var(--mact-hero-bg);
+  box-shadow: var(--mact-shadow-md);
+}
+
+body.motor-accident-page .mact-figure-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+body.motor-accident-page .mact-figure-card figcaption {
+  padding: 16px 20px;
+  font-size: 0.87rem;
+  line-height: 1.6;
+  color: var(--mact-body) !important;
+  background-color: var(--mact-hero-champagne);
+  border-top: 2px solid var(--mact-gold-accent);
+}
+
+body.motor-accident-page .mact-editorial-quote {
+  margin-top: 22px;
+  padding: 20px 24px;
+  background-color: var(--mact-hero-bg);
+  border-left: 3px solid var(--mact-gold-accent);
+  border-radius: 0 8px 8px 0;
+  font-size: 1.24rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.48;
+  color: var(--mact-heading) !important;
+}
+
+body.motor-accident-page .mact-editorial-quote cite {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--mact-font-body);
+  font-size: 0.78rem;
+  font-style: normal;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mact-gold-dark);
+}
+
+/* ==========================================================================
+   SECTION 4: TEN LEGAL SERVICE CARDS (5 x 2 GRID)
+   ========================================================================== */
+body.motor-accident-page .mact-services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 767.98px) {
+  body.motor-accident-page .mact-services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.motor-accident-page .mact-service-card {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  background-color: var(--mact-white);
+  border: 1px solid var(--mact-border);
+  border-radius: 10px;
+  padding: 24px 24px;
+  box-shadow: var(--mact-shadow-sm);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+body.motor-accident-page .mact-service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--mact-shadow-md);
+  border-color: var(--mact-gold-accent);
+}
+
+body.motor-accident-page .mact-service-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  background-color: var(--mact-hero-bg);
+  color: var(--mact-gold-dark);
+  border: 1px solid var(--mact-badge-border-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.22s ease, transform 0.22s ease, color 0.22s ease;
+}
+
+body.motor-accident-page .mact-service-card:hover .mact-service-icon {
+  background-color: var(--mact-navy);
+  color: var(--mact-gold-bright);
+  transform: scale(1.04);
+}
+
+body.motor-accident-page .mact-service-body {
+  flex: 1;
+  min-width: 0;
+}
+
+body.motor-accident-page .mact-service-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+body.motor-accident-page main .mact-service-card h3 {
+  font-size: 1.32rem;
+  line-height: 1.25;
+  margin: 0;
+  color: var(--mact-heading) !important;
+}
+
+body.motor-accident-page .mact-service-num {
+  font-family: var(--mact-font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--mact-gold-dark);
+  flex-shrink: 0;
+}
+
+body.motor-accident-page main .mact-service-card p {
+  font-size: 0.91rem;
+  line-height: 1.62;
+  color: var(--mact-body) !important;
+  margin: 0 0 12px;
+}
+
+body.motor-accident-page .mact-service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--mact-heading) !important;
+  text-decoration: none !important;
+}
+
+body.motor-accident-page .mact-service-link:hover {
+  color: var(--mact-gold-dark) !important;
+}
+
+@media (max-width: 480px) {
+  body.motor-accident-page .mact-service-card {
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 18px;
+  }
+}
+
+/* ==========================================================================
+   SECTION 5: TYPES OF ACCIDENT MATTERS ACCORDION
+   ========================================================================== */
+body.motor-accident-page .mact-situations-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 4vw, 48px);
+  align-items: start;
+}
+
+@media (max-width: 991.98px) {
+  body.motor-accident-page .mact-situations-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.motor-accident-page .mact-sticky-panel {
+  position: sticky;
+  top: 132px;
+}
+
+@media (max-width: 991.98px) {
+  body.motor-accident-page .mact-sticky-panel {
+    position: static;
+  }
+}
+
+body.motor-accident-page .mact-accordion {
+  display: grid;
+  gap: 12px;
+}
+
+body.motor-accident-page .mact-acc-item {
+  background-color: var(--mact-white);
+  border: 1px solid var(--mact-border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.motor-accident-page .mact-acc-item.is-open {
+  border-color: var(--mact-gold-accent);
+  box-shadow: var(--mact-shadow-sm);
+}
+
+body.motor-accident-page .mact-acc-item h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+body.motor-accident-page .mact-acc-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 20px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--mact-heading);
+}
+
+body.motor-accident-page .mact-acc-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+body.motor-accident-page .mact-acc-idx {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  background-color: var(--mact-badge-bg-light);
+  border: 1px solid var(--mact-badge-border-light);
+  color: var(--mact-badge-text-light);
+  font-family: var(--mact-font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+body.motor-accident-page .mact-acc-item.is-open .mact-acc-idx {
+  background-color: var(--mact-navy);
+  border-color: var(--mact-navy);
+  color: var(--mact-gold-bright);
+}
+
+body.motor-accident-page .mact-acc-title {
+  font-family: var(--mact-font-display);
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--mact-heading);
+}
+
+body.motor-accident-page .mact-acc-chevron {
+  width: 19px;
+  height: 19px;
+  color: var(--mact-gold-dark);
+  transition: transform 0.28s ease;
+  flex-shrink: 0;
+}
+
+body.motor-accident-page .mact-acc-item.is-open .mact-acc-chevron {
+  transform: rotate(180deg);
+}
+
+body.motor-accident-page .mact-acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.motor-accident-page .mact-acc-item.is-open .mact-acc-panel {
+  grid-template-rows: 1fr;
+}
+
+body.motor-accident-page .mact-acc-panel-inner {
+  overflow: hidden;
+}
+
+body.motor-accident-page .mact-acc-panel-body {
+  padding: 0 20px 20px 64px;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--mact-body);
+}
+
+@media (max-width: 575.98px) {
+  body.motor-accident-page .mact-acc-panel-body {
+    padding: 0 18px 18px 18px;
+  }
+}
+
+body.motor-accident-page main .mact-acc-panel-body p {
+  color: var(--mact-body) !important;
+  margin: 0 0 12px;
+}
+
+body.motor-accident-page .mact-consideration-pill {
+  background-color: var(--mact-hero-bg);
+  border: 1px solid var(--mact-badge-border-light);
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 0.87rem;
+  line-height: 1.58;
+  color: var(--mact-heading);
+}
+
+/* ==========================================================================
+   SECTION 6: LEGAL FRAMEWORK & MACT
+   ========================================================================== */
+body.motor-accident-page .mact-laws-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 991.98px) {
+  body.motor-accident-page .mact-laws-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  body.motor-accident-page .mact-laws-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.motor-accident-page .mact-law-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--mact-white);
+  border: 1px solid var(--mact-border);
+  border-top: 3px solid var(--mact-gold-accent);
+  border-radius: 8px;
+  padding: 24px 22px;
+  box-shadow: var(--mact-shadow-sm);
+}
+
+body.motor-accident-page .mact-law-card--reference {
+  background-color: var(--mact-navy);
+  background-image: linear-gradient(155deg, #0e1c2f 0%, #081322 100%);
+  color: var(--mact-dark-body);
+  border-color: var(--mact-gold);
+}
+
+body.motor-accident-page .mact-law-badge {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background-color: var(--mact-badge-bg-light);
+  color: var(--mact-badge-text-light);
+  border: 1px solid var(--mact-badge-border-light);
+  margin-bottom: 11px;
+}
+
+body.motor-accident-page .mact-law-card--reference .mact-law-badge {
+  background-color: #172B47;
+  color: var(--mact-gold-bright);
+  border-color: rgba(254, 212, 136, 0.45);
+}
+
+body.motor-accident-page main .mact-law-card h3 {
+  font-size: 1.32rem;
+  line-height: 1.24;
+  color: var(--mact-heading) !important;
+  margin: 0 0 10px;
+}
+
+body.motor-accident-page main .mact-law-card--reference h3 {
+  color: var(--mact-dark-heading) !important;
+}
+
+body.motor-accident-page main .mact-law-card p {
+  font-size: 0.91rem;
+  line-height: 1.64;
+  color: var(--mact-body) !important;
+  margin: 0 0 14px;
+  flex-grow: 1;
+}
+
+body.motor-accident-page main .mact-law-card--reference p {
+  color: var(--mact-dark-body) !important;
+}
+
+body.motor-accident-page .mact-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--mact-gold-bright) !important;
+  text-decoration: none;
+  padding-top: 10px;
+  border-top: 1px solid rgba(254, 212, 136, 0.28);
+}
+
+body.motor-accident-page .mact-ext-link:hover {
+  text-decoration: underline;
+}
+
+body.motor-accident-page .mact-framework-banner {
+  margin-top: 24px;
+  padding: 20px 24px;
+  background-color: var(--mact-white);
+  border: 1px solid var(--mact-badge-border-light);
+  border-left: 4px solid var(--mact-navy);
+  border-radius: 6px;
+}
+
+body.motor-accident-page main .mact-framework-banner h3 {
+  font-size: 1.3rem;
+  color: var(--mact-heading) !important;
+  margin: 0 0 8px;
+}
+
+body.motor-accident-page main .mact-framework-banner p {
+  font-size: 0.92rem;
+  line-height: 1.64;
+  color: var(--mact-body) !important;
+  margin: 0;
+}
+
+/* ==========================================================================
+   SECTION 7: COMPENSATION CATEGORIES (9 VISUAL HEADS)
+   ========================================================================== */
+body.motor-accident-page .mact-comp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 991.98px) {
+  body.motor-accident-page .mact-comp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  body.motor-accident-page .mact-comp-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.motor-accident-page .mact-comp-card {
+  background-color: var(--mact-cream);
+  border: 1px solid var(--mact-border);
+  border-radius: 8px;
+  padding: 22px 20px;
+  box-shadow: var(--mact-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+body.motor-accident-page .mact-comp-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--mact-gold-accent);
+}
+
+body.motor-accident-page .mact-comp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+body.motor-accident-page .mact-comp-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  background-color: var(--mact-hero-champagne);
+  color: var(--mact-gold-dark);
+  border: 1px solid var(--mact-badge-border-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.motor-accident-page .mact-comp-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background-color: var(--mact-badge-bg-light);
+  color: var(--mact-badge-text-light);
+  border: 1px solid var(--mact-badge-border-light);
+}
+
+body.motor-accident-page main .mact-comp-card h3 {
+  font-size: 1.24rem;
+  color: var(--mact-heading) !important;
+  margin: 0;
+}
+
+body.motor-accident-page main .mact-comp-card p {
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: var(--mact-body) !important;
+  margin: 0;
+}
+
+body.motor-accident-page .mact-comp-disclaimer {
+  margin-top: 24px;
+  padding: 16px 20px;
+  background-color: var(--mact-hero-bg);
+  border: 1px solid var(--mact-badge-border-light);
+  border-radius: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--mact-heading);
+}
+
+body.motor-accident-page .mact-comp-disclaimer .mact-lucide {
+  color: var(--mact-gold-dark);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   SECTION 8: FIVE-STEP LEGAL PROCESS TIMELINE
+   ========================================================================== */
+body.motor-accident-page ol.mact-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  position: relative;
+}
+
+body.motor-accident-page ol.mact-timeline::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: 44px;
+  right: 44px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--mact-gold-accent), var(--mact-gold), var(--mact-gold-accent));
+  opacity: 0.48;
+  z-index: 0;
+}
+
+@media (max-width: 1100px) {
+  body.motor-accident-page ol.mact-timeline {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  body.motor-accident-page ol.mact-timeline::before {
+    display: none;
+  }
+}
+
+body.motor-accident-page .mact-step {
+  position: relative;
+  z-index: 1;
+  background-color: var(--mact-white);
+  border: 1px solid var(--mact-border);
+  border-radius: 8px;
+  padding: 20px 18px;
+  box-shadow: var(--mact-shadow-sm);
+}
+
+body.motor-accident-page .mact-step-marker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+body.motor-accident-page .mact-step-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--mact-navy);
+  color: var(--mact-gold-bright);
+  border: 2px solid var(--mact-gold);
+  font-family: var(--mact-font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.motor-accident-page .mact-step-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mact-gold-dark);
+}
+
+body.motor-accident-page main .mact-step h3 {
+  font-size: 1.24rem;
+  color: var(--mact-heading) !important;
+  margin: 0 0 8px;
+}
+
+body.motor-accident-page main .mact-step p {
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: var(--mact-body) !important;
+  margin: 0;
+}
+
+/* ==========================================================================
+   SECTION 9: DOCUMENTS REQUIRED INTERACTIVE CHECKLIST (14 ITEMS)
+   ========================================================================== */
+body.motor-accident-page .mact-checklist-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+  gap: clamp(24px, 3.5vw, 40px);
+  align-items: start;
+}
+
+@media (max-width: 991.98px) {
+  body.motor-accident-page .mact-checklist-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.motor-accident-page .mact-checklist-shell {
+  background-color: var(--mact-cream);
+  border: 1px solid var(--mact-border);
+  border-radius: 10px;
+  padding: clamp(20px, 3vw, 30px);
+  box-shadow: var(--mact-shadow-sm);
+}
+
+body.motor-accident-page .mact-checklist-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--mact-border);
+  margin-bottom: 18px;
+}
+
+body.motor-accident-page .mact-checklist-progress-wrap {
+  flex: 1 1 240px;
+}
+
+body.motor-accident-page .mact-checklist-count {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--mact-heading);
+  margin-bottom: 7px;
+}
+
+body.motor-accident-page .mact-progress-track {
+  width: 100%;
+  height: 7px;
+  background-color: rgba(37, 37, 37, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+body.motor-accident-page .mact-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--mact-gold-dark) 0%, var(--mact-gold) 100%);
+  transition: width 0.25s ease;
+}
+
+body.motor-accident-page .mact-checklist-reset {
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--mact-border);
+  background-color: var(--mact-white);
+  color: var(--mact-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+body.motor-accident-page .mact-checklist-reset:hover {
+  border-color: var(--mact-gold-accent);
+  background-color: var(--mact-hero-champagne);
+}
+
+body.motor-accident-page .mact-checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 575.98px) {
+  body.motor-accident-page .mact-checklist-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.motor-accident-page .mact-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 7px;
+  background-color: var(--mact-white);
+  border: 1px solid var(--mact-border);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+body.motor-accident-page .mact-check-item:hover {
+  border-color: var(--mact-gold-accent);
+}
+
+body.motor-accident-page .mact-check-item.is-checked {
+  background-color: var(--mact-badge-bg-light);
+  border-color: var(--mact-gold-accent);
+}
+
+body.motor-accident-page .mact-check-input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--mact-navy);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+body.motor-accident-page .mact-check-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.42;
+  color: var(--mact-heading);
+}
+
+body.motor-accident-page .mact-checklist-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--mact-border);
+}
+
+body.motor-accident-page .mact-checklist-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  line-height: 1.56;
+  color: var(--mact-supporting);
+}
+
+body.motor-accident-page .mact-checklist-note .mact-lucide {
+  color: var(--mact-gold-dark);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   SECTION 10 & 11: CLAIMANTS & TRUST FACTORS
+   ========================================================================== */
+body.motor-accident-page .mact-eligibility-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 4vw, 52px);
+  align-items: center;
+}
+
+@media (max-width: 991.98px) {
+  body.motor-accident-page .mact-eligibility-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.motor-accident-page .mact-eligibility-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: grid;
+  gap: 12px;
+}
+
+body.motor-accident-page .mact-eligibility-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background-color: var(--mact-white);
+  border: 1px solid var(--mact-border);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--mact-heading) !important;
+}
+
+body.motor-accident-page .mact-eligibility-list .mact-lucide {
+  color: var(--mact-gold-dark);
+  margin-top: 2px;
+}
+
+body.motor-accident-page main .mact-standing-note {
+  padding: 14px 16px;
+  border-left: 3px solid var(--mact-gold-accent);
+  background-color: var(--mact-hero-bg);
+  font-size: 0.89rem;
+  line-height: 1.58;
+  color: var(--mact-body) !important;
+  border-radius: 0 6px 6px 0;
+}
+
+body.motor-accident-page .mact-why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 991.98px) {
+  body.motor-accident-page .mact-why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  body.motor-accident-page .mact-why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.motor-accident-page .mact-why-card {
+  background-color: var(--mact-cream);
+  border: 1px solid var(--mact-border);
+  border-radius: 10px;
+  padding: 24px 22px;
+  box-shadow: var(--mact-shadow-sm);
+}
+
+body.motor-accident-page .mact-why-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background-color: var(--mact-hero-bg);
+  border: 1px solid var(--mact-badge-border-light);
+  color: var(--mact-gold-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+body.motor-accident-page main .mact-why-card h3 {
+  font-size: 1.28rem;
+  color: var(--mact-heading) !important;
+  margin: 0 0 8px;
+}
+
+body.motor-accident-page main .mact-why-card p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--mact-body) !important;
+  margin: 0;
+}
+
+/* ==========================================================================
+   SECTION 12: LOCAL & NRI ASSISTANCE
+   ========================================================================== */
+body.motor-accident-page .mact-jurisdiction-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 4vw, 48px);
+  align-items: start;
+}
+
+@media (max-width: 991.98px) {
+  body.motor-accident-page .mact-jurisdiction-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.motor-accident-page .mact-city-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+body.motor-accident-page .mact-city-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background-color: #162944;
+  border: 1px solid rgba(254, 212, 136, 0.4);
+  color: var(--mact-dark-heading) !important;
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+
+body.motor-accident-page .mact-city-chips .mact-lucide {
+  width: 15px;
+  height: 15px;
+  color: var(--mact-gold-bright);
+}
+
+body.motor-accident-page .mact-nri-card {
+  background-color: var(--mact-white);
+  color: var(--mact-body);
+  border-radius: 10px;
+  border-top: 4px solid var(--mact-gold);
+  padding: 26px 24px;
+  box-shadow: var(--mact-shadow-lg);
+}
+
+body.motor-accident-page main .mact-nri-card h3 {
+  font-size: 1.48rem;
+  margin: 0 0 10px;
+  color: var(--mact-heading) !important;
+}
+
+body.motor-accident-page main .mact-nri-card p {
+  font-size: 0.92rem;
+  line-height: 1.64;
+  color: var(--mact-body) !important;
+  margin: 0 0 14px;
+}
+
+body.motor-accident-page main .mact-nri-card ul {
+  margin: 0 0 18px;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+body.motor-accident-page main .mact-nri-card li {
+  font-size: 0.89rem;
+  line-height: 1.56;
+  color: var(--mact-body) !important;
+}
+
+/* ==========================================================================
+   SECTION 13: 14-QUESTION FAQ ACCORDION
+   ========================================================================== */
+body.motor-accident-page .mact-faq-wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+
+body.motor-accident-page .mact-faq-item {
+  background-color: var(--mact-cream);
+  border: 1px solid var(--mact-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+body.motor-accident-page .mact-faq-item.is-open {
+  border-color: var(--mact-gold-accent);
+  background-color: var(--mact-white);
+  box-shadow: var(--mact-shadow-sm);
+}
+
+body.motor-accident-page .mact-faq-item h3 {
+  margin: 0;
+}
+
+body.motor-accident-page .mact-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--mact-font-display) !important;
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--mact-heading);
+}
+
+body.motor-accident-page .mact-faq-chevron {
+  width: 19px;
+  height: 19px;
+  color: var(--mact-gold-dark);
+  flex-shrink: 0;
+  transition: transform 0.28s ease;
+}
+
+body.motor-accident-page .mact-faq-item.is-open .mact-faq-chevron {
+  transform: rotate(180deg);
+}
+
+body.motor-accident-page .mact-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.motor-accident-page .mact-faq-item.is-open .mact-faq-panel {
+  grid-template-rows: 1fr;
+}
+
+body.motor-accident-page .mact-faq-panel-inner {
+  overflow: hidden;
+}
+
+body.motor-accident-page .mact-faq-panel-body,
+body.motor-accident-page main .mact-faq-panel-body p {
+  padding: 0 22px 20px;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--mact-body) !important;
+}
+
+body.motor-accident-page .mact-faq-panel-body a {
+  color: var(--mact-heading);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--mact-gold-accent);
+}
+
+/* ==========================================================================
+   SECTION 14: RELATED LEGAL GUIDES & PRACTICE AREAS
+   ========================================================================== */
+body.motor-accident-page .mact-articles-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 28px;
+}
+
+body.motor-accident-page .mact-articles-header-row .mact-section-header {
+  margin: 0;
+  max-width: 720px;
+}
+
+body.motor-accident-page .mact-articles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 767.98px) {
+  body.motor-accident-page .mact-articles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.motor-accident-page .mact-article-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--mact-white);
+  border: 1px solid var(--mact-border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--mact-shadow-sm);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+body.motor-accident-page .mact-article-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--mact-shadow-md);
+  border-color: var(--mact-gold-accent);
+}
+
+body.motor-accident-page .mact-article-thumb-link {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--mact-hero-champagne);
+}
+
+body.motor-accident-page .mact-article-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+body.motor-accident-page .mact-article-card:hover .mact-article-thumb {
+  transform: scale(1.04);
+}
+
+body.motor-accident-page .mact-article-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+body.motor-accident-page .mact-article-cat {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background-color: var(--mact-badge-bg-light);
+  border: 1px solid var(--mact-badge-border-light);
+  color: var(--mact-badge-text-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+body.motor-accident-page main .mact-article-card h3 {
+  font-family: var(--mact-font-display) !important;
+  font-size: 1.28rem;
+  line-height: 1.28;
+  margin: 0 0 8px;
+}
+
+body.motor-accident-page main .mact-article-card h3 a {
+  color: var(--mact-heading) !important;
+  text-decoration: none;
+}
+
+body.motor-accident-page main .mact-article-card h3 a:hover {
+  color: var(--mact-gold-dark) !important;
+}
+
+body.motor-accident-page main .mact-article-desc {
+  font-size: 0.89rem;
+  line-height: 1.58;
+  color: var(--mact-body) !important;
+  margin: 0 0 14px;
+  flex-grow: 1;
+}
+
+body.motor-accident-page .mact-article-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--mact-heading);
+  text-decoration: none;
+  padding-top: 12px;
+  border-top: 1px solid var(--mact-border);
+}
+
+body.motor-accident-page .mact-article-card:hover .mact-article-more {
+  color: var(--mact-gold-dark);
+}
+
+body.motor-accident-page .mact-related-pa-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+@media (max-width: 767.98px) {
+  body.motor-accident-page .mact-related-pa-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.motor-accident-page .mact-related-pa-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--mact-white);
+  border: 1px solid var(--mact-border);
+  border-radius: 8px;
+  padding: 20px 18px;
+  text-decoration: none;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+body.motor-accident-page .mact-related-pa-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--mact-shadow-sm);
+  border-color: var(--mact-gold-accent);
+}
+
+body.motor-accident-page .mact-related-pa-tag {
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mact-gold-dark);
+  margin-bottom: 6px;
+}
+
+body.motor-accident-page main .mact-related-pa-card h3 {
+  font-size: 1.22rem;
+  line-height: 1.28;
+  color: var(--mact-heading) !important;
+  margin: 0 0 7px;
+}
+
+body.motor-accident-page main .mact-related-pa-card p {
+  font-size: 0.86rem;
+  line-height: 1.56;
+  color: var(--mact-body) !important;
+  margin: 0 0 12px;
+  flex-grow: 1;
+}
+
+body.motor-accident-page .mact-related-pa-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--mact-heading);
+}
+
+/* ==========================================================================
+   SECTION 15: FINAL CTA & WEB3FORMS ENQUIRY
+   ========================================================================== */
+body.motor-accident-page .mact-cta-section {
+  background-color: var(--mact-navy);
+  background-image: linear-gradient(135deg, #0E1C2F 0%, #081322 100%);
+  color: var(--mact-dark-body);
+  padding: clamp(54px, 5.5vw, 76px) 0;
+  border-top: 3px solid var(--mact-gold);
+  scroll-margin-top: 120px;
+}
+
+body.motor-accident-page .mact-cta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  border-radius: 4px;
+  background-color: #172B47;
+  border: 1px solid rgba(254, 212, 136, 0.45);
+  color: var(--mact-gold-bright) !important;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+body.motor-accident-page main .mact-cta-section h2 {
+  font-family: var(--mact-font-display) !important;
+  color: var(--mact-dark-heading) !important;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  line-height: 1.16;
+  margin: 0 0 12px;
+}
+
+body.motor-accident-page main .mact-cta-lead {
+  color: var(--mact-dark-body) !important;
+  font-size: 0.98rem;
+  line-height: 1.66;
+  margin: 0 0 22px;
+  max-width: 540px;
+}
+
+body.motor-accident-page main .mact-cta-channels {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: grid;
+  gap: 11px;
+}
+
+body.motor-accident-page main .mact-cta-channels li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--mact-dark-supporting) !important;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+body.motor-accident-page .mact-cta-channels .mact-lucide {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  color: var(--mact-gold-bright);
+}
+
+body.motor-accident-page .mact-cta-channels a {
+  color: var(--mact-gold-bright) !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.motor-accident-page .mact-cta-channels a:hover {
+  text-decoration: underline;
+}
+
+body.motor-accident-page .mact-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+body.motor-accident-page .mact-enquiry-card {
+  background-color: var(--mact-white);
+  border: 1px solid var(--mact-badge-border-light);
+  border-top: 4px solid var(--mact-gold-accent);
+  border-radius: 10px;
+  padding: 28px 26px;
+  box-shadow: var(--mact-shadow-lg);
+  color: var(--mact-body);
+}
+
+body.motor-accident-page main .mact-enquiry-card h3 {
+  font-size: 1.65rem;
+  color: var(--mact-heading) !important;
+  margin: 0 0 6px;
+}
+
+body.motor-accident-page main .mact-enquiry-sub {
+  font-size: 0.875rem;
+  color: var(--mact-body) !important;
+  line-height: 1.55;
+  margin: 0 0 18px;
+}
+
+body.motor-accident-page main .mact-enquiry-sub a {
+  color: var(--mact-heading);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--mact-gold-accent);
+}
+
+body.motor-accident-page .mact-form-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--mact-heading) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+}
+
+body.motor-accident-page .mact-form-control,
+body.motor-accident-page .mact-form-select {
+  width: 100%;
+  padding: 10px 13px;
+  font-size: 0.91rem;
+  color: var(--mact-heading);
+  background-color: #fafafc;
+  border: 1px solid rgba(37, 37, 37, 0.2);
+  border-radius: 6px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+body.motor-accident-page .mact-form-control::placeholder {
+  color: var(--mact-supporting);
+  opacity: 0.9;
+}
+
+body.motor-accident-page .mact-form-control:focus,
+body.motor-accident-page .mact-form-select:focus {
+  background-color: var(--mact-white);
+  border-color: var(--mact-gold-accent);
+  box-shadow: 0 0 0 3px rgba(182, 138, 58, 0.2);
+  outline: none;
+}
+
+body.motor-accident-page .mact-privacy-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--mact-heading);
+  background-color: var(--mact-hero-bg);
+  border: 1px solid var(--mact-badge-border-light);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+body.motor-accident-page .mact-consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.81rem;
+  line-height: 1.5;
+  color: var(--mact-body) !important;
+  background-color: var(--mact-cream);
+  border: 1px solid var(--mact-border);
+  border-radius: 6px;
+  padding: 11px 12px;
+  cursor: pointer;
+}
+
+body.motor-accident-page .mact-consent-check input {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: var(--mact-navy);
+  flex-shrink: 0;
+}
+
+body.motor-accident-page .mact-submit-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: 6px;
+  background-color: var(--mact-navy);
+  color: var(--mact-gold-bright) !important;
+  border: 1.5px solid var(--mact-navy);
+  font-size: 0.93rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  transition: background-color 0.22s ease, transform 0.2s ease;
+}
+
+body.motor-accident-page .mact-submit-btn:hover:not(:disabled) {
+  background-color: var(--mact-navy-mid);
+  transform: translateY(-1px);
+}
+
+body.motor-accident-page .mact-submit-btn:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+@media (max-width: 767.98px) {
+  body.motor-accident-page .mact-cta-actions,
+  body.motor-accident-page .mact-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body.motor-accident-page .mact-enquiry-card {
+    padding: 22px 18px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body.motor-accident-page main .mact-hero-img,
+  body.motor-accident-page .mact-service-card,
+  body.motor-accident-page .mact-comp-card,
+  body.motor-accident-page .mact-acc-panel,
+  body.motor-accident-page .mact-acc-chevron,
+  body.motor-accident-page .mact-faq-panel,
+  body.motor-accident-page .mact-faq-chevron,
+  body.motor-accident-page .mact-article-card,
+  body.motor-accident-page .mact-article-thumb,
+  body.motor-accident-page .mact-related-pa-card,
+  body.motor-accident-page .mact-reveal.is-animated-in {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

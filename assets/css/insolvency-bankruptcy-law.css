@@ -1,0 +1,2269 @@
+/* ==========================================================================
+   RRC Law Associates — Insolvency & Bankruptcy Law Practice Area
+   Scoped strictly under body.insolvency-bankruptcy-page so global topbar,
+   header, navigation, footer, WhatsApp float, and AI chatbot remain untouched.
+   ========================================================================== */
+
+body.insolvency-bankruptcy-page {
+  --ibc-navy: #0E1C2F;
+  --ibc-navy-deep: #081322;
+  --ibc-navy-mid: #162944;
+  --ibc-gold: #c9a24d;
+  --ibc-gold-accent: #B68A3A;
+  --ibc-gold-dark: #775A19;
+  --ibc-gold-bright: #FED488;
+  --ibc-badge-bg-light: #F6EFE1;
+  --ibc-badge-text-light: #5C4410;
+  --ibc-badge-border-light: rgba(182, 138, 58, 0.45);
+  --ibc-hero-bg: #F6F1E8;
+  --ibc-hero-champagne: #EDE3D2;
+  --ibc-cream: #f9f7f3;
+  --ibc-ivory: #f3ede2;
+  --ibc-white: #ffffff;
+  --ibc-heading: #252525;
+  --ibc-body: #55514B;
+  --ibc-supporting: #68635C;
+  --ibc-dark-heading: #FFFFFF;
+  --ibc-dark-body: #E6E1D8;
+  --ibc-dark-supporting: #D5D0C7;
+  --ibc-border: rgba(37, 37, 37, 0.12);
+  --ibc-shadow-sm: 0 4px 14px rgba(37, 37, 37, 0.05);
+  --ibc-shadow-md: 0 12px 30px rgba(37, 37, 37, 0.09);
+  --ibc-shadow-lg: 0 20px 44px rgba(8, 19, 34, 0.16);
+  --ibc-font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --ibc-font-body: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  background-color: var(--ibc-cream) !important;
+  color: var(--ibc-body) !important;
+  font-family: var(--ibc-font-body) !important;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 126px;
+}
+
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: 110px;
+  }
+}
+
+/* Skip Link */
+body.insolvency-bankruptcy-page .skip-link {
+  position: absolute;
+  top: -64px;
+  left: 16px;
+  background: var(--ibc-navy-deep);
+  color: var(--ibc-gold-bright);
+  border: 1px solid var(--ibc-gold);
+  padding: 9px 16px;
+  z-index: 99999;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: top 0.2s ease;
+}
+
+body.insolvency-bankruptcy-page .skip-link:focus {
+  top: 14px;
+}
+
+/* Scoped Container & Media */
+body.insolvency-bankruptcy-page main .container {
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(16px, 2.5vw, 32px);
+  padding-right: clamp(16px, 2.5vw, 32px);
+}
+
+body.insolvency-bankruptcy-page main img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Mobile Drawer Parity */
+body.insolvency-bankruptcy-page .mobile-menu {
+  max-width: min(350px, 100vw) !important;
+}
+
+body.insolvency-bankruptcy-page .mobile-menu .close-menu {
+  align-self: flex-end;
+  line-height: 1;
+  padding: 2px 6px;
+}
+
+body.insolvency-bankruptcy-page .mobile-menu .m-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 500;
+  display: block;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  text-align: left;
+}
+
+body.insolvency-bankruptcy-page .mobile-menu .m-trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+body.insolvency-bankruptcy-page .mobile-menu .m-submenu .m-sub-item.active {
+  color: var(--ibc-gold-bright) !important;
+  font-weight: 600;
+}
+
+/* Scoped Typography Baseline (Neutralizing unscoped global p { color: rgba(...) } in style.css) */
+body.insolvency-bankruptcy-page main h1,
+body.insolvency-bankruptcy-page main h2,
+body.insolvency-bankruptcy-page main h3,
+body.insolvency-bankruptcy-page main h4,
+body.insolvency-bankruptcy-page main .ibc-editorial-quote {
+  font-family: var(--ibc-font-display);
+  color: var(--ibc-heading);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+body.insolvency-bankruptcy-page main p,
+body.insolvency-bankruptcy-page main li {
+  font-family: var(--ibc-font-body);
+  color: var(--ibc-body);
+}
+
+body.insolvency-bankruptcy-page main label,
+body.insolvency-bankruptcy-page main input,
+body.insolvency-bankruptcy-page main select,
+body.insolvency-bankruptcy-page main textarea,
+body.insolvency-bankruptcy-page main button {
+  font-family: var(--ibc-font-body);
+}
+
+body.insolvency-bankruptcy-page main a:focus-visible,
+body.insolvency-bankruptcy-page main button:focus-visible,
+body.insolvency-bankruptcy-page main input:focus-visible,
+body.insolvency-bankruptcy-page main select:focus-visible,
+body.insolvency-bankruptcy-page main textarea:focus-visible {
+  outline: 2px solid var(--ibc-gold-accent);
+  outline-offset: 3px;
+}
+
+body.insolvency-bankruptcy-page .ibc-lucide {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.75;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   SECTION 1 & 2: WARM IVORY & CHAMPAGNE SPLIT HERO + BREADCRUMB
+   ========================================================================== */
+body.insolvency-bankruptcy-page .ibc-hero {
+  position: relative;
+  background-color: var(--ibc-hero-bg);
+  background-image:
+    radial-gradient(circle at 92% 18%, var(--ibc-hero-champagne) 0%, rgba(237, 227, 210, 0) 48%),
+    linear-gradient(135deg, var(--ibc-hero-bg) 0%, #F2EBDE 55%, var(--ibc-hero-champagne) 100%);
+  color: var(--ibc-heading);
+  margin-top: var(--ibc-header-offset, 116px);
+  padding: clamp(32px, 4.5vw, 56px) 0 clamp(46px, 5.5vw, 72px);
+  border-bottom: 2px solid rgba(182, 138, 58, 0.38);
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  body.insolvency-bankruptcy-page .ibc-hero {
+    margin-top: var(--ibc-header-offset, 106px);
+    padding: 26px 0 44px;
+  }
+}
+
+body.insolvency-bankruptcy-page .ibc-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(90deg, rgba(182, 138, 58, 0.06) 1px, transparent 1px);
+  background-size: 112px 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+body.insolvency-bankruptcy-page .ibc-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+body.insolvency-bankruptcy-page .ibc-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+@media (max-width: 991.98px) {
+  body.insolvency-bankruptcy-page .ibc-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* Integrated Breadcrumb inside Hero */
+body.insolvency-bankruptcy-page .ibc-breadcrumb-bar {
+  margin: 0 0 18px;
+  padding: 0;
+}
+
+body.insolvency-bankruptcy-page .ibc-breadcrumb-bar ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+body.insolvency-bankruptcy-page .ibc-breadcrumb-bar li {
+  color: var(--ibc-supporting) !important;
+  display: inline-flex;
+  align-items: center;
+}
+
+body.insolvency-bankruptcy-page .ibc-breadcrumb-bar a {
+  color: var(--ibc-supporting) !important;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+body.insolvency-bankruptcy-page .ibc-breadcrumb-bar a:hover {
+  color: var(--ibc-gold-dark) !important;
+  text-decoration: underline;
+}
+
+body.insolvency-bankruptcy-page .ibc-breadcrumb-bar .ibc-bc-sep {
+  color: var(--ibc-gold-accent);
+  font-weight: 700;
+  user-select: none;
+}
+
+body.insolvency-bankruptcy-page .ibc-breadcrumb-bar li[aria-current="page"] {
+  color: var(--ibc-heading) !important;
+  font-weight: 700;
+}
+
+body.insolvency-bankruptcy-page .ibc-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 4px;
+  background-color: var(--ibc-hero-champagne);
+  border: 1px solid rgba(182, 138, 58, 0.55);
+  color: var(--ibc-gold-dark) !important;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+body.insolvency-bankruptcy-page .ibc-hero-eyebrow .ibc-lucide {
+  width: 16px;
+  height: 16px;
+  color: var(--ibc-gold-accent);
+}
+
+body.insolvency-bankruptcy-page main .ibc-hero-title {
+  font-family: var(--ibc-font-display) !important;
+  font-size: clamp(2.35rem, 4.3vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--ibc-heading) !important;
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+
+body.insolvency-bankruptcy-page main .ibc-hero-subtitle {
+  font-family: var(--ibc-font-display) !important;
+  font-size: clamp(1.22rem, 1.8vw, 1.55rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--ibc-gold-dark) !important;
+  margin: 0 0 16px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-hero-desc {
+  font-size: clamp(0.97rem, 1.1vw, 1.06rem);
+  line-height: 1.72;
+  color: var(--ibc-body) !important;
+  max-width: 58ch;
+  margin: 0 0 26px;
+}
+
+body.insolvency-bankruptcy-page .ibc-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+body.insolvency-bankruptcy-page .ibc-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 24px;
+  min-height: 48px;
+  border-radius: 6px;
+  background-color: var(--ibc-gold);
+  color: var(--ibc-navy-deep) !important;
+  border: 1.5px solid var(--ibc-gold-accent);
+  font-size: 0.93rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(182, 138, 58, 0.22);
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+}
+
+body.insolvency-bankruptcy-page .ibc-btn-primary:hover {
+  background-color: #d4ad57;
+  border-color: var(--ibc-gold-dark);
+  color: var(--ibc-navy-deep) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(182, 138, 58, 0.3);
+}
+
+body.insolvency-bankruptcy-page .ibc-btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  min-height: 48px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.72);
+  color: var(--ibc-heading) !important;
+  border: 1.5px solid var(--ibc-heading);
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.2s ease;
+}
+
+body.insolvency-bankruptcy-page .ibc-btn-outline-dark:hover {
+  background-color: var(--ibc-navy);
+  border-color: var(--ibc-navy);
+  color: var(--ibc-gold-bright) !important;
+  transform: translateY(-2px);
+}
+
+body.insolvency-bankruptcy-page .ibc-btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  min-height: 48px;
+  border-radius: 6px;
+  background-color: rgba(14, 28, 47, 0.55);
+  color: var(--ibc-dark-heading) !important;
+  border: 1.5px solid rgba(254, 212, 136, 0.58);
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.2s ease;
+}
+
+body.insolvency-bankruptcy-page .ibc-btn-outline-light:hover {
+  background-color: rgba(254, 212, 136, 0.14);
+  border-color: var(--ibc-gold-bright);
+  color: var(--ibc-gold-bright) !important;
+  transform: translateY(-2px);
+}
+
+body.insolvency-bankruptcy-page .ibc-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding: 18px 0 0;
+  margin: 0;
+  list-style: none;
+  border-top: 1px solid rgba(182, 138, 58, 0.35);
+}
+
+body.insolvency-bankruptcy-page .ibc-hero-meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ibc-body) !important;
+}
+
+body.insolvency-bankruptcy-page .ibc-hero-meta .ibc-lucide {
+  width: 16px;
+  height: 16px;
+  color: var(--ibc-gold-dark);
+}
+
+/* Warm Champagne Framed Visual Column */
+body.insolvency-bankruptcy-page .ibc-hero-visual {
+  position: relative;
+  padding: 14px;
+  border: 1px solid rgba(182, 138, 58, 0.5);
+  border-radius: 12px;
+  background-color: var(--ibc-hero-champagne);
+  box-shadow: 0 22px 48px rgba(37, 37, 37, 0.11);
+}
+
+body.insolvency-bankruptcy-page .ibc-hero-visual::before,
+body.insolvency-bankruptcy-page .ibc-hero-visual::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-color: var(--ibc-gold-accent);
+  border-style: solid;
+  pointer-events: none;
+}
+
+body.insolvency-bankruptcy-page .ibc-hero-visual::before {
+  top: -5px;
+  left: -5px;
+  border-width: 2px 0 0 2px;
+}
+
+body.insolvency-bankruptcy-page .ibc-hero-visual::after {
+  bottom: -5px;
+  right: -5px;
+  border-width: 0 2px 2px 0;
+}
+
+body.insolvency-bankruptcy-page .ibc-hero-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  aspect-ratio: 16 / 9;
+  background-color: var(--ibc-hero-champagne);
+}
+
+body.insolvency-bankruptcy-page main .ibc-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.insolvency-bankruptcy-page .ibc-hero-visual:hover .ibc-hero-img {
+  transform: scale(1.025);
+}
+
+body.insolvency-bankruptcy-page .ibc-hero-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 6px 4px;
+  font-size: 0.81rem;
+  color: var(--ibc-body) !important;
+}
+
+body.insolvency-bankruptcy-page .ibc-hero-caption strong {
+  color: var(--ibc-heading);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   SHARED SECTION STYLING & PROGRESSIVE ENHANCEMENT
+   ========================================================================== */
+body.insolvency-bankruptcy-page .ibc-section {
+  padding: clamp(56px, 6.2vw, 88px) 0;
+  scroll-margin-top: 122px;
+}
+
+body.insolvency-bankruptcy-page .ibc-section--white {
+  background-color: var(--ibc-white);
+  color: var(--ibc-body);
+}
+
+body.insolvency-bankruptcy-page .ibc-section--cream {
+  background-color: var(--ibc-cream);
+  color: var(--ibc-body);
+  border-top: 1px solid var(--ibc-border);
+  border-bottom: 1px solid var(--ibc-border);
+}
+
+body.insolvency-bankruptcy-page .ibc-section--ivory {
+  background-color: var(--ibc-hero-bg);
+  color: var(--ibc-body);
+  border-top: 1px solid rgba(182, 138, 58, 0.22);
+  border-bottom: 1px solid rgba(182, 138, 58, 0.22);
+}
+
+body.insolvency-bankruptcy-page .ibc-section--navy {
+  background-color: var(--ibc-navy);
+  background-image: linear-gradient(135deg, #0b1626 0%, #0e1c2f 100%);
+  color: var(--ibc-dark-body);
+  border-top: 3px solid var(--ibc-gold);
+}
+
+body.insolvency-bankruptcy-page .ibc-section-header {
+  max-width: 780px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+body.insolvency-bankruptcy-page .ibc-section-header--left {
+  margin-left: 0;
+  margin-right: auto;
+  text-align: left;
+  margin-bottom: 28px;
+}
+
+body.insolvency-bankruptcy-page .ibc-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ibc-gold-dark);
+  margin-bottom: 8px;
+}
+
+body.insolvency-bankruptcy-page .ibc-section--navy .ibc-kicker {
+  color: var(--ibc-gold-bright);
+}
+
+body.insolvency-bankruptcy-page main .ibc-section-title {
+  font-family: var(--ibc-font-display) !important;
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ibc-heading) !important;
+  margin: 0 0 14px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-section--navy .ibc-section-title,
+body.insolvency-bankruptcy-page .ibc-section--navy .ibc-section-title {
+  color: var(--ibc-dark-heading) !important;
+}
+
+body.insolvency-bankruptcy-page main .ibc-section-lead {
+  font-size: clamp(0.96rem, 1.08vw, 1.04rem);
+  line-height: 1.7;
+  color: var(--ibc-body) !important;
+  margin: 0 auto;
+}
+
+body.insolvency-bankruptcy-page .ibc-section-header--left .ibc-section-lead {
+  margin-left: 0;
+}
+
+body.insolvency-bankruptcy-page .ibc-section--navy .ibc-section-lead,
+body.insolvency-bankruptcy-page .ibc-section--navy .ibc-jurisdiction-note {
+  color: var(--ibc-dark-body) !important;
+  font-size: 0.95rem;
+  line-height: 1.68;
+}
+
+body.insolvency-bankruptcy-page .ibc-btn-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  min-height: 46px;
+  border-radius: 6px;
+  background-color: var(--ibc-navy);
+  color: var(--ibc-gold-bright) !important;
+  border: 1.5px solid var(--ibc-navy);
+  font-size: 0.91rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: background-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+}
+
+body.insolvency-bankruptcy-page .ibc-btn-navy:hover {
+  background-color: var(--ibc-navy-mid);
+  transform: translateY(-2px);
+  box-shadow: var(--ibc-shadow-md);
+}
+
+/* Progressive enhancement reveal: default always visible */
+body.insolvency-bankruptcy-page .ibc-reveal {
+  opacity: 1;
+  visibility: visible;
+}
+
+body.insolvency-bankruptcy-page .ibc-reveal.is-animated-in {
+  animation: ibcSoftArrive 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--ibc-delay, 0ms);
+}
+
+@keyframes ibcSoftArrive {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   SECTION 3: UNDERSTANDING INSOLVENCY & BANKRUPTCY
+   ========================================================================== */
+body.insolvency-bankruptcy-page .ibc-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(28px, 4vw, 52px);
+  align-items: start;
+}
+
+@media (max-width: 991.98px) {
+  body.insolvency-bankruptcy-page .ibc-intro-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insolvency-bankruptcy-page main .ibc-intro-prose p {
+  font-size: 1.01rem;
+  line-height: 1.76;
+  color: var(--ibc-body) !important;
+  margin-bottom: 16px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-intro-prose strong {
+  color: var(--ibc-heading);
+}
+
+body.insolvency-bankruptcy-page .ibc-pillars-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+@media (max-width: 575.98px) {
+  body.insolvency-bankruptcy-page .ibc-pillars-mini-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insolvency-bankruptcy-page .ibc-pillar-item {
+  background-color: var(--ibc-cream);
+  border: 1px solid var(--ibc-border);
+  border-radius: 8px;
+  padding: 16px 16px;
+}
+
+body.insolvency-bankruptcy-page .ibc-pillar-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ibc-gold-dark);
+  margin-bottom: 4px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-pillar-item h3 {
+  font-size: 1.18rem;
+  color: var(--ibc-heading) !important;
+  margin: 0 0 6px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-pillar-item p {
+  font-size: 0.87rem;
+  line-height: 1.56;
+  color: var(--ibc-body) !important;
+  margin: 0;
+}
+
+body.insolvency-bankruptcy-page .ibc-distinction-box {
+  margin-top: 22px;
+  padding: 20px 22px;
+  background-color: var(--ibc-hero-bg);
+  border: 1px solid var(--ibc-badge-border-light);
+  border-left: 4px solid var(--ibc-gold-dark);
+  border-radius: 0 8px 8px 0;
+}
+
+body.insolvency-bankruptcy-page main .ibc-distinction-box h3 {
+  font-size: 1.32rem;
+  margin: 0 0 8px;
+  color: var(--ibc-heading) !important;
+}
+
+body.insolvency-bankruptcy-page main .ibc-distinction-box p {
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--ibc-body) !important;
+  margin: 0;
+}
+
+body.insolvency-bankruptcy-page .ibc-figure-card {
+  margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--ibc-badge-border-light);
+  background-color: var(--ibc-hero-bg);
+  box-shadow: var(--ibc-shadow-md);
+}
+
+body.insolvency-bankruptcy-page .ibc-figure-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+body.insolvency-bankruptcy-page .ibc-figure-card figcaption {
+  padding: 16px 20px;
+  font-size: 0.87rem;
+  line-height: 1.6;
+  color: var(--ibc-body) !important;
+  background-color: var(--ibc-hero-champagne);
+  border-top: 2px solid var(--ibc-gold-accent);
+}
+
+body.insolvency-bankruptcy-page .ibc-editorial-quote {
+  margin-top: 22px;
+  padding: 20px 24px;
+  background-color: var(--ibc-hero-bg);
+  border-left: 3px solid var(--ibc-gold-accent);
+  border-radius: 0 8px 8px 0;
+  font-size: 1.24rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.48;
+  color: var(--ibc-heading) !important;
+}
+
+body.insolvency-bankruptcy-page .ibc-editorial-quote cite {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--ibc-font-body);
+  font-size: 0.78rem;
+  font-style: normal;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ibc-gold-dark);
+}
+
+/* ==========================================================================
+   SECTION 4: TEN LEGAL SERVICE CARDS (5 x 2 GRID)
+   ========================================================================== */
+body.insolvency-bankruptcy-page .ibc-services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 767.98px) {
+  body.insolvency-bankruptcy-page .ibc-services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insolvency-bankruptcy-page .ibc-service-card {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  background-color: var(--ibc-white);
+  border: 1px solid var(--ibc-border);
+  border-radius: 10px;
+  padding: 24px 24px;
+  box-shadow: var(--ibc-shadow-sm);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+body.insolvency-bankruptcy-page .ibc-service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ibc-shadow-md);
+  border-color: var(--ibc-gold-accent);
+}
+
+body.insolvency-bankruptcy-page .ibc-service-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  background-color: var(--ibc-hero-bg);
+  color: var(--ibc-gold-dark);
+  border: 1px solid var(--ibc-badge-border-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.22s ease, transform 0.22s ease, color 0.22s ease;
+}
+
+body.insolvency-bankruptcy-page .ibc-service-card:hover .ibc-service-icon {
+  background-color: var(--ibc-navy);
+  color: var(--ibc-gold-bright);
+  transform: scale(1.04);
+}
+
+body.insolvency-bankruptcy-page .ibc-service-body {
+  flex: 1;
+  min-width: 0;
+}
+
+body.insolvency-bankruptcy-page .ibc-service-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-service-card h3 {
+  font-size: 1.32rem;
+  line-height: 1.25;
+  margin: 0;
+  color: var(--ibc-heading) !important;
+}
+
+body.insolvency-bankruptcy-page .ibc-service-num {
+  font-family: var(--ibc-font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ibc-gold-dark);
+  flex-shrink: 0;
+}
+
+body.insolvency-bankruptcy-page main .ibc-service-card p {
+  font-size: 0.91rem;
+  line-height: 1.62;
+  color: var(--ibc-body) !important;
+  margin: 0 0 12px;
+}
+
+body.insolvency-bankruptcy-page .ibc-service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ibc-heading) !important;
+  text-decoration: none !important;
+}
+
+body.insolvency-bankruptcy-page .ibc-service-link:hover {
+  color: var(--ibc-gold-dark) !important;
+}
+
+@media (max-width: 480px) {
+  body.insolvency-bankruptcy-page .ibc-service-card {
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 18px;
+  }
+}
+
+/* ==========================================================================
+   SECTION 5: COMMON INSOLVENCY & BANKRUPTCY SITUATIONS ACCORDION
+   ========================================================================== */
+body.insolvency-bankruptcy-page .ibc-situations-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 4vw, 48px);
+  align-items: start;
+}
+
+@media (max-width: 991.98px) {
+  body.insolvency-bankruptcy-page .ibc-situations-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insolvency-bankruptcy-page .ibc-sticky-panel {
+  position: sticky;
+  top: 132px;
+}
+
+@media (max-width: 991.98px) {
+  body.insolvency-bankruptcy-page .ibc-sticky-panel {
+    position: static;
+  }
+}
+
+body.insolvency-bankruptcy-page .ibc-accordion {
+  display: grid;
+  gap: 12px;
+}
+
+body.insolvency-bankruptcy-page .ibc-acc-item {
+  background-color: var(--ibc-white);
+  border: 1px solid var(--ibc-border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.insolvency-bankruptcy-page .ibc-acc-item.is-open {
+  border-color: var(--ibc-gold-accent);
+  box-shadow: var(--ibc-shadow-sm);
+}
+
+body.insolvency-bankruptcy-page .ibc-acc-item h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+body.insolvency-bankruptcy-page .ibc-acc-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 20px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ibc-heading);
+}
+
+body.insolvency-bankruptcy-page .ibc-acc-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+body.insolvency-bankruptcy-page .ibc-acc-idx {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  background-color: var(--ibc-badge-bg-light);
+  border: 1px solid var(--ibc-badge-border-light);
+  color: var(--ibc-badge-text-light);
+  font-family: var(--ibc-font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+body.insolvency-bankruptcy-page .ibc-acc-item.is-open .ibc-acc-idx {
+  background-color: var(--ibc-navy);
+  border-color: var(--ibc-navy);
+  color: var(--ibc-gold-bright);
+}
+
+body.insolvency-bankruptcy-page .ibc-acc-title {
+  font-family: var(--ibc-font-display);
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ibc-heading);
+}
+
+body.insolvency-bankruptcy-page .ibc-acc-chevron {
+  width: 19px;
+  height: 19px;
+  color: var(--ibc-gold-dark);
+  transition: transform 0.28s ease;
+  flex-shrink: 0;
+}
+
+body.insolvency-bankruptcy-page .ibc-acc-item.is-open .ibc-acc-chevron {
+  transform: rotate(180deg);
+}
+
+body.insolvency-bankruptcy-page .ibc-acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.insolvency-bankruptcy-page .ibc-acc-item.is-open .ibc-acc-panel {
+  grid-template-rows: 1fr;
+}
+
+body.insolvency-bankruptcy-page .ibc-acc-panel-inner {
+  overflow: hidden;
+}
+
+body.insolvency-bankruptcy-page .ibc-acc-panel-body {
+  padding: 0 20px 20px 64px;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--ibc-body);
+}
+
+@media (max-width: 575.98px) {
+  body.insolvency-bankruptcy-page .ibc-acc-panel-body {
+    padding: 0 18px 18px 18px;
+  }
+}
+
+body.insolvency-bankruptcy-page main .ibc-acc-panel-body p {
+  color: var(--ibc-body) !important;
+  margin: 0 0 12px;
+}
+
+body.insolvency-bankruptcy-page .ibc-consideration-pill {
+  background-color: var(--ibc-hero-bg);
+  border: 1px solid var(--ibc-badge-border-light);
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 0.87rem;
+  line-height: 1.58;
+  color: var(--ibc-heading);
+}
+
+/* ==========================================================================
+   SECTION 6: LEGAL FRAMEWORK IN INDIA + OFFICIAL RESOURCES + DISTINCTION
+   ========================================================================== */
+body.insolvency-bankruptcy-page .ibc-laws-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 991.98px) {
+  body.insolvency-bankruptcy-page .ibc-laws-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  body.insolvency-bankruptcy-page .ibc-laws-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insolvency-bankruptcy-page .ibc-law-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--ibc-white);
+  border: 1px solid var(--ibc-border);
+  border-top: 3px solid var(--ibc-gold-accent);
+  border-radius: 8px;
+  padding: 24px 22px;
+  box-shadow: var(--ibc-shadow-sm);
+}
+
+body.insolvency-bankruptcy-page .ibc-law-badge {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background-color: var(--ibc-badge-bg-light);
+  color: var(--ibc-badge-text-light);
+  border: 1px solid var(--ibc-badge-border-light);
+  margin-bottom: 11px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-law-card h3 {
+  font-size: 1.32rem;
+  line-height: 1.24;
+  color: var(--ibc-heading) !important;
+  margin: 0 0 10px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-law-card p {
+  font-size: 0.91rem;
+  line-height: 1.64;
+  color: var(--ibc-body) !important;
+  margin: 0;
+  flex-grow: 1;
+}
+
+body.insolvency-bankruptcy-page .ibc-distinction-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 26px;
+}
+
+@media (max-width: 991.98px) {
+  body.insolvency-bankruptcy-page .ibc-distinction-trio {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insolvency-bankruptcy-page .ibc-trio-card {
+  background-color: var(--ibc-cream);
+  border: 1px solid var(--ibc-badge-border-light);
+  border-left: 4px solid var(--ibc-navy);
+  border-radius: 6px;
+  padding: 20px 20px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-trio-card h3 {
+  font-size: 1.24rem;
+  color: var(--ibc-heading) !important;
+  margin: 0 0 7px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-trio-card p {
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: var(--ibc-body) !important;
+  margin: 0;
+}
+
+body.insolvency-bankruptcy-page .ibc-official-portal-band {
+  margin-top: 24px;
+  padding: 24px 26px;
+  border-radius: 10px;
+  background-color: var(--ibc-navy);
+  background-image: linear-gradient(155deg, #0e1c2f 0%, #081322 100%);
+  border: 1px solid var(--ibc-gold);
+  color: var(--ibc-dark-body);
+}
+
+body.insolvency-bankruptcy-page main .ibc-official-portal-band h3 {
+  font-size: 1.4rem;
+  color: var(--ibc-dark-heading) !important;
+  margin: 0 0 8px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-official-portal-band p {
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--ibc-dark-body) !important;
+  margin: 0 0 18px;
+}
+
+body.insolvency-bankruptcy-page .ibc-portal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+
+body.insolvency-bankruptcy-page .ibc-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 6px;
+  background-color: #162944;
+  border: 1px solid rgba(254, 212, 136, 0.48);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ibc-gold-bright) !important;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+body.insolvency-bankruptcy-page .ibc-ext-link:hover {
+  background-color: #1e3759;
+  border-color: var(--ibc-gold-bright);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   SECTION 7: CORPORATE INSOLVENCY RESOLUTION PROCESS (6-STAGE TIMELINE)
+   ========================================================================== */
+body.insolvency-bankruptcy-page ol.ibc-cirp-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 991.98px) {
+  body.insolvency-bankruptcy-page ol.ibc-cirp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  body.insolvency-bankruptcy-page ol.ibc-cirp-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insolvency-bankruptcy-page .ibc-step {
+  position: relative;
+  background-color: var(--ibc-white);
+  border: 1px solid var(--ibc-border);
+  border-top: 3px solid var(--ibc-navy);
+  border-radius: 8px;
+  padding: 22px 20px;
+  box-shadow: var(--ibc-shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+body.insolvency-bankruptcy-page .ibc-step-marker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+body.insolvency-bankruptcy-page .ibc-step-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--ibc-navy);
+  color: var(--ibc-gold-bright);
+  border: 2px solid var(--ibc-gold);
+  font-family: var(--ibc-font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+body.insolvency-bankruptcy-page .ibc-step-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ibc-gold-dark);
+}
+
+body.insolvency-bankruptcy-page main .ibc-step h3 {
+  font-size: 1.26rem;
+  color: var(--ibc-heading) !important;
+  margin: 0 0 8px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-step p {
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--ibc-body) !important;
+  margin: 0;
+}
+
+body.insolvency-bankruptcy-page .ibc-cirp-disclaimer {
+  margin-top: 24px;
+  padding: 16px 20px;
+  background-color: var(--ibc-hero-bg);
+  border: 1px solid var(--ibc-badge-border-light);
+  border-radius: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ibc-heading);
+}
+
+body.insolvency-bankruptcy-page .ibc-cirp-disclaimer .ibc-lucide {
+  color: var(--ibc-gold-dark);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   SECTION 8: LEGAL ASSISTANCE FOR CREDITORS AND BUSINESSES (COMPARISON)
+   ========================================================================== */
+body.insolvency-bankruptcy-page .ibc-comparison-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+  gap: clamp(24px, 3.5vw, 40px);
+  align-items: start;
+}
+
+@media (max-width: 1023.98px) {
+  body.insolvency-bankruptcy-page .ibc-comparison-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insolvency-bankruptcy-page .ibc-compare-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 639.98px) {
+  body.insolvency-bankruptcy-page .ibc-compare-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insolvency-bankruptcy-page .ibc-compare-card {
+  background-color: var(--ibc-cream);
+  border: 1px solid var(--ibc-border);
+  border-top: 4px solid var(--ibc-gold-accent);
+  border-radius: 10px;
+  padding: 26px 24px;
+  box-shadow: var(--ibc-shadow-sm);
+}
+
+body.insolvency-bankruptcy-page .ibc-compare-card--debtors {
+  border-top-color: var(--ibc-navy);
+}
+
+body.insolvency-bankruptcy-page .ibc-compare-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--ibc-border);
+}
+
+body.insolvency-bankruptcy-page .ibc-compare-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background-color: var(--ibc-hero-bg);
+  border: 1px solid var(--ibc-badge-border-light);
+  color: var(--ibc-gold-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+body.insolvency-bankruptcy-page .ibc-compare-card--debtors .ibc-compare-icon {
+  background-color: var(--ibc-navy);
+  border-color: var(--ibc-navy);
+  color: var(--ibc-gold-bright);
+}
+
+body.insolvency-bankruptcy-page main .ibc-compare-head h3 {
+  font-size: 1.4rem;
+  color: var(--ibc-heading) !important;
+  margin: 0;
+}
+
+body.insolvency-bankruptcy-page .ibc-compare-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 11px;
+}
+
+body.insolvency-bankruptcy-page .ibc-compare-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.92rem;
+  line-height: 1.56;
+  color: var(--ibc-body) !important;
+}
+
+body.insolvency-bankruptcy-page .ibc-compare-list .ibc-lucide {
+  width: 17px;
+  height: 17px;
+  color: var(--ibc-gold-dark);
+  margin-top: 3px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-advisory-note {
+  margin-top: 20px;
+  padding: 15px 18px;
+  background-color: var(--ibc-hero-bg);
+  border: 1px solid var(--ibc-badge-border-light);
+  border-left: 4px solid var(--ibc-gold-dark);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: var(--ibc-body) !important;
+}
+
+/* ==========================================================================
+   SECTION 9: DOCUMENTS REQUIRED INTERACTIVE CHECKLIST (14 ITEMS)
+   ========================================================================== */
+body.insolvency-bankruptcy-page .ibc-checklist-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+  gap: clamp(24px, 3.5vw, 40px);
+  align-items: start;
+}
+
+@media (max-width: 991.98px) {
+  body.insolvency-bankruptcy-page .ibc-checklist-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insolvency-bankruptcy-page .ibc-checklist-shell {
+  background-color: var(--ibc-white);
+  border: 1px solid var(--ibc-border);
+  border-radius: 10px;
+  padding: clamp(20px, 3vw, 30px);
+  box-shadow: var(--ibc-shadow-sm);
+}
+
+body.insolvency-bankruptcy-page .ibc-checklist-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ibc-border);
+  margin-bottom: 18px;
+}
+
+body.insolvency-bankruptcy-page .ibc-checklist-progress-wrap {
+  flex: 1 1 240px;
+}
+
+body.insolvency-bankruptcy-page .ibc-checklist-count {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ibc-heading);
+  margin-bottom: 7px;
+}
+
+body.insolvency-bankruptcy-page .ibc-progress-track {
+  width: 100%;
+  height: 7px;
+  background-color: rgba(37, 37, 37, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+body.insolvency-bankruptcy-page .ibc-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--ibc-gold-dark) 0%, var(--ibc-gold) 100%);
+  transition: width 0.25s ease;
+}
+
+body.insolvency-bankruptcy-page .ibc-checklist-reset {
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--ibc-border);
+  background-color: var(--ibc-cream);
+  color: var(--ibc-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+body.insolvency-bankruptcy-page .ibc-checklist-reset:hover {
+  border-color: var(--ibc-gold-accent);
+  background-color: var(--ibc-hero-champagne);
+}
+
+body.insolvency-bankruptcy-page .ibc-checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 575.98px) {
+  body.insolvency-bankruptcy-page .ibc-checklist-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insolvency-bankruptcy-page .ibc-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 7px;
+  background-color: var(--ibc-cream);
+  border: 1px solid var(--ibc-border);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+body.insolvency-bankruptcy-page .ibc-check-item:hover {
+  border-color: var(--ibc-gold-accent);
+}
+
+body.insolvency-bankruptcy-page .ibc-check-item.is-checked {
+  background-color: var(--ibc-badge-bg-light);
+  border-color: var(--ibc-gold-accent);
+}
+
+body.insolvency-bankruptcy-page .ibc-check-input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--ibc-navy);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+body.insolvency-bankruptcy-page .ibc-check-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.42;
+  color: var(--ibc-heading);
+}
+
+body.insolvency-bankruptcy-page .ibc-checklist-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ibc-border);
+}
+
+body.insolvency-bankruptcy-page .ibc-checklist-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  line-height: 1.56;
+  color: var(--ibc-supporting);
+}
+
+body.insolvency-bankruptcy-page .ibc-checklist-note .ibc-lucide {
+  color: var(--ibc-gold-dark);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   SECTION 10 & 11: CLIENT ELIGIBILITY & WHY CHOOSE RRC LAW ASSOCIATES
+   ========================================================================== */
+body.insolvency-bankruptcy-page .ibc-eligibility-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 991.98px) {
+  body.insolvency-bankruptcy-page .ibc-eligibility-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  body.insolvency-bankruptcy-page .ibc-eligibility-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insolvency-bankruptcy-page .ibc-eligible-card {
+  background-color: var(--ibc-cream);
+  border: 1px solid var(--ibc-border);
+  border-radius: 9px;
+  padding: 22px 20px;
+  box-shadow: var(--ibc-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+body.insolvency-bankruptcy-page .ibc-eligible-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 7px;
+  background-color: var(--ibc-hero-bg);
+  border: 1px solid var(--ibc-badge-border-light);
+  color: var(--ibc-gold-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.insolvency-bankruptcy-page main .ibc-eligible-card h3 {
+  font-size: 1.24rem;
+  color: var(--ibc-heading) !important;
+  margin: 0;
+}
+
+body.insolvency-bankruptcy-page main .ibc-eligible-card p {
+  font-size: 0.89rem;
+  line-height: 1.58;
+  color: var(--ibc-body) !important;
+  margin: 0;
+}
+
+body.insolvency-bankruptcy-page main .ibc-standing-note {
+  margin-top: 24px;
+  padding: 15px 18px;
+  border-left: 3px solid var(--ibc-gold-accent);
+  background-color: var(--ibc-hero-bg);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ibc-body) !important;
+  border-radius: 0 6px 6px 0;
+}
+
+body.insolvency-bankruptcy-page .ibc-why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 991.98px) {
+  body.insolvency-bankruptcy-page .ibc-why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  body.insolvency-bankruptcy-page .ibc-why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insolvency-bankruptcy-page .ibc-why-card {
+  background-color: var(--ibc-white);
+  border: 1px solid var(--ibc-border);
+  border-radius: 10px;
+  padding: 24px 22px;
+  box-shadow: var(--ibc-shadow-sm);
+}
+
+body.insolvency-bankruptcy-page .ibc-why-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background-color: var(--ibc-hero-bg);
+  border: 1px solid var(--ibc-badge-border-light);
+  color: var(--ibc-gold-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-why-card h3 {
+  font-size: 1.28rem;
+  color: var(--ibc-heading) !important;
+  margin: 0 0 8px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-why-card p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ibc-body) !important;
+  margin: 0;
+}
+
+/* ==========================================================================
+   SECTION 12: LOCAL & NRI ASSISTANCE
+   ========================================================================== */
+body.insolvency-bankruptcy-page .ibc-jurisdiction-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 4vw, 48px);
+  align-items: start;
+}
+
+@media (max-width: 991.98px) {
+  body.insolvency-bankruptcy-page .ibc-jurisdiction-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insolvency-bankruptcy-page .ibc-city-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+body.insolvency-bankruptcy-page .ibc-city-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background-color: #162944;
+  border: 1px solid rgba(254, 212, 136, 0.4);
+  color: var(--ibc-dark-heading) !important;
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+
+body.insolvency-bankruptcy-page .ibc-city-chips .ibc-lucide {
+  width: 15px;
+  height: 15px;
+  color: var(--ibc-gold-bright);
+}
+
+body.insolvency-bankruptcy-page .ibc-nri-card {
+  background-color: var(--ibc-white);
+  color: var(--ibc-body);
+  border-radius: 10px;
+  border-top: 4px solid var(--ibc-gold);
+  padding: 26px 24px;
+  box-shadow: var(--ibc-shadow-lg);
+}
+
+body.insolvency-bankruptcy-page main .ibc-nri-card h3 {
+  font-size: 1.48rem;
+  margin: 0 0 10px;
+  color: var(--ibc-heading) !important;
+}
+
+body.insolvency-bankruptcy-page main .ibc-nri-card p {
+  font-size: 0.92rem;
+  line-height: 1.64;
+  color: var(--ibc-body) !important;
+  margin: 0 0 14px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-nri-card ul {
+  margin: 0 0 18px;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-nri-card li {
+  font-size: 0.89rem;
+  line-height: 1.56;
+  color: var(--ibc-body) !important;
+}
+
+/* ==========================================================================
+   SECTION 13: 15-QUESTION FAQ ACCORDION
+   ========================================================================== */
+body.insolvency-bankruptcy-page .ibc-faq-wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+
+body.insolvency-bankruptcy-page .ibc-faq-item {
+  background-color: var(--ibc-cream);
+  border: 1px solid var(--ibc-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+body.insolvency-bankruptcy-page .ibc-faq-item.is-open {
+  border-color: var(--ibc-gold-accent);
+  background-color: var(--ibc-white);
+  box-shadow: var(--ibc-shadow-sm);
+}
+
+body.insolvency-bankruptcy-page .ibc-faq-item h3 {
+  margin: 0;
+}
+
+body.insolvency-bankruptcy-page .ibc-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--ibc-font-display) !important;
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--ibc-heading);
+}
+
+body.insolvency-bankruptcy-page .ibc-faq-chevron {
+  width: 19px;
+  height: 19px;
+  color: var(--ibc-gold-dark);
+  flex-shrink: 0;
+  transition: transform 0.28s ease;
+}
+
+body.insolvency-bankruptcy-page .ibc-faq-item.is-open .ibc-faq-chevron {
+  transform: rotate(180deg);
+}
+
+body.insolvency-bankruptcy-page .ibc-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.insolvency-bankruptcy-page .ibc-faq-item.is-open .ibc-faq-panel {
+  grid-template-rows: 1fr;
+}
+
+body.insolvency-bankruptcy-page .ibc-faq-panel-inner {
+  overflow: hidden;
+}
+
+body.insolvency-bankruptcy-page .ibc-faq-panel-body,
+body.insolvency-bankruptcy-page main .ibc-faq-panel-body p {
+  padding: 0 22px 20px;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--ibc-body) !important;
+}
+
+body.insolvency-bankruptcy-page .ibc-faq-panel-body a {
+  color: var(--ibc-heading);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--ibc-gold-accent);
+}
+
+/* ==========================================================================
+   SECTION 14: RELATED LEGAL GUIDES & PRACTICE AREAS
+   ========================================================================== */
+body.insolvency-bankruptcy-page .ibc-articles-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 28px;
+}
+
+body.insolvency-bankruptcy-page .ibc-articles-header-row .ibc-section-header {
+  margin: 0;
+  max-width: 720px;
+}
+
+body.insolvency-bankruptcy-page .ibc-articles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 991.98px) {
+  body.insolvency-bankruptcy-page .ibc-articles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639.98px) {
+  body.insolvency-bankruptcy-page .ibc-articles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insolvency-bankruptcy-page .ibc-article-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--ibc-white);
+  border: 1px solid var(--ibc-border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--ibc-shadow-sm);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+body.insolvency-bankruptcy-page .ibc-article-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ibc-shadow-md);
+  border-color: var(--ibc-gold-accent);
+}
+
+body.insolvency-bankruptcy-page .ibc-article-thumb-link {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--ibc-hero-champagne);
+}
+
+body.insolvency-bankruptcy-page .ibc-article-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+body.insolvency-bankruptcy-page .ibc-article-card:hover .ibc-article-thumb {
+  transform: scale(1.04);
+}
+
+body.insolvency-bankruptcy-page .ibc-article-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+body.insolvency-bankruptcy-page .ibc-article-cat {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background-color: var(--ibc-badge-bg-light);
+  border: 1px solid var(--ibc-badge-border-light);
+  color: var(--ibc-badge-text-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-article-card h3 {
+  font-family: var(--ibc-font-display) !important;
+  font-size: 1.28rem;
+  line-height: 1.28;
+  margin: 0 0 8px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-article-card h3 a {
+  color: var(--ibc-heading) !important;
+  text-decoration: none;
+}
+
+body.insolvency-bankruptcy-page main .ibc-article-card h3 a:hover {
+  color: var(--ibc-gold-dark) !important;
+}
+
+body.insolvency-bankruptcy-page main .ibc-article-desc {
+  font-size: 0.89rem;
+  line-height: 1.58;
+  color: var(--ibc-body) !important;
+  margin: 0 0 14px;
+  flex-grow: 1;
+}
+
+body.insolvency-bankruptcy-page .ibc-article-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ibc-heading);
+  text-decoration: none;
+  padding-top: 12px;
+  border-top: 1px solid var(--ibc-border);
+}
+
+body.insolvency-bankruptcy-page .ibc-article-card:hover .ibc-article-more {
+  color: var(--ibc-gold-dark);
+}
+
+body.insolvency-bankruptcy-page .ibc-related-pa-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+@media (max-width: 767.98px) {
+  body.insolvency-bankruptcy-page .ibc-related-pa-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insolvency-bankruptcy-page .ibc-related-pa-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--ibc-white);
+  border: 1px solid var(--ibc-border);
+  border-radius: 8px;
+  padding: 20px 18px;
+  text-decoration: none;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+body.insolvency-bankruptcy-page .ibc-related-pa-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ibc-shadow-sm);
+  border-color: var(--ibc-gold-accent);
+}
+
+body.insolvency-bankruptcy-page .ibc-related-pa-tag {
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ibc-gold-dark);
+  margin-bottom: 6px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-related-pa-card h3 {
+  font-size: 1.22rem;
+  line-height: 1.28;
+  color: var(--ibc-heading) !important;
+  margin: 0 0 7px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-related-pa-card p {
+  font-size: 0.86rem;
+  line-height: 1.56;
+  color: var(--ibc-body) !important;
+  margin: 0 0 12px;
+  flex-grow: 1;
+}
+
+body.insolvency-bankruptcy-page .ibc-related-pa-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--ibc-heading);
+}
+
+/* ==========================================================================
+   SECTION 15: FINAL CTA & WEB3FORMS ENQUIRY
+   ========================================================================== */
+body.insolvency-bankruptcy-page .ibc-cta-section {
+  background-color: var(--ibc-navy);
+  background-image: linear-gradient(135deg, #0E1C2F 0%, #081322 100%);
+  color: var(--ibc-dark-body);
+  padding: clamp(54px, 5.5vw, 76px) 0;
+  border-top: 3px solid var(--ibc-gold);
+  scroll-margin-top: 120px;
+}
+
+body.insolvency-bankruptcy-page .ibc-cta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  border-radius: 4px;
+  background-color: #172B47;
+  border: 1px solid rgba(254, 212, 136, 0.45);
+  color: var(--ibc-gold-bright) !important;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-cta-section h2 {
+  font-family: var(--ibc-font-display) !important;
+  color: var(--ibc-dark-heading) !important;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  line-height: 1.16;
+  margin: 0 0 12px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-cta-lead {
+  color: var(--ibc-dark-body) !important;
+  font-size: 0.98rem;
+  line-height: 1.66;
+  margin: 0 0 22px;
+  max-width: 540px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-cta-channels {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: grid;
+  gap: 11px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-cta-channels li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--ibc-dark-supporting) !important;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+body.insolvency-bankruptcy-page .ibc-cta-channels .ibc-lucide {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  color: var(--ibc-gold-bright);
+}
+
+body.insolvency-bankruptcy-page .ibc-cta-channels a {
+  color: var(--ibc-gold-bright) !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.insolvency-bankruptcy-page .ibc-cta-channels a:hover {
+  text-decoration: underline;
+}
+
+body.insolvency-bankruptcy-page .ibc-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+body.insolvency-bankruptcy-page .ibc-enquiry-card {
+  background-color: var(--ibc-white);
+  border: 1px solid var(--ibc-badge-border-light);
+  border-top: 4px solid var(--ibc-gold-accent);
+  border-radius: 10px;
+  padding: 28px 26px;
+  box-shadow: var(--ibc-shadow-lg);
+  color: var(--ibc-body);
+}
+
+body.insolvency-bankruptcy-page main .ibc-enquiry-card h3 {
+  font-size: 1.65rem;
+  color: var(--ibc-heading) !important;
+  margin: 0 0 6px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-enquiry-sub {
+  font-size: 0.875rem;
+  color: var(--ibc-body) !important;
+  line-height: 1.55;
+  margin: 0 0 18px;
+}
+
+body.insolvency-bankruptcy-page main .ibc-enquiry-sub a {
+  color: var(--ibc-heading);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--ibc-gold-accent);
+}
+
+body.insolvency-bankruptcy-page .ibc-form-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ibc-heading) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+}
+
+body.insolvency-bankruptcy-page .ibc-form-control,
+body.insolvency-bankruptcy-page .ibc-form-select {
+  width: 100%;
+  padding: 10px 13px;
+  font-size: 0.91rem;
+  color: var(--ibc-heading);
+  background-color: #fafafc;
+  border: 1px solid rgba(37, 37, 37, 0.2);
+  border-radius: 6px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+body.insolvency-bankruptcy-page .ibc-form-control::placeholder {
+  color: var(--ibc-supporting);
+  opacity: 0.9;
+}
+
+body.insolvency-bankruptcy-page .ibc-form-control:focus,
+body.insolvency-bankruptcy-page .ibc-form-select:focus {
+  background-color: var(--ibc-white);
+  border-color: var(--ibc-gold-accent);
+  box-shadow: 0 0 0 3px rgba(182, 138, 58, 0.2);
+  outline: none;
+}
+
+body.insolvency-bankruptcy-page .ibc-privacy-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ibc-heading);
+  background-color: var(--ibc-hero-bg);
+  border: 1px solid var(--ibc-badge-border-light);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+body.insolvency-bankruptcy-page .ibc-consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.81rem;
+  line-height: 1.5;
+  color: var(--ibc-body) !important;
+  background-color: var(--ibc-cream);
+  border: 1px solid var(--ibc-border);
+  border-radius: 6px;
+  padding: 11px 12px;
+  cursor: pointer;
+}
+
+body.insolvency-bankruptcy-page .ibc-consent-check input {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: var(--ibc-navy);
+  flex-shrink: 0;
+}
+
+body.insolvency-bankruptcy-page .ibc-submit-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: 6px;
+  background-color: var(--ibc-navy);
+  color: var(--ibc-gold-bright) !important;
+  border: 1.5px solid var(--ibc-navy);
+  font-size: 0.93rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  transition: background-color 0.22s ease, transform 0.2s ease;
+}
+
+body.insolvency-bankruptcy-page .ibc-submit-btn:hover:not(:disabled) {
+  background-color: var(--ibc-navy-mid);
+  transform: translateY(-1px);
+}
+
+body.insolvency-bankruptcy-page .ibc-submit-btn:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+@media (max-width: 767.98px) {
+  body.insolvency-bankruptcy-page .ibc-cta-actions,
+  body.insolvency-bankruptcy-page .ibc-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body.insolvency-bankruptcy-page .ibc-enquiry-card {
+    padding: 22px 18px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body.insolvency-bankruptcy-page main .ibc-hero-img,
+  body.insolvency-bankruptcy-page .ibc-service-card,
+  body.insolvency-bankruptcy-page .ibc-acc-panel,
+  body.insolvency-bankruptcy-page .ibc-acc-chevron,
+  body.insolvency-bankruptcy-page .ibc-faq-panel,
+  body.insolvency-bankruptcy-page .ibc-faq-chevron,
+  body.insolvency-bankruptcy-page .ibc-article-card,
+  body.insolvency-bankruptcy-page .ibc-article-thumb,
+  body.insolvency-bankruptcy-page .ibc-related-pa-card,
+  body.insolvency-bankruptcy-page .ibc-reveal.is-animated-in {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

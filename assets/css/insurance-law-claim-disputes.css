@@ -1,0 +1,2361 @@
+/* ==========================================================================
+   RRC Law Associates — Insurance Law & Claim Disputes Practice Area
+   Scoped strictly under body.insurance-law-page (.ilc-*) so global topbar,
+   header, navigation, footer, WhatsApp float, and AI chatbot remain untouched.
+   ========================================================================== */
+
+body.insurance-law-page {
+  --ilc-navy: #0E1C2F;
+  --ilc-navy-deep: #081322;
+  --ilc-navy-mid: #162944;
+  --ilc-gold: #c9a24d;
+  --ilc-gold-accent: #B68A3A;
+  --ilc-gold-dark: #775A19;
+  --ilc-gold-bright: #FED488;
+  --ilc-badge-bg-light: #F6EFE1;
+  --ilc-badge-text-light: #5C4410;
+  --ilc-badge-border-light: rgba(182, 138, 58, 0.45);
+  --ilc-hero-bg: #F6F1E8;
+  --ilc-hero-champagne: #EDE3D2;
+  --ilc-cream: #f9f7f3;
+  --ilc-ivory: #f3ede2;
+  --ilc-white: #ffffff;
+  --ilc-heading: #252525;
+  --ilc-body: #55514B;
+  --ilc-supporting: #68635C;
+  --ilc-dark-heading: #FFFFFF;
+  --ilc-dark-body: #E6E1D8;
+  --ilc-dark-supporting: #D5D0C7;
+  --ilc-border: rgba(37, 37, 37, 0.12);
+  --ilc-shadow-sm: 0 4px 14px rgba(37, 37, 37, 0.05);
+  --ilc-shadow-md: 0 12px 30px rgba(37, 37, 37, 0.09);
+  --ilc-shadow-lg: 0 20px 44px rgba(8, 19, 34, 0.16);
+  --ilc-font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --ilc-font-body: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  background-color: var(--ilc-cream) !important;
+  color: var(--ilc-body) !important;
+  font-family: var(--ilc-font-body) !important;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 126px;
+}
+
+@media (max-width: 600px) {
+  html {
+    scroll-padding-top: 110px;
+  }
+}
+
+/* Skip Link */
+body.insurance-law-page .skip-link {
+  position: absolute;
+  top: -64px;
+  left: 16px;
+  background: var(--ilc-navy-deep);
+  color: var(--ilc-gold-bright);
+  border: 1px solid var(--ilc-gold);
+  padding: 9px 16px;
+  z-index: 99999;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: top 0.2s ease;
+}
+
+body.insurance-law-page .skip-link:focus {
+  top: 14px;
+}
+
+/* Scoped Container & Media */
+body.insurance-law-page main .ilc-container {
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(16px, 2.5vw, 32px);
+  padding-right: clamp(16px, 2.5vw, 32px);
+}
+
+body.insurance-law-page main img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Mobile Drawer Parity */
+body.insurance-law-page .mobile-menu {
+  max-width: min(350px, 100vw) !important;
+}
+
+body.insurance-law-page .mobile-menu .close-menu {
+  align-self: flex-end;
+  line-height: 1;
+  padding: 2px 6px;
+}
+
+body.insurance-law-page .mobile-menu .m-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 500;
+  display: block;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  text-align: left;
+}
+
+body.insurance-law-page .mobile-menu .m-trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+body.insurance-law-page .mobile-menu .m-submenu .m-sub-item.active {
+  color: var(--ilc-gold-bright) !important;
+  font-weight: 600;
+}
+
+/* Scoped Typography Baseline (Neutralizes global style.css white p override) */
+body.insurance-law-page main h1,
+body.insurance-law-page main h2,
+body.insurance-law-page main h3,
+body.insurance-law-page main h4,
+body.insurance-law-page main .ilc-editorial-quote {
+  font-family: var(--ilc-font-display);
+  color: var(--ilc-heading);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+body.insurance-law-page main p,
+body.insurance-law-page main li {
+  font-family: var(--ilc-font-body);
+  color: var(--ilc-body);
+}
+
+body.insurance-law-page main label,
+body.insurance-law-page main input,
+body.insurance-law-page main select,
+body.insurance-law-page main textarea,
+body.insurance-law-page main button {
+  font-family: var(--ilc-font-body);
+}
+
+body.insurance-law-page main a:focus-visible,
+body.insurance-law-page main button:focus-visible,
+body.insurance-law-page main input:focus-visible,
+body.insurance-law-page main select:focus-visible,
+body.insurance-law-page main textarea:focus-visible {
+  outline: 2px solid var(--ilc-gold-accent);
+  outline-offset: 3px;
+}
+
+body.insurance-law-page .ilc-lucide {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.75;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   HERO SECTION (WARM IVORY #F6F1E8 + SOFT CHAMPAGNE #EDE3D2) + BREADCRUMB
+   ========================================================================== */
+body.insurance-law-page .ilc-hero {
+  position: relative;
+  background-color: var(--ilc-hero-bg);
+  background-image:
+    radial-gradient(circle at 92% 18%, var(--ilc-hero-champagne) 0%, rgba(237, 227, 210, 0) 48%),
+    linear-gradient(135deg, var(--ilc-hero-bg) 0%, #F2EBDE 55%, var(--ilc-hero-champagne) 100%);
+  color: var(--ilc-heading);
+  margin-top: var(--ilc-header-offset, 116px);
+  padding: clamp(32px, 4.5vw, 56px) 0 clamp(46px, 5.5vw, 72px);
+  border-bottom: 2px solid rgba(182, 138, 58, 0.38);
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  body.insurance-law-page .ilc-hero {
+    margin-top: var(--ilc-header-offset, 106px);
+    padding: 26px 0 44px;
+  }
+}
+
+body.insurance-law-page .ilc-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(90deg, rgba(182, 138, 58, 0.06) 1px, transparent 1px);
+  background-size: 112px 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+body.insurance-law-page .ilc-hero .ilc-container {
+  position: relative;
+  z-index: 2;
+}
+
+body.insurance-law-page .ilc-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+@media (max-width: 991.98px) {
+  body.insurance-law-page .ilc-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* Integrated Breadcrumb */
+body.insurance-law-page .ilc-breadcrumb-bar {
+  margin: 0 0 18px;
+  padding: 0;
+}
+
+body.insurance-law-page .ilc-breadcrumb-bar ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+body.insurance-law-page .ilc-breadcrumb-bar li {
+  color: var(--ilc-supporting) !important;
+  display: inline-flex;
+  align-items: center;
+}
+
+body.insurance-law-page .ilc-breadcrumb-bar a {
+  color: var(--ilc-supporting) !important;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+body.insurance-law-page .ilc-breadcrumb-bar a:hover {
+  color: var(--ilc-gold-dark) !important;
+  text-decoration: underline;
+}
+
+body.insurance-law-page .ilc-breadcrumb-bar .ilc-bc-sep {
+  color: var(--ilc-gold-accent);
+  font-weight: 700;
+  user-select: none;
+}
+
+body.insurance-law-page .ilc-breadcrumb-bar li[aria-current="page"] {
+  color: var(--ilc-heading) !important;
+  font-weight: 700;
+}
+
+body.insurance-law-page .ilc-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 4px;
+  background-color: var(--ilc-hero-champagne);
+  border: 1px solid rgba(182, 138, 58, 0.55);
+  color: var(--ilc-gold-dark) !important;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+body.insurance-law-page .ilc-hero-eyebrow .ilc-lucide {
+  width: 16px;
+  height: 16px;
+  color: var(--ilc-gold-accent);
+}
+
+body.insurance-law-page main .ilc-hero-title {
+  font-family: var(--ilc-font-display) !important;
+  font-size: clamp(2.15rem, 3.85vw, 3.45rem);
+  font-weight: 700;
+  line-height: 1.09;
+  letter-spacing: -0.015em;
+  color: var(--ilc-heading) !important;
+  margin: 0 0 16px;
+  text-wrap: balance;
+}
+
+body.insurance-law-page main .ilc-hero-desc {
+  font-size: clamp(0.97rem, 1.1vw, 1.05rem);
+  line-height: 1.72;
+  color: var(--ilc-body) !important;
+  max-width: 58ch;
+  margin: 0 0 26px;
+}
+
+body.insurance-law-page .ilc-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+body.insurance-law-page .ilc-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 24px;
+  min-height: 48px;
+  border-radius: 6px;
+  background-color: var(--ilc-gold);
+  color: var(--ilc-navy-deep) !important;
+  border: 1.5px solid var(--ilc-gold-accent);
+  font-size: 0.93rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(182, 138, 58, 0.22);
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+}
+
+body.insurance-law-page .ilc-btn-primary:hover {
+  background-color: #d4ad57;
+  border-color: var(--ilc-gold-dark);
+  color: var(--ilc-navy-deep) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(182, 138, 58, 0.3);
+}
+
+body.insurance-law-page .ilc-btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  min-height: 48px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.72);
+  color: var(--ilc-heading) !important;
+  border: 1.5px solid var(--ilc-heading);
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.2s ease;
+}
+
+body.insurance-law-page .ilc-btn-outline-dark:hover {
+  background-color: var(--ilc-navy);
+  border-color: var(--ilc-navy);
+  color: var(--ilc-gold-bright) !important;
+  transform: translateY(-2px);
+}
+
+body.insurance-law-page .ilc-btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  min-height: 48px;
+  border-radius: 6px;
+  background-color: rgba(14, 28, 47, 0.55);
+  color: var(--ilc-dark-heading) !important;
+  border: 1.5px solid rgba(254, 212, 136, 0.58);
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.2s ease;
+}
+
+body.insurance-law-page .ilc-btn-outline-light:hover {
+  background-color: rgba(254, 212, 136, 0.14);
+  border-color: var(--ilc-gold-bright);
+  color: var(--ilc-gold-bright) !important;
+  transform: translateY(-2px);
+}
+
+body.insurance-law-page .ilc-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding: 18px 0 0;
+  margin: 0;
+  list-style: none;
+  border-top: 1px solid rgba(182, 138, 58, 0.35);
+}
+
+body.insurance-law-page .ilc-hero-meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ilc-body) !important;
+}
+
+body.insurance-law-page .ilc-hero-meta .ilc-lucide {
+  width: 16px;
+  height: 16px;
+  color: var(--ilc-gold-dark);
+}
+
+/* Framed Hero Photo Column */
+body.insurance-law-page .ilc-hero-visual {
+  position: relative;
+  padding: 14px;
+  border: 1px solid rgba(182, 138, 58, 0.5);
+  border-radius: 12px;
+  background-color: var(--ilc-hero-champagne);
+  box-shadow: 0 22px 48px rgba(37, 37, 37, 0.11);
+}
+
+body.insurance-law-page .ilc-hero-visual::before,
+body.insurance-law-page .ilc-hero-visual::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-color: var(--ilc-gold-accent);
+  border-style: solid;
+  pointer-events: none;
+}
+
+body.insurance-law-page .ilc-hero-visual::before {
+  top: -5px;
+  left: -5px;
+  border-width: 2px 0 0 2px;
+}
+
+body.insurance-law-page .ilc-hero-visual::after {
+  bottom: -5px;
+  right: -5px;
+  border-width: 0 2px 2px 0;
+}
+
+body.insurance-law-page .ilc-hero-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  aspect-ratio: 16 / 9;
+  background-color: var(--ilc-hero-champagne);
+}
+
+body.insurance-law-page main .ilc-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.insurance-law-page .ilc-hero-visual:hover .ilc-hero-img {
+  transform: scale(1.025);
+}
+
+body.insurance-law-page .ilc-hero-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 6px 4px;
+  font-size: 0.81rem;
+  color: var(--ilc-body) !important;
+}
+
+body.insurance-law-page .ilc-hero-caption strong {
+  color: var(--ilc-heading);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   SHARED SECTION STYLING & PROGRESSIVE ENHANCEMENT
+   ========================================================================== */
+body.insurance-law-page .ilc-section {
+  padding: clamp(56px, 6.2vw, 88px) 0;
+  scroll-margin-top: 122px;
+}
+
+body.insurance-law-page .ilc-section--white {
+  background-color: var(--ilc-white);
+  color: var(--ilc-body);
+}
+
+body.insurance-law-page .ilc-section--cream {
+  background-color: var(--ilc-cream);
+  color: var(--ilc-body);
+  border-top: 1px solid var(--ilc-border);
+  border-bottom: 1px solid var(--ilc-border);
+}
+
+body.insurance-law-page .ilc-section--ivory {
+  background-color: var(--ilc-hero-bg);
+  color: var(--ilc-body);
+  border-top: 1px solid rgba(182, 138, 58, 0.22);
+  border-bottom: 1px solid rgba(182, 138, 58, 0.22);
+}
+
+body.insurance-law-page .ilc-section--navy {
+  background-color: var(--ilc-navy);
+  background-image: linear-gradient(135deg, #0b1626 0%, #0e1c2f 100%);
+  color: var(--ilc-dark-body);
+  border-top: 3px solid var(--ilc-gold);
+}
+
+body.insurance-law-page .ilc-section-header {
+  max-width: 780px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+body.insurance-law-page .ilc-section-header--left {
+  margin-left: 0;
+  margin-right: auto;
+  text-align: left;
+  margin-bottom: 28px;
+}
+
+body.insurance-law-page .ilc-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ilc-gold-dark);
+  margin-bottom: 8px;
+}
+
+body.insurance-law-page .ilc-section--navy .ilc-kicker {
+  color: var(--ilc-gold-bright);
+}
+
+body.insurance-law-page main .ilc-section-title {
+  font-family: var(--ilc-font-display) !important;
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ilc-heading) !important;
+  margin: 0 0 14px;
+}
+
+body.insurance-law-page main .ilc-section--navy .ilc-section-title,
+body.insurance-law-page .ilc-section--navy .ilc-section-title {
+  color: var(--ilc-dark-heading) !important;
+}
+
+body.insurance-law-page main .ilc-section-lead {
+  font-size: clamp(0.96rem, 1.08vw, 1.04rem);
+  line-height: 1.7;
+  color: var(--ilc-body) !important;
+  margin: 0 auto;
+}
+
+body.insurance-law-page .ilc-section-header--left .ilc-section-lead {
+  margin-left: 0;
+}
+
+body.insurance-law-page .ilc-section--navy .ilc-section-lead,
+body.insurance-law-page .ilc-section--navy .ilc-jurisdiction-note {
+  color: var(--ilc-dark-body) !important;
+  font-size: 0.95rem;
+  line-height: 1.68;
+}
+
+body.insurance-law-page .ilc-btn-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  min-height: 46px;
+  border-radius: 6px;
+  background-color: var(--ilc-navy);
+  color: var(--ilc-gold-bright) !important;
+  border: 1.5px solid var(--ilc-navy);
+  font-size: 0.91rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: background-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+}
+
+body.insurance-law-page .ilc-btn-navy:hover {
+  background-color: var(--ilc-navy-mid);
+  transform: translateY(-2px);
+  box-shadow: var(--ilc-shadow-md);
+}
+
+/* Progressive enhancement: default opacity 1 */
+body.insurance-law-page .ilc-reveal {
+  opacity: 1;
+  visibility: visible;
+}
+
+body.insurance-law-page .ilc-reveal.is-animated-in {
+  animation: ilcSoftArrive 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--ilc-delay, 0ms);
+}
+
+@keyframes ilcSoftArrive {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   SECTION 4: INSURANCE LAW OVERVIEW
+   ========================================================================== */
+body.insurance-law-page .ilc-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(28px, 4vw, 52px);
+  align-items: start;
+}
+
+@media (max-width: 991.98px) {
+  body.insurance-law-page .ilc-intro-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insurance-law-page main .ilc-intro-prose p {
+  font-size: 1.01rem;
+  line-height: 1.76;
+  color: var(--ilc-body) !important;
+  margin: 0 0 16px;
+}
+
+body.insurance-law-page main .ilc-intro-prose strong {
+  color: var(--ilc-heading);
+}
+
+body.insurance-law-page .ilc-pillars-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+@media (max-width: 575.98px) {
+  body.insurance-law-page .ilc-pillars-mini-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insurance-law-page .ilc-pillar-item {
+  background-color: var(--ilc-cream);
+  border: 1px solid var(--ilc-border);
+  border-radius: 8px;
+  padding: 16px 16px;
+}
+
+body.insurance-law-page .ilc-pillar-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ilc-gold-dark);
+  margin-bottom: 4px;
+}
+
+body.insurance-law-page main .ilc-pillar-item h3 {
+  font-size: 1.18rem;
+  color: var(--ilc-heading) !important;
+  margin: 0 0 6px;
+}
+
+body.insurance-law-page main .ilc-pillar-item p {
+  font-size: 0.87rem;
+  line-height: 1.56;
+  color: var(--ilc-body) !important;
+  margin: 0;
+}
+
+body.insurance-law-page .ilc-distinction-box {
+  margin-top: 22px;
+  padding: 20px 22px;
+  background-color: var(--ilc-hero-bg);
+  border: 1px solid var(--ilc-badge-border-light);
+  border-left: 4px solid var(--ilc-gold-dark);
+  border-radius: 0 8px 8px 0;
+}
+
+body.insurance-law-page main .ilc-distinction-box h3 {
+  font-size: 1.32rem;
+  margin: 0 0 8px;
+  color: var(--ilc-heading) !important;
+}
+
+body.insurance-law-page main .ilc-distinction-box p {
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--ilc-body) !important;
+  margin: 0;
+}
+
+body.insurance-law-page .ilc-figure-card {
+  margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--ilc-badge-border-light);
+  background-color: var(--ilc-hero-bg);
+  box-shadow: var(--ilc-shadow-md);
+}
+
+body.insurance-law-page .ilc-figure-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+body.insurance-law-page .ilc-figure-card figcaption {
+  padding: 16px 20px;
+  font-size: 0.87rem;
+  line-height: 1.6;
+  color: var(--ilc-body) !important;
+  background-color: var(--ilc-hero-champagne);
+  border-top: 2px solid var(--ilc-gold-accent);
+}
+
+body.insurance-law-page .ilc-editorial-quote {
+  margin-top: 22px;
+  padding: 20px 24px;
+  background-color: var(--ilc-hero-bg);
+  border-left: 3px solid var(--ilc-gold-accent);
+  border-radius: 0 8px 8px 0;
+  font-size: 1.24rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.48;
+  color: var(--ilc-heading) !important;
+}
+
+body.insurance-law-page .ilc-editorial-quote cite {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--ilc-font-body);
+  font-size: 0.78rem;
+  font-style: normal;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ilc-gold-dark);
+}
+
+/* ==========================================================================
+   SECTION 5: TEN LEGAL SERVICE CARDS (5 x 2 GRID)
+   ========================================================================== */
+body.insurance-law-page .ilc-services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 767.98px) {
+  body.insurance-law-page .ilc-services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insurance-law-page .ilc-service-card {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  background-color: var(--ilc-white);
+  border: 1px solid var(--ilc-border);
+  border-radius: 10px;
+  padding: 24px 24px;
+  box-shadow: var(--ilc-shadow-sm);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+body.insurance-law-page .ilc-service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ilc-shadow-md);
+  border-color: var(--ilc-gold-accent);
+}
+
+body.insurance-law-page .ilc-service-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  background-color: var(--ilc-hero-bg);
+  color: var(--ilc-gold-dark);
+  border: 1px solid var(--ilc-badge-border-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.22s ease, transform 0.22s ease, color 0.22s ease;
+}
+
+body.insurance-law-page .ilc-service-card:hover .ilc-service-icon {
+  background-color: var(--ilc-navy);
+  color: var(--ilc-gold-bright);
+  transform: scale(1.04);
+}
+
+body.insurance-law-page .ilc-service-body {
+  flex: 1;
+  min-width: 0;
+}
+
+body.insurance-law-page .ilc-service-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+body.insurance-law-page main .ilc-service-card h3 {
+  font-size: 1.32rem;
+  line-height: 1.25;
+  margin: 0;
+  color: var(--ilc-heading) !important;
+}
+
+body.insurance-law-page .ilc-service-num {
+  font-family: var(--ilc-font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ilc-gold-dark);
+  flex-shrink: 0;
+}
+
+body.insurance-law-page main .ilc-service-card p {
+  font-size: 0.91rem;
+  line-height: 1.62;
+  color: var(--ilc-body) !important;
+  margin: 0 0 12px;
+}
+
+body.insurance-law-page .ilc-service-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+}
+
+body.insurance-law-page .ilc-service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ilc-heading) !important;
+  text-decoration: none !important;
+}
+
+body.insurance-law-page .ilc-service-link:hover {
+  color: var(--ilc-gold-dark) !important;
+}
+
+body.insurance-law-page .ilc-service-cross {
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--ilc-gold-dark) !important;
+  text-decoration: underline;
+  text-decoration-color: rgba(119, 90, 25, 0.45);
+}
+
+@media (max-width: 480px) {
+  body.insurance-law-page .ilc-service-card {
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 18px;
+  }
+}
+
+/* ==========================================================================
+   SECTION 6: COMMON INSURANCE DISPUTE SITUATIONS ACCORDION (8 ITEMS)
+   ========================================================================== */
+body.insurance-law-page .ilc-situations-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 4vw, 48px);
+  align-items: start;
+}
+
+@media (max-width: 991.98px) {
+  body.insurance-law-page .ilc-situations-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insurance-law-page .ilc-sticky-panel {
+  position: sticky;
+  top: 132px;
+}
+
+@media (max-width: 991.98px) {
+  body.insurance-law-page .ilc-sticky-panel {
+    position: static;
+  }
+}
+
+body.insurance-law-page .ilc-accordion {
+  display: grid;
+  gap: 12px;
+}
+
+body.insurance-law-page .ilc-acc-item {
+  background-color: var(--ilc-white);
+  border: 1px solid var(--ilc-border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.insurance-law-page .ilc-acc-item.is-open {
+  border-color: var(--ilc-gold-accent);
+  box-shadow: var(--ilc-shadow-sm);
+}
+
+body.insurance-law-page .ilc-acc-item h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+body.insurance-law-page .ilc-acc-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 20px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ilc-heading);
+}
+
+body.insurance-law-page .ilc-acc-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+body.insurance-law-page .ilc-acc-idx {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  background-color: var(--ilc-badge-bg-light);
+  border: 1px solid var(--ilc-badge-border-light);
+  color: var(--ilc-badge-text-light);
+  font-family: var(--ilc-font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+body.insurance-law-page .ilc-acc-item.is-open .ilc-acc-idx {
+  background-color: var(--ilc-navy);
+  border-color: var(--ilc-navy);
+  color: var(--ilc-gold-bright);
+}
+
+body.insurance-law-page .ilc-acc-title {
+  font-family: var(--ilc-font-display);
+  font-size: 1.28rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ilc-heading);
+}
+
+body.insurance-law-page .ilc-acc-chevron {
+  width: 19px;
+  height: 19px;
+  color: var(--ilc-gold-dark);
+  transition: transform 0.28s ease;
+  flex-shrink: 0;
+}
+
+body.insurance-law-page .ilc-acc-item.is-open .ilc-acc-chevron {
+  transform: rotate(180deg);
+}
+
+body.insurance-law-page .ilc-acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.insurance-law-page .ilc-acc-item.is-open .ilc-acc-panel {
+  grid-template-rows: 1fr;
+}
+
+body.insurance-law-page .ilc-acc-panel-inner {
+  overflow: hidden;
+}
+
+body.insurance-law-page .ilc-acc-panel-body {
+  padding: 0 20px 20px 64px;
+  font-size: 0.93rem;
+  line-height: 1.66;
+  color: var(--ilc-body);
+}
+
+@media (max-width: 575.98px) {
+  body.insurance-law-page .ilc-acc-panel-body {
+    padding: 0 18px 18px 18px;
+  }
+}
+
+body.insurance-law-page .ilc-acc-points {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.insurance-law-page .ilc-acc-points li {
+  background-color: var(--ilc-cream);
+  border: 1px solid var(--ilc-border);
+  border-radius: 6px;
+  padding: 10px 13px;
+  font-size: 0.89rem;
+  line-height: 1.56;
+  color: var(--ilc-body) !important;
+}
+
+body.insurance-law-page .ilc-acc-points li strong {
+  color: var(--ilc-heading);
+}
+
+/* ==========================================================================
+   SECTION 7: INDIAN INSURANCE LEGAL FRAMEWORK + FORUMS + OFFICIAL PORTALS
+   ========================================================================== */
+body.insurance-law-page .ilc-laws-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 991.98px) {
+  body.insurance-law-page .ilc-laws-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  body.insurance-law-page .ilc-laws-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insurance-law-page .ilc-law-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--ilc-white);
+  border: 1px solid var(--ilc-border);
+  border-top: 3px solid var(--ilc-gold-accent);
+  border-radius: 8px;
+  padding: 24px 22px;
+  box-shadow: var(--ilc-shadow-sm);
+}
+
+body.insurance-law-page .ilc-law-badge {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background-color: var(--ilc-badge-bg-light);
+  color: var(--ilc-badge-text-light);
+  border: 1px solid var(--ilc-badge-border-light);
+  margin-bottom: 11px;
+}
+
+body.insurance-law-page main .ilc-law-card h3 {
+  font-size: 1.3rem;
+  line-height: 1.24;
+  color: var(--ilc-heading) !important;
+  margin: 0 0 10px;
+}
+
+body.insurance-law-page main .ilc-law-card p {
+  font-size: 0.91rem;
+  line-height: 1.64;
+  color: var(--ilc-body) !important;
+  margin: 0;
+  flex-grow: 1;
+}
+
+/* Institutional Forums Grid */
+body.insurance-law-page .ilc-forums-panel {
+  margin-top: 28px;
+  background-color: var(--ilc-white);
+  border: 1px solid var(--ilc-border);
+  border-radius: 10px;
+  padding: clamp(22px, 3vw, 30px);
+  box-shadow: var(--ilc-shadow-sm);
+}
+
+body.insurance-law-page main .ilc-forums-panel h3 {
+  font-size: 1.5rem;
+  color: var(--ilc-heading) !important;
+  margin: 0 0 16px;
+}
+
+body.insurance-law-page .ilc-forums-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 991.98px) {
+  body.insurance-law-page .ilc-forums-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  body.insurance-law-page .ilc-forums-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insurance-law-page .ilc-forum-item {
+  background-color: var(--ilc-cream);
+  border: 1px solid var(--ilc-border);
+  border-left: 3px solid var(--ilc-navy);
+  border-radius: 6px;
+  padding: 15px 16px;
+}
+
+body.insurance-law-page main .ilc-forum-item h4 {
+  font-size: 1.15rem;
+  color: var(--ilc-heading) !important;
+  margin: 0 0 6px;
+}
+
+body.insurance-law-page main .ilc-forum-item p {
+  font-size: 0.87rem;
+  line-height: 1.56;
+  color: var(--ilc-body) !important;
+  margin: 0;
+}
+
+/* Official External Portals Band */
+body.insurance-law-page .ilc-official-portal-band {
+  margin-top: 24px;
+  padding: 24px 26px;
+  border-radius: 10px;
+  background-color: var(--ilc-navy);
+  background-image: linear-gradient(155deg, #0e1c2f 0%, #081322 100%);
+  border: 1px solid var(--ilc-gold);
+  color: var(--ilc-dark-body);
+}
+
+body.insurance-law-page main .ilc-official-portal-band h3 {
+  font-size: 1.4rem;
+  color: var(--ilc-dark-heading) !important;
+  margin: 0 0 8px;
+}
+
+body.insurance-law-page main .ilc-official-portal-band p {
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--ilc-dark-body) !important;
+  margin: 0 0 18px;
+}
+
+body.insurance-law-page .ilc-portal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+
+body.insurance-law-page .ilc-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 6px;
+  background-color: #162944;
+  border: 1px solid rgba(254, 212, 136, 0.48);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ilc-gold-bright) !important;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+body.insurance-law-page .ilc-ext-link:hover {
+  background-color: #1e3759;
+  border-color: var(--ilc-gold-bright);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   SECTION 8: 5-STAGE INSURANCE DISPUTE RESOLUTION PROCESS
+   ========================================================================== */
+body.insurance-law-page ol.ilc-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  position: relative;
+}
+
+body.insurance-law-page ol.ilc-timeline::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: 44px;
+  right: 44px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ilc-gold-accent), var(--ilc-gold), var(--ilc-gold-accent));
+  opacity: 0.48;
+  z-index: 0;
+}
+
+@media (max-width: 1100px) {
+  body.insurance-law-page ol.ilc-timeline {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  body.insurance-law-page ol.ilc-timeline::before {
+    display: none;
+  }
+}
+
+body.insurance-law-page .ilc-step {
+  position: relative;
+  z-index: 1;
+  background-color: var(--ilc-white);
+  border: 1px solid var(--ilc-border);
+  border-radius: 8px;
+  padding: 20px 18px;
+  box-shadow: var(--ilc-shadow-sm);
+}
+
+body.insurance-law-page .ilc-step-marker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+body.insurance-law-page .ilc-step-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--ilc-navy);
+  color: var(--ilc-gold-bright);
+  border: 2px solid var(--ilc-gold);
+  font-family: var(--ilc-font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.insurance-law-page .ilc-step-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ilc-gold-dark);
+}
+
+body.insurance-law-page main .ilc-step h3 {
+  font-size: 1.24rem;
+  color: var(--ilc-heading) !important;
+  margin: 0 0 8px;
+}
+
+body.insurance-law-page main .ilc-step p {
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: var(--ilc-body) !important;
+  margin: 0;
+}
+
+body.insurance-law-page .ilc-process-note {
+  margin-top: 24px;
+  padding: 16px 20px;
+  background-color: var(--ilc-hero-bg);
+  border: 1px solid var(--ilc-badge-border-light);
+  border-radius: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ilc-heading);
+}
+
+body.insurance-law-page .ilc-process-note .ilc-lucide {
+  color: var(--ilc-gold-dark);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   SECTION 9: POLICYHOLDER VS INSURER RESPONSIBILITIES (COMPARISON)
+   ========================================================================== */
+body.insurance-law-page .ilc-comparison-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+  gap: clamp(24px, 3.5vw, 40px);
+  align-items: start;
+}
+
+@media (max-width: 1023.98px) {
+  body.insurance-law-page .ilc-comparison-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insurance-law-page .ilc-compare-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 639.98px) {
+  body.insurance-law-page .ilc-compare-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insurance-law-page .ilc-compare-card {
+  background-color: var(--ilc-white);
+  border: 1px solid var(--ilc-border);
+  border-top: 4px solid var(--ilc-gold-accent);
+  border-radius: 10px;
+  padding: 26px 24px;
+  box-shadow: var(--ilc-shadow-sm);
+}
+
+body.insurance-law-page .ilc-compare-card--insurer {
+  border-top-color: var(--ilc-navy);
+}
+
+body.insurance-law-page .ilc-compare-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--ilc-border);
+}
+
+body.insurance-law-page .ilc-compare-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background-color: var(--ilc-hero-bg);
+  border: 1px solid var(--ilc-badge-border-light);
+  color: var(--ilc-gold-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+body.insurance-law-page .ilc-compare-card--insurer .ilc-compare-icon {
+  background-color: var(--ilc-navy);
+  border-color: var(--ilc-navy);
+  color: var(--ilc-gold-bright);
+}
+
+body.insurance-law-page main .ilc-compare-head h3 {
+  font-size: 1.35rem;
+  color: var(--ilc-heading) !important;
+  margin: 0;
+}
+
+body.insurance-law-page .ilc-compare-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 11px;
+}
+
+body.insurance-law-page .ilc-compare-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.92rem;
+  line-height: 1.56;
+  color: var(--ilc-body) !important;
+}
+
+body.insurance-law-page .ilc-compare-list .ilc-lucide {
+  width: 17px;
+  height: 17px;
+  color: var(--ilc-gold-dark);
+  margin-top: 3px;
+}
+
+body.insurance-law-page main .ilc-advisory-note {
+  margin-top: 20px;
+  padding: 15px 18px;
+  background-color: var(--ilc-hero-bg);
+  border: 1px solid var(--ilc-badge-border-light);
+  border-left: 4px solid var(--ilc-gold-dark);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: var(--ilc-body) !important;
+}
+
+/* ==========================================================================
+   SECTION 10: INTERACTIVE DOCUMENT CHECKLIST (14 ITEMS)
+   ========================================================================== */
+body.insurance-law-page .ilc-checklist-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+  gap: clamp(24px, 3.5vw, 40px);
+  align-items: start;
+}
+
+@media (max-width: 991.98px) {
+  body.insurance-law-page .ilc-checklist-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insurance-law-page .ilc-checklist-shell {
+  background-color: var(--ilc-cream);
+  border: 1px solid var(--ilc-border);
+  border-radius: 10px;
+  padding: clamp(20px, 3vw, 30px);
+  box-shadow: var(--ilc-shadow-sm);
+}
+
+body.insurance-law-page .ilc-checklist-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ilc-border);
+  margin-bottom: 18px;
+}
+
+body.insurance-law-page .ilc-checklist-progress-wrap {
+  flex: 1 1 240px;
+}
+
+body.insurance-law-page .ilc-checklist-count {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ilc-heading);
+  margin-bottom: 7px;
+}
+
+body.insurance-law-page .ilc-progress-track {
+  width: 100%;
+  height: 7px;
+  background-color: rgba(37, 37, 37, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+body.insurance-law-page .ilc-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--ilc-gold-dark) 0%, var(--ilc-gold) 100%);
+  transition: width 0.25s ease;
+}
+
+body.insurance-law-page .ilc-checklist-reset {
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--ilc-border);
+  background-color: var(--ilc-white);
+  color: var(--ilc-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+body.insurance-law-page .ilc-checklist-reset:hover {
+  border-color: var(--ilc-gold-accent);
+  background-color: var(--ilc-hero-champagne);
+}
+
+body.insurance-law-page .ilc-checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 575.98px) {
+  body.insurance-law-page .ilc-checklist-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insurance-law-page .ilc-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 7px;
+  background-color: var(--ilc-white);
+  border: 1px solid var(--ilc-border);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+body.insurance-law-page .ilc-check-item:hover {
+  border-color: var(--ilc-gold-accent);
+}
+
+body.insurance-law-page .ilc-check-item.is-checked {
+  background-color: var(--ilc-badge-bg-light);
+  border-color: var(--ilc-gold-accent);
+}
+
+body.insurance-law-page .ilc-check-input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--ilc-navy);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+body.insurance-law-page .ilc-check-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.42;
+  color: var(--ilc-heading);
+}
+
+body.insurance-law-page .ilc-checklist-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ilc-border);
+}
+
+body.insurance-law-page .ilc-checklist-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  line-height: 1.56;
+  color: var(--ilc-supporting);
+  margin: 0;
+}
+
+body.insurance-law-page .ilc-checklist-note .ilc-lucide {
+  color: var(--ilc-gold-dark);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   SECTION 11 & 12: ELIGIBILITY (8 CARDS) & WHY CHOOSE RRC (6 CARDS)
+   ========================================================================== */
+body.insurance-law-page .ilc-eligibility-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1099.98px) {
+  body.insurance-law-page .ilc-eligibility-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  body.insurance-law-page .ilc-eligibility-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insurance-law-page .ilc-eligible-card {
+  background-color: var(--ilc-white);
+  border: 1px solid var(--ilc-border);
+  border-radius: 9px;
+  padding: 20px 18px;
+  box-shadow: var(--ilc-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+body.insurance-law-page .ilc-eligible-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 7px;
+  background-color: var(--ilc-hero-bg);
+  border: 1px solid var(--ilc-badge-border-light);
+  color: var(--ilc-gold-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.insurance-law-page main .ilc-eligible-card h3 {
+  font-size: 1.2rem;
+  color: var(--ilc-heading) !important;
+  margin: 0;
+}
+
+body.insurance-law-page main .ilc-eligible-card p {
+  font-size: 0.87rem;
+  line-height: 1.56;
+  color: var(--ilc-body) !important;
+  margin: 0;
+}
+
+body.insurance-law-page main .ilc-standing-note {
+  margin-top: 24px;
+  padding: 15px 18px;
+  border-left: 3px solid var(--ilc-gold-accent);
+  background-color: var(--ilc-hero-bg);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ilc-body) !important;
+  border-radius: 0 6px 6px 0;
+}
+
+body.insurance-law-page .ilc-why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 991.98px) {
+  body.insurance-law-page .ilc-why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  body.insurance-law-page .ilc-why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insurance-law-page .ilc-why-card {
+  background-color: var(--ilc-cream);
+  border: 1px solid var(--ilc-border);
+  border-radius: 10px;
+  padding: 24px 22px;
+  box-shadow: var(--ilc-shadow-sm);
+}
+
+body.insurance-law-page .ilc-why-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background-color: var(--ilc-hero-bg);
+  border: 1px solid var(--ilc-badge-border-light);
+  color: var(--ilc-gold-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+body.insurance-law-page main .ilc-why-card h3 {
+  font-size: 1.28rem;
+  color: var(--ilc-heading) !important;
+  margin: 0 0 8px;
+}
+
+body.insurance-law-page main .ilc-why-card p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ilc-body) !important;
+  margin: 0;
+}
+
+/* ==========================================================================
+   SECTION 13: TAMIL NADU & NRI INSURANCE LEGAL ASSISTANCE
+   ========================================================================== */
+body.insurance-law-page .ilc-jurisdiction-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 4vw, 48px);
+  align-items: start;
+}
+
+@media (max-width: 991.98px) {
+  body.insurance-law-page .ilc-jurisdiction-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insurance-law-page .ilc-city-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+body.insurance-law-page .ilc-city-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background-color: #162944;
+  border: 1px solid rgba(254, 212, 136, 0.4);
+  color: var(--ilc-dark-heading) !important;
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+
+body.insurance-law-page .ilc-city-chips .ilc-lucide {
+  width: 15px;
+  height: 15px;
+  color: var(--ilc-gold-bright);
+}
+
+body.insurance-law-page .ilc-nri-card {
+  background-color: var(--ilc-white);
+  color: var(--ilc-body);
+  border-radius: 10px;
+  border-top: 4px solid var(--ilc-gold);
+  padding: 26px 24px;
+  box-shadow: var(--ilc-shadow-lg);
+}
+
+body.insurance-law-page main .ilc-nri-card h3 {
+  font-size: 1.48rem;
+  margin: 0 0 10px;
+  color: var(--ilc-heading) !important;
+}
+
+body.insurance-law-page main .ilc-nri-card p {
+  font-size: 0.92rem;
+  line-height: 1.64;
+  color: var(--ilc-body) !important;
+  margin: 0 0 14px;
+}
+
+body.insurance-law-page main .ilc-nri-card ul {
+  margin: 0 0 18px;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+body.insurance-law-page main .ilc-nri-card li {
+  font-size: 0.89rem;
+  line-height: 1.56;
+  color: var(--ilc-body) !important;
+}
+
+/* ==========================================================================
+   SECTION 14: 15-QUESTION FAQ ACCORDION
+   ========================================================================== */
+body.insurance-law-page .ilc-faq-wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+
+body.insurance-law-page .ilc-faq-item {
+  background-color: var(--ilc-cream);
+  border: 1px solid var(--ilc-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+body.insurance-law-page .ilc-faq-item.is-open {
+  border-color: var(--ilc-gold-accent);
+  background-color: var(--ilc-white);
+  box-shadow: var(--ilc-shadow-sm);
+}
+
+body.insurance-law-page .ilc-faq-item h3 {
+  margin: 0;
+}
+
+body.insurance-law-page .ilc-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--ilc-font-display) !important;
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--ilc-heading);
+}
+
+body.insurance-law-page .ilc-faq-chevron {
+  width: 19px;
+  height: 19px;
+  color: var(--ilc-gold-dark);
+  flex-shrink: 0;
+  transition: transform 0.28s ease;
+}
+
+body.insurance-law-page .ilc-faq-item.is-open .ilc-faq-chevron {
+  transform: rotate(180deg);
+}
+
+body.insurance-law-page .ilc-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.insurance-law-page .ilc-faq-item.is-open .ilc-faq-panel {
+  grid-template-rows: 1fr;
+}
+
+body.insurance-law-page .ilc-faq-panel-inner {
+  overflow: hidden;
+}
+
+body.insurance-law-page .ilc-faq-panel-body,
+body.insurance-law-page main .ilc-faq-panel-body p {
+  padding: 0 22px 20px;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--ilc-body) !important;
+}
+
+body.insurance-law-page .ilc-faq-panel-body a {
+  color: var(--ilc-heading);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--ilc-gold-accent);
+}
+
+/* ==========================================================================
+   SECTION 15: RELATED LEGAL RESOURCES
+   ========================================================================== */
+body.insurance-law-page .ilc-articles-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 28px;
+}
+
+body.insurance-law-page .ilc-articles-header-row .ilc-section-header {
+  margin: 0;
+  max-width: 720px;
+}
+
+body.insurance-law-page .ilc-articles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 767.98px) {
+  body.insurance-law-page .ilc-articles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insurance-law-page .ilc-article-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--ilc-white);
+  border: 1px solid var(--ilc-border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--ilc-shadow-sm);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+body.insurance-law-page .ilc-article-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ilc-shadow-md);
+  border-color: var(--ilc-gold-accent);
+}
+
+body.insurance-law-page .ilc-article-thumb-link {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--ilc-hero-champagne);
+}
+
+body.insurance-law-page .ilc-article-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+body.insurance-law-page .ilc-article-card:hover .ilc-article-thumb {
+  transform: scale(1.04);
+}
+
+body.insurance-law-page .ilc-article-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+body.insurance-law-page .ilc-article-cat {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background-color: var(--ilc-badge-bg-light);
+  border: 1px solid var(--ilc-badge-border-light);
+  color: var(--ilc-badge-text-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+body.insurance-law-page main .ilc-article-card h3 {
+  font-family: var(--ilc-font-display) !important;
+  font-size: 1.28rem;
+  line-height: 1.28;
+  margin: 0 0 8px;
+}
+
+body.insurance-law-page main .ilc-article-card h3 a {
+  color: var(--ilc-heading) !important;
+  text-decoration: none;
+}
+
+body.insurance-law-page main .ilc-article-card h3 a:hover {
+  color: var(--ilc-gold-dark) !important;
+}
+
+body.insurance-law-page main .ilc-article-desc {
+  font-size: 0.89rem;
+  line-height: 1.58;
+  color: var(--ilc-body) !important;
+  margin: 0 0 14px;
+  flex-grow: 1;
+}
+
+body.insurance-law-page .ilc-article-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ilc-heading);
+  text-decoration: none;
+  padding-top: 12px;
+  border-top: 1px solid var(--ilc-border);
+}
+
+body.insurance-law-page .ilc-article-card:hover .ilc-article-more {
+  color: var(--ilc-gold-dark);
+}
+
+body.insurance-law-page .ilc-related-pa-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+@media (max-width: 767.98px) {
+  body.insurance-law-page .ilc-related-pa-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insurance-law-page .ilc-related-pa-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--ilc-white);
+  border: 1px solid var(--ilc-border);
+  border-radius: 8px;
+  padding: 20px 18px;
+  text-decoration: none;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+body.insurance-law-page .ilc-related-pa-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ilc-shadow-sm);
+  border-color: var(--ilc-gold-accent);
+}
+
+body.insurance-law-page .ilc-related-pa-tag {
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ilc-gold-dark);
+  margin-bottom: 6px;
+}
+
+body.insurance-law-page main .ilc-related-pa-card h3 {
+  font-size: 1.22rem;
+  line-height: 1.28;
+  color: var(--ilc-heading) !important;
+  margin: 0 0 7px;
+}
+
+body.insurance-law-page main .ilc-related-pa-card p {
+  font-size: 0.86rem;
+  line-height: 1.56;
+  color: var(--ilc-body) !important;
+  margin: 0 0 12px;
+  flex-grow: 1;
+}
+
+body.insurance-law-page .ilc-related-pa-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--ilc-heading);
+}
+
+/* ==========================================================================
+   SECTION 16: ENQUIRY FORM & FINAL CTA (PURE CSS GRID - NO BOOTSTRAP GRID)
+   ========================================================================== */
+body.insurance-law-page .ilc-cta-section {
+  background-color: var(--ilc-navy);
+  background-image: linear-gradient(135deg, #0E1C2F 0%, #081322 100%);
+  color: var(--ilc-dark-body);
+  padding: clamp(54px, 5.5vw, 76px) 0;
+  border-top: 3px solid var(--ilc-gold);
+  scroll-margin-top: 120px;
+}
+
+body.insurance-law-page .ilc-cta-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 4vw, 48px);
+  align-items: center;
+}
+
+@media (max-width: 991.98px) {
+  body.insurance-law-page .ilc-cta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insurance-law-page .ilc-cta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  border-radius: 4px;
+  background-color: #172B47;
+  border: 1px solid rgba(254, 212, 136, 0.45);
+  color: var(--ilc-gold-bright) !important;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+body.insurance-law-page main .ilc-cta-section h2 {
+  font-family: var(--ilc-font-display) !important;
+  color: var(--ilc-dark-heading) !important;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  line-height: 1.16;
+  margin: 0 0 12px;
+}
+
+body.insurance-law-page main .ilc-cta-lead {
+  color: var(--ilc-dark-body) !important;
+  font-size: 0.98rem;
+  line-height: 1.66;
+  margin: 0 0 22px;
+  max-width: 540px;
+}
+
+body.insurance-law-page main .ilc-cta-channels {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: grid;
+  gap: 11px;
+}
+
+body.insurance-law-page main .ilc-cta-channels li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--ilc-dark-supporting) !important;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+body.insurance-law-page .ilc-cta-channels .ilc-lucide {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  color: var(--ilc-gold-bright);
+}
+
+body.insurance-law-page .ilc-cta-channels a {
+  color: var(--ilc-gold-bright) !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+body.insurance-law-page .ilc-cta-channels a:hover {
+  text-decoration: underline;
+}
+
+body.insurance-law-page .ilc-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+body.insurance-law-page .ilc-enquiry-card {
+  background-color: var(--ilc-white);
+  border: 1px solid var(--ilc-badge-border-light);
+  border-top: 4px solid var(--ilc-gold-accent);
+  border-radius: 10px;
+  padding: 28px 26px;
+  box-shadow: var(--ilc-shadow-lg);
+  color: var(--ilc-body);
+}
+
+body.insurance-law-page main .ilc-enquiry-card h3 {
+  font-size: 1.65rem;
+  color: var(--ilc-heading) !important;
+  margin: 0 0 6px;
+}
+
+body.insurance-law-page main .ilc-enquiry-sub {
+  font-size: 0.875rem;
+  color: var(--ilc-body) !important;
+  line-height: 1.55;
+  margin: 0 0 18px;
+}
+
+body.insurance-law-page main .ilc-enquiry-sub a {
+  color: var(--ilc-heading);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--ilc-gold-accent);
+}
+
+body.insurance-law-page .ilc-alert {
+  padding: 12px 15px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+body.insurance-law-page .ilc-alert[hidden] {
+  display: none !important;
+}
+
+body.insurance-law-page .ilc-alert--success {
+  background-color: #ecf7ef;
+  border: 1px solid #84c599;
+  color: #14532d;
+}
+
+body.insurance-law-page .ilc-alert--error {
+  background-color: #fef2f2;
+  border: 1px solid #f5a6a6;
+  color: #7f1d1d;
+}
+
+body.insurance-law-page .ilc-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 639.98px) {
+  body.insurance-law-page .ilc-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+body.insurance-law-page .ilc-form-field--full {
+  grid-column: 1 / -1;
+}
+
+body.insurance-law-page .ilc-form-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ilc-heading) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+}
+
+body.insurance-law-page .ilc-form-control,
+body.insurance-law-page .ilc-form-select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 13px;
+  font-size: 0.91rem;
+  color: var(--ilc-heading);
+  background-color: #fafafc;
+  border: 1px solid rgba(37, 37, 37, 0.22);
+  border-radius: 6px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+body.insurance-law-page .ilc-form-control::placeholder {
+  color: var(--ilc-supporting);
+  opacity: 0.9;
+}
+
+body.insurance-law-page .ilc-form-control:focus,
+body.insurance-law-page .ilc-form-select:focus {
+  background-color: var(--ilc-white);
+  border-color: var(--ilc-gold-accent);
+  box-shadow: 0 0 0 3px rgba(182, 138, 58, 0.2);
+  outline: none;
+}
+
+body.insurance-law-page .ilc-privacy-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ilc-heading);
+  background-color: var(--ilc-hero-bg);
+  border: 1px solid var(--ilc-badge-border-light);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+body.insurance-law-page .ilc-consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.81rem;
+  line-height: 1.5;
+  color: var(--ilc-body) !important;
+  background-color: var(--ilc-cream);
+  border: 1px solid var(--ilc-border);
+  border-radius: 6px;
+  padding: 11px 12px;
+  cursor: pointer;
+}
+
+body.insurance-law-page .ilc-consent-check input {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: var(--ilc-navy);
+  flex-shrink: 0;
+}
+
+body.insurance-law-page .ilc-submit-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: 6px;
+  background-color: var(--ilc-navy);
+  color: var(--ilc-gold-bright) !important;
+  border: 1.5px solid var(--ilc-navy);
+  font-size: 0.93rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  transition: background-color 0.22s ease, transform 0.2s ease;
+}
+
+body.insurance-law-page .ilc-submit-btn:hover:not(:disabled) {
+  background-color: var(--ilc-navy-mid);
+  transform: translateY(-1px);
+}
+
+body.insurance-law-page .ilc-submit-btn:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+@media (max-width: 767.98px) {
+  body.insurance-law-page .ilc-cta-actions,
+  body.insurance-law-page .ilc-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body.insurance-law-page .ilc-enquiry-card {
+    padding: 22px 18px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body.insurance-law-page main .ilc-hero-img,
+  body.insurance-law-page .ilc-service-card,
+  body.insurance-law-page .ilc-acc-panel,
+  body.insurance-law-page .ilc-acc-chevron,
+  body.insurance-law-page .ilc-faq-panel,
+  body.insurance-law-page .ilc-faq-chevron,
+  body.insurance-law-page .ilc-article-card,
+  body.insurance-law-page .ilc-article-thumb,
+  body.insurance-law-page .ilc-related-pa-card,
+  body.insurance-law-page .ilc-reveal.is-animated-in {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

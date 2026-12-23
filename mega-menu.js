@@ -64,33 +64,63 @@
 
     const EXPECTED_NRI_ITEMS = NRI_CATEGORIES.flatMap(cat => cat.items);
 
-    const PRACTICE_ITEMS = [
-        { label: 'SARFAESI Proceedings & Debt Recovery', href: '/practice-areas/sarfaesi-proceedings/' },
-        { label: 'Company Corporate Law', href: '/company-incorporation/' },
-        { label: 'Customs Law Advisory & Litigation', href: '/practice-areas/customs-law/' },
-        { label: 'Family Law Workspace', href: '/family-law.html' },
-        { label: 'Family & Matrimonial', href: '/nri-family-matrimonial' },
-        { label: 'Intellectual Property Advisory', href: '/intellectual-property.html' },
-        { label: 'Labour & Employment Protection', href: '/employment-law.html' },
-        { label: 'Criminal Cases', href: '/nri-criminal-case' },
-        { label: 'White Collar Crime Defense', href: '/white-collar-crime.html' },
-        { label: 'Goondas Act Defense', href: '/goondas-act-defense.html' },
-        { label: 'NDPS Defense', href: '/ndps-defense/' },
-        { label: 'POCSO Cases', href: '/pocso-cases/' },
-        { label: 'Domestic Violence Cases (DVC)', href: '/domestic-violence-cases/' },
-        { label: 'Protection of Civil Rights (PCR)', href: '/protection-of-civil-rights/' },
-        { label: 'Guardianship & Wards (GWOP)', href: '/guardianship-and-wards/' },
-        { label: 'Property Law & Due Diligence', href: '/property-law.html' },
-        { label: 'Cyber Law Desk', href: '/cyber-law.html' },
-        { label: 'Litigation & Dispute Resolution', href: '/litigation-dispute-resolution.html' },
-        { label: 'Cheque Bounce Lawyer', href: '/cheque-bounce-lawyer.html' }
+    const PRACTICE_CATEGORIES = [
+        {
+            id: 'civil-property-commercial',
+            title: 'CIVIL, PROPERTY & COMMERCIAL',
+            items: [
+                { label: 'Property Law & Due Diligence', href: '/property-law.html' },
+                { label: 'Litigation & Dispute Resolution', href: '/litigation-dispute-resolution.html' },
+                { label: 'Company Corporate Law', href: '/company-incorporation/' },
+                { label: 'Insolvency & Bankruptcy Law', href: '/insolvency-bankruptcy-law/' },
+                { label: 'SARFAESI Proceedings & Debt Recovery', href: '/practice-areas/sarfaesi-proceedings/' },
+                { label: 'Cheque Bounce Lawyer', href: '/cheque-bounce-lawyer.html' },
+                { label: 'Consumer Protection & Disputes', href: '/consumer-protection-disputes/' },
+                { label: 'Insurance Law & Claim Disputes', href: '/insurance-law-claim-disputes/' }
+            ]
+        },
+        {
+            id: 'family-rights-personal',
+            title: 'FAMILY, RIGHTS & PERSONAL MATTERS',
+            items: [
+                { label: 'Family Law Workspace', href: '/family-law.html' },
+                { label: 'Family & Matrimonial', href: '/nri-family-matrimonial' },
+                { label: 'Guardianship & Wards (GWOP)', href: '/guardianship-and-wards/' },
+                { label: 'Domestic Violence Cases (DVC)', href: '/domestic-violence-cases/' },
+                { label: 'Protection of Civil Rights (PCR)', href: '/protection-of-civil-rights/' },
+                { label: 'Labour & Employment Protection', href: '/employment-law.html' },
+                { label: 'Medical Negligence & Healthcare Law', href: '/medical-negligence-healthcare-law/' },
+                { label: 'Motor Accident Claims & Compensation', href: '/motor-accident-claims-compensation/' }
+            ]
+        },
+        {
+            id: 'specialised-legal-services',
+            title: 'SPECIALISED LEGAL SERVICES',
+            items: [
+                { label: 'Customs Law Advisory & Litigation', href: '/practice-areas/customs-law/' },
+                { label: 'Intellectual Property Advisory', href: '/intellectual-property.html' },
+                { label: 'Cyber Law Desk', href: '/cyber-law.html' },
+                { label: 'Criminal Cases', href: '/nri-criminal-case' },
+                { label: 'White Collar Crime Defense', href: '/white-collar-crime.html' },
+                { label: 'Goondas Act Defense', href: '/goondas-act-defense.html' },
+                { label: 'NDPS Defense', href: '/ndps-defense/' },
+                { label: 'POCSO Cases', href: '/pocso-cases/' }
+            ]
+        }
     ];
+
+    const PRACTICE_ITEMS = PRACTICE_CATEGORIES.flatMap(cat => cat.items);
 
     const NEW_PRACTICE_ITEMS = [
         { label: 'POCSO Cases', footerLabel: 'POCSO Cases', href: '/pocso-cases/' },
         { label: 'Domestic Violence Cases (DVC)', footerLabel: 'Domestic Violence Cases', href: '/domestic-violence-cases/' },
         { label: 'Protection of Civil Rights (PCR)', footerLabel: 'Protection of Civil Rights', href: '/protection-of-civil-rights/' },
-        { label: 'Guardianship & Wards (GWOP)', footerLabel: 'Guardianship & Wards', href: '/guardianship-and-wards/' }
+        { label: 'Guardianship & Wards (GWOP)', footerLabel: 'Guardianship & Wards', href: '/guardianship-and-wards/' },
+        { label: 'Consumer Protection & Disputes', footerLabel: 'Consumer Protection & Disputes', href: '/consumer-protection-disputes/' },
+        { label: 'Medical Negligence & Healthcare Law', footerLabel: 'Medical Negligence & Healthcare Law', href: '/medical-negligence-healthcare-law/' },
+        { label: 'Motor Accident Claims & Compensation', footerLabel: 'Motor Accident Claims & Compensation', href: '/motor-accident-claims-compensation/' },
+        { label: 'Insolvency & Bankruptcy Law', footerLabel: 'Insolvency & Bankruptcy Law', href: '/insolvency-bankruptcy-law/' },
+        { label: 'Insurance Law & Claim Disputes', footerLabel: 'Insurance Law & Claim Disputes', href: '/insurance-law-claim-disputes/' }
     ];
 
     function doesLinksListMatch(container, selector, expectedItems) {
@@ -104,26 +134,50 @@
         });
     }
 
+    function buildDesktopPracticeMenuHtml(activeHref, currentPath) {
+        return PRACTICE_CATEGORIES.map((cat, idx) => {
+            const linksHtml = cat.items.map(item => {
+                const activeClass = isItemActive(item.href, activeHref, currentPath) ? ' active' : '';
+                return `<a class="dropdown-item${activeClass}" href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`;
+            }).join('');
+            return `
+                <li class="practice-column-wrap" data-practice-col="${idx + 1}">
+                    <div class="practice-category-group" data-practice-category="${escapeHtml(cat.id)}">
+                        <div class="practice-category-heading" role="presentation">${escapeHtml(cat.title)}</div>
+                        <div class="practice-category-links">${linksHtml}</div>
+                    </div>
+                </li>`;
+        }).join('');
+    }
+
+    function buildMobilePracticeMenuHtml(activeHref, currentPath) {
+        return PRACTICE_CATEGORIES.map(cat => {
+            const linksHtml = cat.items.map(item => {
+                const activeClass = isItemActive(item.href, activeHref, currentPath) ? ' active' : '';
+                return `<a class="m-sub-item${activeClass}" href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`;
+            }).join('');
+            return `
+                <div class="m-practice-group" data-practice-category="${escapeHtml(cat.id)}">
+                    <div class="m-practice-heading">${escapeHtml(cat.title)}</div>
+                    ${linksHtml}
+                </div>`;
+        }).join('');
+    }
+
     function syncPracticeAreaLinks(desktopMenu, mobileMenu, currentPath) {
         if (desktopMenu) {
             const activeItem = desktopMenu.querySelector('.dropdown-item.active, .dropdown-item.active-item, .dropdown-item.text-gold');
             const activeHref = activeItem ? activeItem.getAttribute('href') : null;
-            if (!doesLinksListMatch(desktopMenu, 'a.dropdown-item', PRACTICE_ITEMS)) {
-                desktopMenu.innerHTML = PRACTICE_ITEMS.map(item => {
-                    const activeClass = isItemActive(item.href, activeHref, currentPath) ? ' active' : '';
-                    return `<li><a class="dropdown-item${activeClass}" href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a></li>`;
-                }).join('');
+            if (!desktopMenu.querySelector('.practice-category-group') || !doesLinksListMatch(desktopMenu, 'a.dropdown-item', PRACTICE_ITEMS)) {
+                desktopMenu.innerHTML = buildDesktopPracticeMenuHtml(activeHref, currentPath);
             }
         }
 
         if (mobileMenu) {
             const activeMobItem = mobileMenu.querySelector('.m-sub-item.active, .m-sub-item.text-gold');
             const activeMobHref = activeMobItem ? activeMobItem.getAttribute('href') : null;
-            if (!doesLinksListMatch(mobileMenu, 'a.m-sub-item', PRACTICE_ITEMS)) {
-                mobileMenu.innerHTML = PRACTICE_ITEMS.map(item => {
-                    const activeClass = isItemActive(item.href, activeMobHref, currentPath) ? ' active' : '';
-                    return `<a class="m-sub-item${activeClass}" href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`;
-                }).join('');
+            if (!mobileMenu.querySelector('.m-practice-group') || !doesLinksListMatch(mobileMenu, 'a.m-sub-item', PRACTICE_ITEMS)) {
+                mobileMenu.innerHTML = buildMobilePracticeMenuHtml(activeMobHref, currentPath);
             }
         }
 
@@ -327,7 +381,7 @@
             menu.style.setProperty(cssVar, '0px');
             const rect = menu.getBoundingClientRect();
             if (!rect.width) return;
-            const margin = 16;
+            const margin = cssVar === '--practice-shift' ? 24 : 16;
             let shift = 0;
             if (rect.left < margin) {
                 shift = margin - rect.left;
@@ -489,6 +543,7 @@
                     practiceMenu.removeAttribute('data-bs-popper');
                     practiceMenu.classList.add('is-active', 'show');
                     practiceMenu.classList.remove('is-closed');
+                    clampMenuToViewport(practiceMenu, '--practice-shift');
                     requestAnimationFrame(() => clampMenuToViewport(practiceMenu, '--practice-shift'));
                 }
                 if (practiceArrowToggle) practiceArrowToggle.setAttribute('aria-expanded', 'true');
@@ -662,11 +717,26 @@
                 if (activeMenu === null) {
                     if (practiceMenu) {
                         practiceMenu.classList.remove('is-closed');
+                        clampMenuToViewport(practiceMenu, '--practice-shift');
                         requestAnimationFrame(() => clampMenuToViewport(practiceMenu, '--practice-shift'));
                     }
                     if (practiceArrowToggle) practiceArrowToggle.setAttribute('aria-expanded', 'true');
                     if (nriMenu) nriMenu.classList.add('is-closed');
                     if (partnersMenu) partnersMenu.classList.add('is-closed');
+                }
+            });
+
+            practiceContainer.addEventListener('focusin', function () {
+                if (practiceMenu && !practiceMenu.classList.contains('is-closed')) {
+                    clampMenuToViewport(practiceMenu, '--practice-shift');
+                    requestAnimationFrame(() => clampMenuToViewport(practiceMenu, '--practice-shift'));
+                }
+            });
+
+            practiceContainer.addEventListener('focusout', function (e) {
+                if (activeMenu === null && !practiceContainer.contains(e.relatedTarget)) {
+                    if (practiceMenu) practiceMenu.classList.remove('is-closed');
+                    if (practiceArrowToggle) practiceArrowToggle.setAttribute('aria-expanded', 'false');
                 }
             });
 
@@ -676,6 +746,29 @@
                     if (practiceArrowToggle) practiceArrowToggle.setAttribute('aria-expanded', 'false');
                 }
             });
+
+            if (practiceMenu) {
+                practiceMenu.addEventListener('keydown', function (e) {
+                    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'Home' && e.key !== 'End') return;
+                    const items = Array.from(practiceMenu.querySelectorAll('a.dropdown-item'));
+                    if (!items.length) return;
+                    const currentIdx = items.indexOf(document.activeElement);
+                    let nextIdx = -1;
+                    if (e.key === 'ArrowDown') {
+                        nextIdx = currentIdx < 0 ? 0 : (currentIdx + 1) % items.length;
+                    } else if (e.key === 'ArrowUp') {
+                        nextIdx = currentIdx <= 0 ? items.length - 1 : currentIdx - 1;
+                    } else if (e.key === 'Home') {
+                        nextIdx = 0;
+                    } else if (e.key === 'End') {
+                        nextIdx = items.length - 1;
+                    }
+                    if (nextIdx >= 0) {
+                        e.preventDefault();
+                        items[nextIdx].focus();
+                    }
+                });
+            }
         }
 
         if (partnersContainer) {
@@ -710,11 +803,15 @@
             }
         });
 
-        // Close on ESC key
+        // Close on ESC key (handles both click-opened and hover/focus-opened dropdowns)
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') {
-                if (activeMenu !== null) {
-                    const prev = activeMenu;
+                const hoverOpenPractice = practiceMenu && !practiceMenu.classList.contains('is-closed') && window.getComputedStyle(practiceMenu).display !== 'none';
+                const hoverOpenNri = nriMenu && !nriMenu.classList.contains('is-closed') && window.getComputedStyle(nriMenu).display !== 'none';
+                const hoverOpenPartners = partnersMenu && !partnersMenu.classList.contains('is-closed') && window.getComputedStyle(partnersMenu).display !== 'none';
+
+                if (activeMenu !== null || hoverOpenPractice || hoverOpenNri || hoverOpenPartners) {
+                    const prev = activeMenu || (hoverOpenPractice ? 'practice-areas' : hoverOpenNri ? 'nri-services' : 'partners');
                     setActiveMenu(null);
                     if (prev === 'nri-services' && nriToggle) nriToggle.focus();
                     if (prev === 'practice-areas' && practiceArrowToggle) practiceArrowToggle.focus();

@@ -457,30 +457,122 @@ body {
         z-index: 1250 !important;
     }
 
-    /* Practice Areas: 2 balanced columns (10 rows x 2 cols), compact width */
+    /* Practice Areas: Balanced 3-column categorized mega menu */
     .header .dropdown-menu.dropdown-menu-practice {
         --practice-shift: 0px;
-        width: 600px !important;
+        width: min(960px, calc(100vw - 48px)) !important;
+        max-width: calc(100vw - 48px) !important;
+        max-height: min(72vh, 680px) !important;
         min-width: 0 !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        scrollbar-width: thin !important;
+        scrollbar-color: rgba(201, 162, 77, 0.45) #0b0b0b !important;
+        padding: 28px 30px !important;
+        border-radius: 8px !important;
+        background-color: #000000 !important;
+        border: 1px solid rgba(201, 162, 77, 0.85) !important;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65) !important;
         display: none;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        grid-template-rows: repeat(10, auto) !important;
-        grid-auto-flow: column !important;
-        column-gap: 24px !important;
-        row-gap: 4px !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        grid-template-rows: auto !important;
+        grid-auto-flow: row !important;
+        column-gap: 32px !important;
+        row-gap: 0 !important;
+        align-items: stretch !important;
+        left: 50% !important;
         transform: translateX(calc(-50% + var(--practice-shift, 0px))) !important;
+        animation: rrcPracticeMenuIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Elegant Vertical Column Divider for Practice Areas */
+    @keyframes rrcPracticeMenuIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    .header .dropdown-menu.dropdown-menu-practice::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .header .dropdown-menu.dropdown-menu-practice::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 6px;
+    }
+
+    .header .dropdown-menu.dropdown-menu-practice::-webkit-scrollbar-thumb {
+        background: rgba(201, 162, 77, 0.4);
+        border-radius: 6px;
+    }
+
+    /* Disable legacy single center divider */
     .header .dropdown-menu.dropdown-menu-practice::after {
+        content: none !important;
+        display: none !important;
+    }
+
+    .header .dropdown-menu.dropdown-menu-practice>.practice-column-wrap {
+        position: relative !important;
+        display: flex !important;
+        flex-direction: column !important;
+        list-style: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .header .dropdown-menu.dropdown-menu-practice>.practice-column-wrap:not(:first-child)::before {
         content: "" !important;
         position: absolute !important;
-        top: 16px !important;
-        bottom: 16px !important;
-        left: 50% !important;
+        top: 4px !important;
+        bottom: 4px !important;
+        left: -16px !important;
         width: 1px !important;
-        background: rgba(201, 164, 77, 0.25) !important;
+        background: linear-gradient(180deg, rgba(201, 162, 77, 0.06) 0%, rgba(201, 162, 77, 0.25) 20%, rgba(201, 162, 77, 0.25) 80%, rgba(201, 162, 77, 0.06) 100%) !important;
         pointer-events: none !important;
+    }
+
+    .header .dropdown-menu.dropdown-menu-practice .practice-category-group {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .header .dropdown-menu.dropdown-menu-practice .practice-category-heading {
+        font-family: var(--rrc-dropdown-font-family) !important;
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        color: #C9A24D !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.09em !important;
+        line-height: 1.35 !important;
+        padding: 0 10px 9px 10px !important;
+        margin: 0 0 8px 0 !important;
+        border-bottom: 1px solid rgba(201, 162, 77, 0.28) !important;
+        cursor: default !important;
+        user-select: none !important;
+        pointer-events: none !important;
+    }
+
+    .header .dropdown-menu.dropdown-menu-practice .practice-category-links {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 3px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* Fallback for legacy static flat list before JS hydration */
+    .header .dropdown-menu.dropdown-menu-practice:not(:has(.practice-column-wrap)) {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        grid-template-rows: auto !important;
+        grid-auto-flow: row !important;
+        gap: 4px 28px !important;
     }
 
     /* NRI Services: Categorized 2-Column Mega Menu (4 categories, 20 Title Case links) */
@@ -648,8 +740,7 @@ body {
     }
 
     /* Invisible hover bridge to prevent menu from closing across header gap */
-    .header .dropdown-menu-nri::before,
-    .header .dropdown-menu-practice::before {
+    .header .dropdown-menu-nri::before {
         content: "" !important;
         position: absolute !important;
         top: -35px !important;
@@ -657,6 +748,19 @@ body {
         width: 100% !important;
         height: 35px !important;
         background: transparent !important;
+    }
+
+    /* Practice Areas hover bridge attached to trigger container so overflow-y: auto never clips it */
+    .header .dropdown.practice-dropdown-container:hover::after,
+    .header .dropdown.practice-dropdown-container:has(.dropdown-menu-practice.is-active, .dropdown-menu-practice.show)::after {
+        content: "" !important;
+        position: absolute !important;
+        top: 100% !important;
+        left: -24px !important;
+        right: -24px !important;
+        height: 38px !important;
+        background: transparent !important;
+        z-index: 1240 !important;
     }
 
     .header .dropdown-menu-partners::before {
@@ -743,9 +847,59 @@ body {
         border-left-color: var(--rrc-dropdown-accent) !important;
         padding: var(--rrc-dropdown-link-padding) !important;
     }
+    /* Practice Areas editorial link refinement */
+    .header .dropdown-menu.dropdown-menu-practice .dropdown-item {
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        line-height: 1.48 !important;
+        letter-spacing: 0.01em !important;
+        text-transform: none !important;
+        padding: 7px 10px !important;
+        color: rgba(255, 255, 255, 0.92) !important;
+        text-align: left !important;
+        overflow-wrap: break-word !important;
+        word-break: normal !important;
+    }
+
+    .header .dropdown-menu.dropdown-menu-practice .dropdown-item:hover,
+    .header .dropdown-menu.dropdown-menu-practice .dropdown-item:focus,
+    .header .dropdown-menu.dropdown-menu-practice .dropdown-item:focus-visible,
+    .header .dropdown-menu.dropdown-menu-practice .dropdown-item.active,
+    .header .dropdown-menu.dropdown-menu-practice .dropdown-item.active-item,
+    .header .dropdown-menu.dropdown-menu-practice .dropdown-item.text-gold {
+        padding: 7px 10px !important;
+    }
+
+    .header .dropdown-menu.dropdown-menu-practice .dropdown-item.active,
+    .header .dropdown-menu.dropdown-menu-practice .dropdown-item.active-item,
+    .header .dropdown-menu.dropdown-menu-practice .dropdown-item.text-gold {
+        font-size: 14px !important;
+        font-weight: 600 !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .header .dropdown-menu.dropdown-menu-practice {
+            animation: none !important;
+        }
+        .header .dropdown-menu.dropdown-menu-practice .dropdown-item {
+            transition: none !important;
+            transform: none !important;
+        }
+    }
 }
 
 @media (min-width: 992px) and (max-width: 1199.98px) {
+    .header .dropdown-menu.dropdown-menu-practice {
+        width: min(920px, calc(100vw - 40px)) !important;
+        max-width: calc(100vw - 40px) !important;
+        padding: 24px 24px !important;
+        column-gap: 24px !important;
+    }
+
+    .header .dropdown-menu.dropdown-menu-practice>.practice-column-wrap:not(:first-child)::before {
+        left: -12px !important;
+    }
+
     .header .dropdown-menu.dropdown-menu-nri {
         width: 690px !important;
         padding: 16px 20px !important;
@@ -791,6 +945,58 @@ body {
 .mobile-menu .m-submenu .m-sub-item:focus {
     color: #c9a24d !important;
     background: rgba(201, 162, 77, 0.1);
+}
+
+/* Practice Areas Mobile Single-Column Submenu */
+#mobileMenu #mPracticeMenu.m-submenu {
+    max-height: none !important;
+    overflow-y: visible !important;
+    overflow-x: hidden !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-left: 2px solid #C9A24D !important;
+    margin: 2px 0 10px 0 !important;
+    padding: 6px 8px 10px 10px !important;
+    border-radius: 0 4px 4px 0 !important;
+}
+
+#mobileMenu #mPracticeMenu .m-practice-group + .m-practice-group {
+    margin-top: 10px !important;
+    padding-top: 10px !important;
+    border-top: 1px solid rgba(201, 162, 77, 0.18) !important;
+}
+
+#mobileMenu #mPracticeMenu .m-practice-heading {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #C9A24D !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+    line-height: 1.35 !important;
+    padding: 4px 8px 6px 8px !important;
+}
+
+#mobileMenu #mPracticeMenu .m-sub-item {
+    display: flex !important;
+    align-items: center !important;
+    min-height: 40px !important;
+    padding: 8px 10px !important;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+    font-size: 0.9rem !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    border-left: 2px solid transparent !important;
+    border-radius: 0 4px 4px 0 !important;
+}
+
+#mobileMenu #mPracticeMenu .m-sub-item.active,
+#mobileMenu #mPracticeMenu .m-sub-item.text-gold {
+    color: #FED488 !important;
+    font-weight: 600 !important;
+    background: rgba(201, 162, 77, 0.14) !important;
+    border-left-color: #C9A24D !important;
 }
 
 /* NRI Services Mobile Nested Category Accordions */

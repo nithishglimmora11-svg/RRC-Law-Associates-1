@@ -237,6 +237,36 @@ RewriteRule ^ https://rrclawassociates.com/%1/ [R=301,L,QSA]
 RewriteRule ^(pocso-cases|domestic-violence-cases|protection-of-civil-rights|guardianship-and-wards)$ https://rrclawassociates.com/$1/ [R=301,L,QSA]
 RewriteRule ^(pocso-cases|domestic-violence-cases|protection-of-civil-rights|guardianship-and-wards)/$ /$1.html [L,NC,QSA]
 
+# Consumer Protection & Disputes Practice Area: Canonical Clean Trailing-Slash URL
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+consumer-protection-disputes\.html(?:\?[^\s]*)?\s [NC]
+RewriteRule ^ https://rrclawassociates.com/consumer-protection-disputes/ [R=301,L,QSA]
+RewriteRule ^consumer-protection-disputes$ https://rrclawassociates.com/consumer-protection-disputes/ [R=301,L,QSA]
+RewriteRule ^consumer-protection-disputes/$ /consumer-protection-disputes.html [L,NC,QSA]
+
+# Medical Negligence & Healthcare Law Practice Area: Canonical Clean Trailing-Slash URL
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+medical-negligence-healthcare-law\.html(?:\?[^\s]*)?\s [NC]
+RewriteRule ^ https://rrclawassociates.com/medical-negligence-healthcare-law/ [R=301,L,QSA]
+RewriteRule ^medical-negligence-healthcare-law$ https://rrclawassociates.com/medical-negligence-healthcare-law/ [R=301,L,QSA]
+RewriteRule ^medical-negligence-healthcare-law/$ /medical-negligence-healthcare-law.html [L,NC,QSA]
+
+# Motor Accident Claims & Compensation Practice Area: Canonical Clean Trailing-Slash URL
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+motor-accident-claims-compensation\.html(?:\?[^\s]*)?\s [NC]
+RewriteRule ^ https://rrclawassociates.com/motor-accident-claims-compensation/ [R=301,L,QSA]
+RewriteRule ^motor-accident-claims-compensation$ https://rrclawassociates.com/motor-accident-claims-compensation/ [R=301,L,QSA]
+RewriteRule ^motor-accident-claims-compensation/$ /motor-accident-claims-compensation.html [L,NC,QSA]
+
+# Insolvency & Bankruptcy Law Practice Area: Canonical Clean Trailing-Slash URL
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+insolvency-bankruptcy-law\.html(?:\?[^\s]*)?\s [NC]
+RewriteRule ^ https://rrclawassociates.com/insolvency-bankruptcy-law/ [R=301,L,QSA]
+RewriteRule ^insolvency-bankruptcy-law$ https://rrclawassociates.com/insolvency-bankruptcy-law/ [R=301,L,QSA]
+RewriteRule ^insolvency-bankruptcy-law/$ /insolvency-bankruptcy-law.html [L,NC,QSA]
+
+# Insurance Law & Claim Disputes Practice Area: Canonical Clean Trailing-Slash URL
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+insurance-law-claim-disputes\.html(?:\?[^\s]*)?\s [NC]
+RewriteRule ^ https://rrclawassociates.com/insurance-law-claim-disputes/ [R=301,L,QSA]
+RewriteRule ^insurance-law-claim-disputes$ https://rrclawassociates.com/insurance-law-claim-disputes/ [R=301,L,QSA]
+RewriteRule ^insurance-law-claim-disputes/$ /insurance-law-claim-disputes.html [L,NC,QSA]
+
 # Practice Areas - Directory Guard & Customs Law Clean URL routing
 RewriteRule ^practice-areas/?$ https://rrclawassociates.com/core-practice-areas [R=301,L,NC]
 RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+practice-areas/customs-law/index\.html(?:\?[^\s]*)?\s [NC]

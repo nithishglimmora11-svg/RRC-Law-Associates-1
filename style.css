@@ -5008,27 +5008,81 @@ button:disabled,
     z-index: 1250 !important;
   }
 
-  /* Practice Areas: 10 items in 2 balanced columns (5 rows x 2 cols) */
+  /* Practice Areas: Balanced 3-column categorized mega menu */
   .dropdown-menu-practice {
-    width: 540px !important;
+    --practice-shift: 0px;
+    width: min(960px, calc(100vw - 48px)) !important;
+    max-width: calc(100vw - 48px) !important;
+    max-height: min(72vh, 680px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 28px 30px !important;
+    border-radius: 8px !important;
     display: none;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-template-rows: repeat(5, auto) !important;
-    grid-auto-flow: column !important;
-    column-gap: 20px !important;
-    row-gap: 4px !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-rows: auto !important;
+    grid-auto-flow: row !important;
+    column-gap: 32px !important;
+    row-gap: 0 !important;
+    align-items: stretch !important;
+    transform: translateX(calc(-50% + var(--practice-shift, 0px))) !important;
   }
 
-  /* Elegant Vertical Column Divider for Practice Areas */
   .dropdown-menu-practice::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  .dropdown-menu-practice>.practice-column-wrap {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .dropdown-menu-practice>.practice-column-wrap:not(:first-child)::before {
     content: "" !important;
     position: absolute !important;
-    top: 16px !important;
-    bottom: 16px !important;
-    left: 50% !important;
+    top: 4px !important;
+    bottom: 4px !important;
+    left: -16px !important;
     width: 1px !important;
-    background: rgba(201, 164, 77, 0.25) !important;
+    background: rgba(201, 162, 77, 0.22) !important;
     pointer-events: none !important;
+  }
+
+  .dropdown-menu-practice .practice-category-group {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .dropdown-menu-practice .practice-category-heading {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #C9A24D !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.09em !important;
+    line-height: 1.35 !important;
+    padding: 0 10px 9px 10px !important;
+    margin: 0 0 8px 0 !important;
+    border-bottom: 1px solid rgba(201, 162, 77, 0.28) !important;
+    cursor: default !important;
+    pointer-events: none !important;
+  }
+
+  .dropdown-menu-practice .practice-category-links {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    width: 100% !important;
+    min-width: 0 !important;
   }
 
   /* NRI Services: 12 items in 2 balanced columns (Side-by-side, no vertical scrollbar) */
@@ -5143,17 +5197,17 @@ button:disabled,
     font-size: 14px !important;
     font-weight: 500 !important;
     color: #FFFFFF !important;
-    padding: 9px 12px !important;
+    padding: 8px 10px !important;
     border-radius: 4px !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.3px !important;
+    text-transform: none !important;
+    letter-spacing: 0.01em !important;
     white-space: normal !important;
-    line-height: 1.5 !important;
+    line-height: 1.48 !important;
     display: flex !important;
     align-items: center !important;
     width: 100% !important;
     background-color: transparent !important;
-    border-left: 2.5px solid transparent !important;
+    border-left: 2px solid transparent !important;
     transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease !important;
   }
 
