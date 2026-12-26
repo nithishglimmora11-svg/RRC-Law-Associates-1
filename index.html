@@ -265,7 +265,7 @@
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="topbar.css?v=20261211-1">
-    <link rel="stylesheet" href="practice-carousel.css?v=20261210-1">
+    <link rel="stylesheet" href="practice-carousel.css?v=20261226-1">
 </head>
 
 <body>
@@ -1109,491 +1109,285 @@
     </section>
 
     <!-- practise section -->
-    <section id="practice-areas" class="practice">
-        <section id="practice-areas" class="practice" aria-roledescription="carousel"
-            aria-label="RRC Law Associates Practice Areas">
-            <div class="practice-sec">
+    <section id="practice-areas" class="practice" aria-roledescription="carousel"
+        aria-label="RRC Law Associates Practice Areas">
+        <div class="practice-sec">
 
-                <!-- Section Header -->
-                <div class="section-header">
+            <!-- Section Header & Carousel Controls -->
+            <div class="pa-carousel-top">
+                <div class="pa-carousel-heading">
                     <span class="eyebrow">Our Expertise</span>
-                    <h2 class="section-title" style="color: #3c3819;">Practice Areas</h2>
-                    <center>
-                        <!-- Section Header & Carousel Controls -->
-                        <div class="pa-carousel-top">
-                            <div class="pa-carousel-heading">
-                                <span class="eyebrow">Our Expertise</span>
-                                <h2 class="section-title">Practice Areas</h2>
-                                <p>
-                                    We offer comprehensive legal services across multiple domains, ensuring expert
-                                    representation for all your legal needs.
-                                    Comprehensive legal representation across criminal defense, family protection, civil
-                                    rights,
-                                    guardianship, property, corporate, and NRI matters across Tamil Nadu and India.
+                    <h2 class="section-title">Practice Areas</h2>
+                    <p>
+                        Comprehensive legal representation across criminal defense, family protection, civil
+                        rights, guardianship, property, corporate, and NRI matters across Tamil Nadu and India.
+                    </p>
+                </div>
+
+                <div class="pa-carousel-controls-top">
+                    <a href="/core-practice-areas.html" class="pa-carousel-all-link">
+                        All Practice Areas <span aria-hidden="true">→</span>
+                    </a>
+                    <div class="pa-carousel-nav-group" role="group" aria-label="Practice Areas carousel navigation">
+                        <button type="button" class="pa-carousel-btn" id="paCarouselPrev"
+                            aria-label="Previous practice areas">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                        </button>
+                        <button type="button" class="pa-carousel-btn" id="paCarouselNext"
+                            aria-label="Next practice areas">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Automatic Responsive Carousel -->
+            <div class="pa-carousel-shell" id="practiceAreasCarousel">
+                <div class="pa-carousel-viewport">
+                    <div class="pa-carousel-track">
+
+                        <!-- 1. POCSO Cases -->
+                        <div class="pa-carousel-slide">
+                            <article class="pa-home-card">
+                                <div class="pa-home-card-top">
+                                    <div class="pa-home-card-icon" aria-hidden="true">
+                                        <i data-lucide="shield-check"></i>
+                                    </div>
+                                    <span class="pa-home-card-tag">Special Court Practice</span>
+                                </div>
+                                <h3>POCSO Cases &amp; Defense Representation</h3>
+                                <p>Confidential legal representation under the POCSO Act, 2012 covering Special Court
+                                    proceedings, bail submissions, evidence scrutiny, child-friendly procedures, and
+                                    appeals.</p>
+                                <a href="/pocso-cases/" class="pa-home-card-link">
+                                    Learn More <span aria-hidden="true">→</span>
+                                </a>
+                            </article>
+                        </div>
+
+                        <!-- 2. Domestic Violence Cases -->
+                        <div class="pa-carousel-slide">
+                            <article class="pa-home-card">
+                                <div class="pa-home-card-top">
+                                    <div class="pa-home-card-icon" aria-hidden="true">
+                                        <i data-lucide="home"></i>
+                                    </div>
+                                    <span class="pa-home-card-tag">Family Protection</span>
+                                </div>
+                                <h3>Domestic Violence Cases (DVC)</h3>
+                                <p>Protection, residence, monetary relief, custody, and compensation remedies under the
+                                    PWDVA, 2005 alongside principled respondent defense before Magistrate and Sessions
+                                    Courts.</p>
+                                <a href="/domestic-violence-cases/" class="pa-home-card-link">
+                                    Learn More <span aria-hidden="true">→</span>
+                                </a>
+                            </article>
+                        </div>
+
+                        <!-- 3. Protection of Civil Rights -->
+                        <div class="pa-carousel-slide">
+                            <article class="pa-home-card">
+                                <div class="pa-home-card-top">
+                                    <div class="pa-home-card-icon" aria-hidden="true">
+                                        <i data-lucide="scale"></i>
+                                    </div>
+                                    <span class="pa-home-card-tag">Civil Rights Law</span>
+                                </div>
+                                <h3>Protection of Civil Rights (PCR) Act</h3>
+                                <p>Legal representation under the Protection of Civil Rights Act, 1955 addressing Article
+                                    17 untouchability offences, investigation safeguards, trial defense, and appellate
+                                    remedies.</p>
+                                <a href="/protection-of-civil-rights/" class="pa-home-card-link">
+                                    Learn More <span aria-hidden="true">→</span>
+                                </a>
+                            </article>
+                        </div>
+
+                        <!-- 4. Guardianship & Wards -->
+                        <div class="pa-carousel-slide">
+                            <article class="pa-home-card">
+                                <div class="pa-home-card-top">
+                                    <div class="pa-home-card-icon" aria-hidden="true">
+                                        <i data-lucide="heart-handshake"></i>
+                                    </div>
+                                    <span class="pa-home-card-tag">Child Welfare &amp; GWOP</span>
+                                </div>
+                                <h3>Guardianship &amp; Wards Act (GWOP)</h3>
+                                <p>Guardian appointment petitions, child custody and visitation proceedings, minor
+                                    property Section 29 permissions, and Family Court advocacy prioritizing minor
+                                    welfare.</p>
+                                <a href="/guardianship-and-wards/" class="pa-home-card-link">
+                                    Learn More <span aria-hidden="true">→</span>
+                                </a>
+                            </article>
+                        </div>
+
+                        <!-- 5. Family Law -->
+                        <div class="pa-carousel-slide">
+                            <article class="pa-home-card">
+                                <div class="pa-home-card-top">
+                                    <div class="pa-home-card-icon" aria-hidden="true">
+                                        <i data-lucide="users"></i>
+                                    </div>
+                                    <span class="pa-home-card-tag">Private Client</span>
+                                </div>
+                                <h3>Family, Succession &amp; Private Client Practice</h3>
+                                <p>Advisory, estate planning, wills, family settlements, and matrimonial dispute
+                                    resolution across Tamil Nadu courts and NRI families.</p>
+                                <a href="./family-law.html" class="pa-home-card-link">
+                                    Learn More <span aria-hidden="true">→</span>
+                                </a>
+                            </article>
+                        </div>
+
+                        <!-- 6. White Collar Crime -->
+                        <div class="pa-carousel-slide">
+                            <article class="pa-home-card">
+                                <div class="pa-home-card-top">
+                                    <div class="pa-home-card-icon" aria-hidden="true">
+                                        <i data-lucide="shield-alert"></i>
+                                    </div>
+                                    <span class="pa-home-card-tag">Criminal Defense</span>
+                                </div>
+                                <h3>White Collar Crimes &amp; Financial Investigations</h3>
+                                <p>Defense representation for PMLA summons, bank fraud investigations, SFIO/EOW tracking,
+                                    forensic financial account audits, and corporate integrity protection.</p>
+                                <a href="./white-collar-crime.html" class="pa-home-card-link">
+                                    Learn More <span aria-hidden="true">→</span>
+                                </a>
+                            </article>
+                        </div>
+
+                        <!-- 7. Property Law -->
+                        <div class="pa-carousel-slide">
+                            <article class="pa-home-card">
+                                <div class="pa-home-card-top">
+                                    <div class="pa-home-card-icon" aria-hidden="true">
+                                        <i data-lucide="file-check-2"></i>
+                                    </div>
+                                    <span class="pa-home-card-tag">Real Estate</span>
+                                </div>
+                                <h3>Documentation, Registration &amp; Due Diligence</h3>
+                                <p>Comprehensive 30-year property title link document audits, encumbrance reviews,
+                                    conveyance contract drafting, revenue patta mutations, and registrar office support.
                                 </p>
-                    </center>
+                                <a href="./property-law.html" class="pa-home-card-link">
+                                    Learn More <span aria-hidden="true">→</span>
+                                </a>
+                            </article>
+                        </div>
+
+                        <!-- 8. Litigation & Dispute Resolution -->
+                        <div class="pa-carousel-slide">
+                            <article class="pa-home-card">
+                                <div class="pa-home-card-top">
+                                    <div class="pa-home-card-icon" aria-hidden="true">
+                                        <i data-lucide="gavel"></i>
+                                    </div>
+                                    <span class="pa-home-card-tag">Courts &amp; Writs</span>
+                                </div>
+                                <h3>Litigation &amp; Dispute Resolution</h3>
+                                <p>Civil and commercial trial representation, emergency injunction filings under Order 39,
+                                    extraordinary Article 226 High Court writ petitions, commercial arbitration, and
+                                    mediation.</p>
+                                <a href="./litigation-dispute-resolution.html" class="pa-home-card-link">
+                                    Learn More <span aria-hidden="true">→</span>
+                                </a>
+                            </article>
+                        </div>
+
+                        <!-- 9. Intellectual Property -->
+                        <div class="pa-carousel-slide">
+                            <article class="pa-home-card">
+                                <div class="pa-home-card-top">
+                                    <div class="pa-home-card-icon" aria-hidden="true">
+                                        <i data-lucide="award"></i>
+                                    </div>
+                                    <span class="pa-home-card-tag">IP Advisory</span>
+                                </div>
+                                <h3>Intellectual Property &amp; Innovation Protection</h3>
+                                <p>Advisory, availability searches, trademark filings, patent enforcement, copyright
+                                    preservation, and proprietary trade secret protections.</p>
+                                <a href="./intellectual-property.html" class="pa-home-card-link">
+                                    Learn More <span aria-hidden="true">→</span>
+                                </a>
+                            </article>
+                        </div>
+
+                        <!-- 10. Labour & Employment -->
+                        <div class="pa-carousel-slide">
+                            <article class="pa-home-card">
+                                <div class="pa-home-card-top">
+                                    <div class="pa-home-card-icon" aria-hidden="true">
+                                        <i data-lucide="briefcase"></i>
+                                    </div>
+                                    <span class="pa-home-card-tag">Employment Law</span>
+                                </div>
+                                <h3>Labour, Employment &amp; Industrial Relations</h3>
+                                <p>HR compliance audits, wage structuring alignment, standing orders drafting,
+                                    collective bargaining governance, and internal POSH committee management.</p>
+                                <a href="./employment-law.html" class="pa-home-card-link">
+                                    Learn More <span aria-hidden="true">→</span>
+                                </a>
+                            </article>
+                        </div>
+
+                        <!-- 11. Cyber Law -->
+                        <div class="pa-carousel-slide">
+                            <article class="pa-home-card">
+                                <div class="pa-home-card-top">
+                                    <div class="pa-home-card-icon" aria-hidden="true">
+                                        <i data-lucide="lock"></i>
+                                    </div>
+                                    <span class="pa-home-card-tag">Digital Evidence</span>
+                                </div>
+                                <h3>Cyber Law, Data Protection &amp; Digital Evidence</h3>
+                                <p>DPDP Act compliance architecture, CERT-In advisory tracking, electronic record
+                                    statutory certifications under Section 63 BSA, cyber crime containment, and
+                                    forensics strategy.</p>
+                                <a href="./cyber-law.html" class="pa-home-card-link">
+                                    Learn More <span aria-hidden="true">→</span>
+                                </a>
+                            </article>
+                        </div>
+
+                        <!-- 12. Notary Services -->
+                        <div class="pa-carousel-slide">
+                            <article class="pa-home-card">
+                                <div class="pa-home-card-top">
+                                    <div class="pa-home-card-icon" aria-hidden="true">
+                                        <i data-lucide="stamp"></i>
+                                    </div>
+                                    <span class="pa-home-card-tag">Attestation</span>
+                                </div>
+                                <h3>Notary &amp; Legal Attestation Services</h3>
+                                <p>Professional notarial attestations, sworn affidavits, international Power of Attorney
+                                    verification, apostille coordination, and legal document authentication.</p>
+                                <a href="/notary-services/" class="pa-home-card-link">
+                                    Learn More <span aria-hidden="true">→</span>
+                                </a>
+                            </article>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Pagination Indicators -->
+                <div class="pa-carousel-footer">
+                    <div class="pa-carousel-dots" id="paCarouselDots" role="tablist"
+                        aria-label="Practice Areas slide indicators"></div>
+                    <span class="pa-carousel-counter" id="paCarouselCounter" aria-live="polite">1 / 4</span>
                 </div>
             </div>
 
-            <!-- Grid -->
-            <div class="grid">
-
-                <!-- Card -->
-                <div class="card">
-                    <div class="icon">
-                        <svg class="justice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                            style="width: 100%; height: 100%;">
-                            <path d="M12 3v18" />
-                            <path d="M5 7h14" />
-                            <path d="M5 7l-3 6h6l-3-6z" />
-                            <path d="M19 7l-3 6h6l-3-6z" />
-                            <path d="M9 21h6" />
-                        </svg>
-                        <i data-lucide="scale"></i>
-                        <div class="pa-carousel-controls-top">
-                            <a href="/core-practice-areas.html" class="pa-carousel-all-link">
-                                All Practice Areas <span aria-hidden="true">→</span>
-                            </a>
-                            <div class="pa-carousel-nav-group" role="group"
-                                aria-label="Practice Areas carousel navigation">
-                                <button type="button" class="pa-carousel-btn" id="paCarouselPrev"
-                                    aria-label="Previous practice areas">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <polyline points="15 18 9 12 15 6"></polyline>
-                                    </svg>
-                                </button>
-                                <button type="button" class="pa-carousel-btn" id="paCarouselNext"
-                                    aria-label="Next practice areas">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <polyline points="9 18 15 12 9 6"></polyline>
-                                    </svg>
-                                </button>
-                            </div>
-                            <h3 style="font-weight: bold;">Family, Succession &amp; Private Client Practice</h3>
-                            <p>Advisory, estate planning, wills, family settlements, and matrimonial dispute resolution.
-                            </p>
-                            <a href="./family-law.html">
-                                <div class="learn">Learn More
-                                    <span>→</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="icon">
-                            <svg class="ip-protection-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                                style="width: 100%; height: 100%;">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                                <!-- Automatic Responsive Carousel -->
-                                <div class="pa-carousel-shell" id="practiceAreasCarousel">
-                                    <div class="pa-carousel-viewport">
-                                        <div class="pa-carousel-track">
-
-                                            <path
-                                                d="M12 7a2.5 2.5 0 0 0-2.5 2.5c0 1 .5 1.5 1 2l.5 1h2l.5-1c.5-.5 1-1 1-2A2.5 2.5 0 0 0 12 7z" />
-                                            <!-- 1. POCSO Cases (New) -->
-                                            <div class="pa-carousel-slide">
-                                                <article class="pa-home-card">
-                                                    <div class="pa-home-card-top">
-                                                        <div class="pa-home-card-icon" aria-hidden="true">
-                                                            <i data-lucide="shield-check"></i>
-                                                        </div>
-                                                        <span class="pa-home-card-tag">Special Court Practice</span>
-                                                    </div>
-                                                    <h3>POCSO Cases &amp; Defense Representation</h3>
-                                                    <p>Confidential legal representation under the POCSO Act, 2012
-                                                        covering Special Court proceedings, bail submissions, evidence
-                                                        scrutiny, child-friendly procedures, and appeals.</p>
-                                                    <a href="/pocso-cases/" class="pa-home-card-link">
-                                                        Learn More <span aria-hidden="true">→</span>
-                                                    </a>
-                                                </article>
-                                            </div>
-
-                                            <path d="M11 15.5h2" />
-                                            <path d="M11.5 17h1" />
-                                            <!-- 2. Domestic Violence Cases (New) -->
-                                            <div class="pa-carousel-slide">
-                                                <article class="pa-home-card">
-                                                    <div class="pa-home-card-top">
-                                                        <div class="pa-home-card-icon" aria-hidden="true">
-                                                            <i data-lucide="home"></i>
-                                                        </div>
-                                                        <span class="pa-home-card-tag">Family Protection</span>
-                                                    </div>
-                                                    <h3>Domestic Violence Cases (DVC)</h3>
-                                                    <p>Protection, residence, monetary relief, custody, and compensation
-                                                        remedies under the PWDVA, 2005 alongside principled respondent
-                                                        defense before Magistrate and Sessions Courts.</p>
-                                                    <a href="/domestic-violence-cases/" class="pa-home-card-link">
-                                                        Learn More <span aria-hidden="true">→</span>
-                                                    </a>
-                                                </article>
-                                            </div>
-
-                                            <path d="M12 5V4" />
-                                            <path d="M8.5 7.5l-.7-.7" />
-                                            <path d="M15.5 7.5l.7-.7" />
-                            </svg>
-                            <i data-lucide="shield-alert"></i>
-                        </div>
-                        <h3 style="font-weight: bold;">Intellectual Property &amp; Innovation Protection</h3>
-                        <p>Advisory, availability searches, trademark filings, patent enforcement, copyright
-                            preservation,
-                            and proprietary trade secret protections.</p>
-                        <a href="./intellectual-property.html">
-                            <div class="learn">Learn More
-                                <span>→</span>
-                                <!-- 3. Protection of Civil Rights (New) -->
-                                <div class="pa-carousel-slide">
-                                    <article class="pa-home-card">
-                                        <div class="pa-home-card-top">
-                                            <div class="pa-home-card-icon" aria-hidden="true">
-                                                <i data-lucide="scale"></i>
-                                            </div>
-                                            <span class="pa-home-card-tag">Civil Rights Law</span>
-                                        </div>
-                                        <h3>Protection of Civil Rights (PCR) Act</h3>
-                                        <p>Legal representation under the Protection of Civil Rights Act, 1955
-                                            addressing Article 17 untouchability offences, investigation safeguards,
-                                            trial defense, and appellate remedies.</p>
-                                        <a href="/protection-of-civil-rights/" class="pa-home-card-link">
-                                            Learn More <span aria-hidden="true">→</span>
-                                        </a>
-                                    </article>
-                                </div>
-                        </a>
-                    </div>
-
-                    <div class="card">
-                        <div class="icon">
-                            <svg class="labour-relations-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                                style="width: 100%; height: 100%;">
-                                <path d="M14 13l-4-4M6 5l8 8-3 3-8-8 3-3z" />
-                                <path d="M11 10L4 17" />
-                                <path d="M2 21h6" />
-                                <!-- 4. Guardianship & Wards (New) -->
-                                <div class="pa-carousel-slide">
-                                    <article class="pa-home-card">
-                                        <div class="pa-home-card-top">
-                                            <div class="pa-home-card-icon" aria-hidden="true">
-                                                <i data-lucide="heart-handshake"></i>
-                                            </div>
-                                            <span class="pa-home-card-tag">Child Welfare &amp; GWOP</span>
-                                        </div>
-                                        <h3>Guardianship &amp; Wards Act (GWOP)</h3>
-                                        <p>Guardian appointment petitions, child custody and visitation proceedings,
-                                            minor property Section 29 permissions, and Family Court advocacy
-                                            prioritizing minor welfare.</p>
-                                        <a href="/guardianship-and-wards/" class="pa-home-card-link">
-                                            Learn More <span aria-hidden="true">→</span>
-                                        </a>
-                                    </article>
-                                </div>
-
-                                <path d="M16 11h2.5a1.5 1.5 0 0 1 1.5 1.5v0a1.5 1.5 0 0 1-1.5 1.5H17" />
-                                <path d="M15 14h3.5a1.5 1.5 0 0 1 1.5 1.5v0a1.5 1.5 0 0 1-1.5 1.5H14" />
-                                <path d="M12 17h5.5a1.5 1.5 0 0 1 1.5 1.5v0a1.5 1.5 0 0 1-1.5 1.5H11" />
-                            </svg>
-                            <i data-lucide="briefcase" style="display: none;"></i>
-                        </div>
-                        <h3 style="font-weight: bold;">Labour, Employment &amp; Industrial Relations</h3>
-                        <p>HR compliance audits, wage structuring alignment, standing orders drafting, collective
-                            bargaining
-                            governance, and internal POSH committee management.</p>
-                        <a href="./employment-law.html">
-                            <div class="learn">Learn More
-                                <span>→</span>
-                                <!-- 5. Family Law (Existing) -->
-                                <div class="pa-carousel-slide">
-                                    <article class="pa-home-card">
-                                        <div class="pa-home-card-top">
-                                            <div class="pa-home-card-icon" aria-hidden="true">
-                                                <i data-lucide="users"></i>
-                                            </div>
-                                            <span class="pa-home-card-tag">Private Client</span>
-                                        </div>
-                                        <h3>Family, Succession &amp; Private Client Practice</h3>
-                                        <p>Advisory, estate planning, wills, family settlements, and matrimonial dispute
-                                            resolution across Tamil Nadu courts and NRI families.</p>
-                                        <a href="./family-law.html" class="pa-home-card-link">
-                                            Learn More <span aria-hidden="true">→</span>
-                                        </a>
-                                    </article>
-                                </div>
-                        </a>
-                    </div>
-
-                    <div class="card">
-                        <div class="icon">
-                            <svg class="white-collar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                                style="width: 100%; height: 100%;">
-                                <rect x="3" y="3" width="18" height="18" rx="2" />
-                                <path d="M7 7h10M7 11h10M7 15h6" />
-                                <!-- 6. White Collar Crime (Existing) -->
-                                <div class="pa-carousel-slide">
-                                    <article class="pa-home-card">
-                                        <div class="pa-home-card-top">
-                                            <div class="pa-home-card-icon" aria-hidden="true">
-                                                <i data-lucide="shield-alert"></i>
-                                            </div>
-                                            <span class="pa-home-card-tag">Criminal Defense</span>
-                                        </div>
-                                        <h3>White Collar Crimes &amp; Financial Investigations</h3>
-                                        <p>Defense representation for PMLA summons, bank fraud investigations, SFIO/EOW
-                                            tracking, forensic financial account audits, and corporate integrity
-                                            protection.</p>
-                                        <a href="./white-collar-crime.html" class="pa-home-card-link">
-                                            Learn More <span aria-hidden="true">→</span>
-                                        </a>
-                                    </article>
-                                </div>
-
-                                <circle cx="16" cy="16" r="3" fill="#fcf9f2" />
-                                <path d="M18.1 18.1L22 22" />
-                            </svg>
-                            <i data-lucide="shield" style="display: none;"></i>
-                        </div>
-                        <h3 style="font-weight: bold;">White Collar Crimes &amp; Financial Investigations</h3>
-                        <p>Defense representation for PMLA summons, bank fraud investigations, SFIO/EOW tracking,
-                            forensic
-                            financial account audits, and corporate integrity protection.</p>
-                        <a href="./white-collar-crime.html">
-                            <div class="learn">Learn More
-                                <span>→</span>
-                                <!-- 7. Property Law (Existing) -->
-                                <div class="pa-carousel-slide">
-                                    <article class="pa-home-card">
-                                        <div class="pa-home-card-top">
-                                            <div class="pa-home-card-icon" aria-hidden="true">
-                                                <i data-lucide="file-check-2"></i>
-                                            </div>
-                                            <span class="pa-home-card-tag">Real Estate</span>
-                                        </div>
-                                        <h3>Documentation, Registration &amp; Due Diligence</h3>
-                                        <p>Comprehensive 30-year property title link document audits, encumbrance
-                                            reviews, conveyance contract drafting, revenue patta mutations, and
-                                            registrar office support.</p>
-                                        <a href="./property-law.html" class="pa-home-card-link">
-                                            Learn More <span aria-hidden="true">→</span>
-                                        </a>
-                                    </article>
-                                </div>
-                        </a>
-                    </div>
-                    <div class="card">
-                        <div class="icon">
-                            <!-- Criminal Defense SVG Icon -->
-                            <svg class="due-diligence-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                                style="width: 100%; height: 100%;">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                                <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
-
-                                <circle cx="18" cy="18" r="4" fill="#fcf9f2" />
-                                <path d="M16.5 18l1 1 2-2" />
-                            </svg>
-                            <i data-lucide="file-check" style="display: none;"></i>
-                        </div>
-                        <h3 style="font-weight: bold;">Documentation, Registration &amp; Due Diligence</h3>
-                        <p>Comprehensive 30-year property title link document audits, encumbrance reviews, conveyance
-                            contract drafting, revenue patta mutations, and registrar office support.</p>
-                        <a href="./property-law.html">
-                            <div class="learn">Learn More
-                                <span>→</span>
-                                <!-- 8. Litigation & Dispute Resolution (Existing) -->
-                                <div class="pa-carousel-slide">
-                                    <article class="pa-home-card">
-                                        <div class="pa-home-card-top">
-                                            <div class="pa-home-card-icon" aria-hidden="true">
-                                                <i data-lucide="gavel"></i>
-                                            </div>
-                                            <span class="pa-home-card-tag">Courts &amp; Writs</span>
-                                        </div>
-                                        <h3>Litigation &amp; Dispute Resolution</h3>
-                                        <p>Civil and commercial trial representation, emergency injunction filings under
-                                            Order 39, extraordinary Article 226 High Court writ petitions, commercial
-                                            arbitration, and mediation.</p>
-                                        <a href="./litigation-dispute-resolution.html" class="pa-home-card-link">
-                                            Learn More <span aria-hidden="true">→</span>
-                                        </a>
-                                    </article>
-                                </div>
-                        </a>
-                    </div>
-
-                    <!-- Card: Notary Services -->
-                    <div class="card">
-                        <div class="icon">
-                            <svg class="notary-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                                style="width: 100%; height: 100%;">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                                <path d="M14 2v6h6" />
-                                <path d="M16 13H8M16 17H8M10 9H8" />
-                                <circle cx="16" cy="16" r="3" fill="#fcf9f2" />
-                                <path d="M15 16l1 1 2-2" />
-                            </svg>
-                            <i data-lucide="stamp" style="display: none;"></i>
-                        </div>
-                        <h3 style="font-weight: bold;">Notary &amp; Legal Attestation Services</h3>
-                        <p>Professional notarial attestations, sworn affidavits, international Power of Attorney
-                            verification, apostille coordination, and legal document authentication.</p>
-                        <a href="/notary-services/">
-                            <div class="learn">Learn More
-                                <span>→</span>
-                                <!-- 9. Intellectual Property (Existing) -->
-                                <div class="pa-carousel-slide">
-                                    <article class="pa-home-card">
-                                        <div class="pa-home-card-top">
-                                            <div class="pa-home-card-icon" aria-hidden="true">
-                                                <i data-lucide="award"></i>
-                                            </div>
-                                            <span class="pa-home-card-tag">IP Advisory</span>
-                                        </div>
-                                        <h3>Intellectual Property &amp; Innovation Protection</h3>
-                                        <p>Advisory, availability searches, trademark filings, patent enforcement,
-                                            copyright preservation, and proprietary trade secret protections.</p>
-                                        <a href="./intellectual-property.html" class="pa-home-card-link">
-                                            Learn More <span aria-hidden="true">→</span>
-                                        </a>
-                                    </article>
-                                </div>
-                        </a>
-                    </div>
-                    <div class="card">
-                        <div class="icon">
-                            <svg class="cyber-law-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                                style="width: 100%; height: 100%;">
-                                <circle cx="12" cy="12" r="10" />
-                                <path
-                                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                                <path d="M2 12h20" />
-
-                                <path d="M12 18s5-2.5 5-6.5V7.5L12 5.5l-5 2v4c0 4 5 6.5 5 6.5z" fill="#fcf9f2" />
-                                <!-- 10. Labour & Employment (Existing) -->
-                                <div class="pa-carousel-slide">
-                                    <article class="pa-home-card">
-                                        <div class="pa-home-card-top">
-                                            <div class="pa-home-card-icon" aria-hidden="true">
-                                                <i data-lucide="briefcase"></i>
-                                            </div>
-                                            <span class="pa-home-card-tag">Employment Law</span>
-                                        </div>
-                                        <h3>Labour, Employment &amp; Industrial Relations</h3>
-                                        <p>HR compliance audits, wage structuring alignment, standing orders drafting,
-                                            collective bargaining governance, and internal POSH committee management.
-                                        </p>
-                                        <a href="./employment-law.html" class="pa-home-card-link">
-                                            Learn More <span aria-hidden="true">→</span>
-                                        </a>
-                                    </article>
-                                </div>
-
-                                <circle cx="12" cy="11.5" r="1.5" />
-                                <path d="M12 13v1.5" />
-                            </svg>
-                            <i data-lucide="shield-check" style="display: none;"></i>
-                        </div>
-                        <h3 style="font-weight: bold;">Cyber Law, Data Protection &amp; Digital Evidence</h3>
-                        <p>DPDP Act compliance architecture, CERT-In advisory tracking, electronic record statutory
-                            certifications under Section 63 BSA, cyber crime containment, and digital forensics
-                            strategy.
-                        </p>
-                        <a href="./cyber-law.html">
-                            <div class="learn">Learn More
-                                <span>→</span>
-                                <!-- 11. Cyber Law (Existing) -->
-                                <div class="pa-carousel-slide">
-                                    <article class="pa-home-card">
-                                        <div class="pa-home-card-top">
-                                            <div class="pa-home-card-icon" aria-hidden="true">
-                                                <i data-lucide="lock"></i>
-                                            </div>
-                                            <span class="pa-home-card-tag">Digital Evidence</span>
-                                        </div>
-                                        <h3>Cyber Law, Data Protection &amp; Digital Evidence</h3>
-                                        <p>DPDP Act compliance architecture, CERT-In advisory tracking, electronic
-                                            record statutory certifications under Section 63 BSA, cyber crime
-                                            containment, and forensics strategy.</p>
-                                        <a href="./cyber-law.html" class="pa-home-card-link">
-                                            Learn More <span aria-hidden="true">→</span>
-                                        </a>
-                                    </article>
-                                </div>
-                        </a>
-                    </div>
-
-                    <div class="card">
-                        <div class="icon">
-                            <svg class="litigation-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-                                style="width: 100%; height: 100%;">
-                                <path d="M2 22h20" />
-                                <path d="M3 22V10l9-6 9 6v12" />
-                                <path d="M6 22V11M18 22V11" />
-                                <!-- 12. Notary Services (Existing) -->
-                                <div class="pa-carousel-slide">
-                                    <article class="pa-home-card">
-                                        <div class="pa-home-card-top">
-                                            <div class="pa-home-card-icon" aria-hidden="true">
-                                                <i data-lucide="stamp"></i>
-                                            </div>
-                                            <span class="pa-home-card-tag">Attestation</span>
-                                        </div>
-                                        <h3>Notary &amp; Legal Attestation Services</h3>
-                                        <p>Professional notarial attestations, sworn affidavits, international Power of
-                                            Attorney verification, apostille coordination, and legal document
-                                            authentication.</p>
-                                        <a href="/notary-services/" class="pa-home-card-link">
-                                            Learn More <span aria-hidden="true">→</span>
-                                        </a>
-                                    </article>
-                                </div>
-
-                                <path d="M12 7v10" fill="#fcf9f2" />
-                                <path d="M8 9h8" />
-                                <path d="M8 9l-1.5 3h3L8 9z" fill="#fcf9f2" />
-                                <path d="M16 9l-1.5 3h3l-1.5-3z" fill="#fcf9f2" />
-                                <path d="M10 22h4" />
-                            </svg>
-                            <i data-lucide="gavel" style="display: none;"></i>
-                        </div>
-                        <h3 style="font-weight: bold;">Litigation &amp; Dispute Resolution</h3>
-                        <p>Civil and commercial trial representation, emergency injunction injunction filings under
-                            Order
-                            39, extraordinary Article 226 High Court writ petitions, commercial arbitration, and
-                            mediation
-                            frameworks.</p>
-                        <a href="./litigation-dispute-resolution.html">
-                            <div class="learn">Learn More
-                                <span>→</span>
-                            </div>
-                        </a>
-                    </div>
-
-                    <!-- Pagination Indicators -->
-                    <div class="pa-carousel-footer">
-                        <div class="pa-carousel-dots" id="paCarouselDots" role="tablist"
-                            aria-label="Practice Areas slide indicators"></div>
-                        <span class="pa-carousel-counter" id="paCarouselCounter" aria-live="polite">1 / 4</span>
-                    </div>
-                </div>
-            </div>
-            </div>
-
-            </div>
-
-            </div>
-        </section>
+        </div>
+    </section>
 
         <section class="py-5 bg-light">
             <div class="container">
@@ -2343,7 +2137,7 @@ dr.kumar@rrclawassociates.com">
 
         <div data-rrc-ai-chat-root></div>
         <script src="/mega-menu.js?v=20261211-1" defer></script>
-        <script src="/practice-carousel.js?v=20261210-1" defer></script>
+        <script src="/practice-carousel.js?v=20261226-1" defer></script>
 </body>
 <script>
     document.addEventListener('DOMContentLoaded', function () {

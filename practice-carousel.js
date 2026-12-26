@@ -25,6 +25,12 @@
     if (!viewport || !track || !slides.length) return;
     root.dataset.paCarouselInit = 'true';
 
+    // Ensure Lucide SVG icons inside carousel cards render even if this script runs independently
+    if (root.querySelector('.pa-home-card-icon i[data-lucide]') &&
+        window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+
     var AUTOPLAY_MS = 4500;
     var currentPage = 0;
     var perView = getPerView();
@@ -51,20 +57,12 @@
       return 1;
     }
 
-    function getGapPx() {
-      var style = window.getComputedStyle(track);
-      var gap = parseFloat(style.columnGap || style.gap || '20');
-      return isNaN(gap) ? 20 : gap;
-    }
-
     function getPageOffsetPx(pageIndex) {
       var clampedPage = Math.max(0, Math.min(pageIndex, totalPages - 1));
       var firstCardIndex = clampedPage * perView;
       var maxStartIndex = Math.max(0, slides.length - perView);
       var targetCardIndex = Math.min(firstCardIndex, maxStartIndex);
-      var cardWidth = slides[0].getBoundingClientRect().width;
-      var gap = getGapPx();
-      return targetCardIndex * (cardWidth + gap);
+      return slides[targetCardIndex].offsetLeft;
     }
 
     function buildDots() {
