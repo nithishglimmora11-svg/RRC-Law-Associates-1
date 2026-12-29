@@ -1344,14 +1344,15 @@
                                         <label class="form-label">Phone (WhatsApp preferred)</label>
                                         <div class="input-group">
                                             <select class="form-select border-end-0" style="max-width: 95px;"
-                                                name="Country_Code">
-                                                <option value="+91">🇮🇳 +91</option>
+                                                name="Country_Code" aria-label="Country Code">
+                                                <option value="+91" selected>🇮🇳 +91</option>
                                                 <option value="+65">🇸🇬 +65</option>
                                                 <option value="+60">🇲🇾 +60</option>
                                                 <option value="+1">🇺🇸 +1</option>
+                                                <option value="+44">🇬🇧 +44</option>
                                             </select>
                                             <input type="tel" name="phone" class="form-control" placeholder="Number"
-                                                required>
+                                                inputmode="tel" autocomplete="tel-national" required>
                                         </div>
                                     </div>
                                     <div class="col-12">
@@ -1801,15 +1802,61 @@ dr.kumar@rrclawassociates.com">
     <div data-rrc-ai-chat-root></div>
 
     <script>
+        function normalizeConsultationPhone(countryCode, rawPhone) {
+            const code = String(countryCode || '+91').trim();
+            const cleaned = String(rawPhone || '').trim().replace(/\s+/g, ' ');
+            if (!cleaned || !/^\+?[0-9\-().\s]+$/.test(cleaned) || !/[1-9]/.test(cleaned)) {
+                return null;
+            }
+
+            const totalDigits = cleaned.replace(/\D/g, '').length;
+            if (totalDigits < 6 || totalDigits > 15) {
+                return null;
+            }
+
+            // Preserve already-international inputs (+... or 00...) without double-prepending the dropdown code
+            const isDoubleZeroIntl = /^00\d{6,}/.test(cleaned.replace(/[\s\-().]/g, ''));
+            if (cleaned.startsWith('+') || isDoubleZeroIntl) {
+                const intlValue = isDoubleZeroIntl ? `+${cleaned.slice(2).trim()}` : cleaned;
+                return intlValue.replace(/^(\+\d{1,4})\s*\(0\)\s*/, '$1 ');
+            }
+
+            // Strip domestic trunk prefix (e.g. UK 07xxx -> 7xxx) when prepending the selected country code
+            const localNumber = cleaned
+                .replace(/^\(0\)\s*/, '')
+                .replace(/^0+(?=\d)/, '');
+
+            return `${code} ${localNumber}`.trim();
+        }
+
         document.addEventListener('DOMContentLoaded', function () {
             const bookingForm = document.getElementById('consultationBookingForm');
             if (bookingForm) {
+                const phoneInput = bookingForm.querySelector('input[name="phone"]');
+                if (phoneInput) {
+                    phoneInput.addEventListener('input', function () {
+                        phoneInput.setCustomValidity('');
+                    });
+                }
+
                 bookingForm.addEventListener('submit', async function (e) {
                     e.preventDefault();
                     const submitBtn = document.getElementById('bookingSubmitBtn');
                     const errorAlert = document.getElementById('bookingErrorAlert');
                     const errorMsg = document.getElementById('bookingErrorMessage');
                     const successBox = document.getElementById('bookingSuccessBox');
+
+                    const countrySelect = bookingForm.querySelector('select[name="Country_Code"]');
+                    const countryCode = countrySelect ? countrySelect.value : '+91';
+                    const combinedPhone = normalizeConsultationPhone(countryCode, phoneInput ? phoneInput.value : '');
+
+                    if (!combinedPhone) {
+                        if (phoneInput) {
+                            phoneInput.setCustomValidity('Please enter a valid phone number (6 to 15 digits).');
+                            phoneInput.reportValidity();
+                        }
+                        return;
+                    }
 
                     // Prevent duplicate submissions
                     if (submitBtn) {
@@ -1819,6 +1866,7 @@ dr.kumar@rrclawassociates.com">
                     if (errorAlert) errorAlert.classList.add('d-none');
 
                     const formData = new FormData(bookingForm);
+                    formData.set('phone', combinedPhone);
 
                     try {
                         const response = await fetch('https://api.web3forms.com/submit', {
